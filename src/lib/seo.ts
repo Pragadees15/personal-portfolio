@@ -44,16 +44,28 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "SRM Institute of Science and Technology",
-      sameAs: "https://www.srmist.edu.in/",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Chennai",
-        addressCountry: "IN",
+    alumniOf: [
+      {
+        "@type": "EducationalOrganization",
+        name: "Heriot-Watt University",
+        sameAs: "https://www.hw.ac.uk/",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Edinburgh",
+          addressCountry: "GB",
+        },
       },
-    },
+      {
+        "@type": "EducationalOrganization",
+        name: "SRM Institute of Science and Technology",
+        sameAs: "https://www.srmist.edu.in/",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Chennai",
+          addressCountry: "IN",
+        },
+      },
+    ],
     sameAs: [profile.github, profile.linkedin, `mailto:${profile.email}`],
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: [
@@ -70,14 +82,26 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
     },
     // Surface honors/awards as first-class signals.
     award: honors.map((h) => h.title),
-    hasCredential: {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "degree",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "SRM Institute of Science and Technology",
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: "M.Sc. Applied Data Science",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Heriot-Watt University",
+        },
       },
-    },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: "B.Tech Artificial Intelligence",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "SRM Institute of Science and Technology",
+        },
+      },
+    ],
     nationality: { "@type": "Country", name: "India" },
   };
 }

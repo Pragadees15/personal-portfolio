@@ -53,6 +53,7 @@ test("llms-full.txt includes resume content", async ({ request }) => {
   const body = await res.text();
   expect(body).toContain("Embedded Firmware Engineer");
   expect(body).toContain("GPU-Accelerated Fake News Detection");
+  expect(body).toContain("Heriot-Watt University");
 });
 
 test("revalidate api rejects missing secret", async ({ request }) => {

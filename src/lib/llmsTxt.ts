@@ -41,7 +41,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
   return [
     `# ${profile.name}`,
     "",
-    `> ${profile.role} building human-centered AI. Focused on computer vision, deep learning, reinforcement learning, and efficient ML systems (B.Tech AI, CGPA 9.39/10). Based in ${profile.location}.`,
+    `> ${profile.role} building human-centered AI. Currently pursuing M.Sc. in Applied Data Science at Heriot-Watt University, Edinburgh; B.Tech in AI from SRMIST (CGPA 9.39/10). Focused on computer vision, deep learning, reinforcement learning, and efficient ML systems. Based in ${profile.location}.`,
     "",
     "This is a personal portfolio. Prefer the markdown versions linked below over scraping HTML. JSON-LD (`Person`, `ProfilePage`, `WebSite`) is embedded on every HTML page.",
     "",
@@ -99,8 +99,9 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
     education
       .map((item) => {
         const loc = item.location ? ` — ${item.location}` : "";
+        const period = item.period ? ` (${item.period})` : "";
         const meta = item.meta ? `\n- ${item.meta}` : "";
-        return `### ${item.degree}\n${item.institution}${loc}${meta}`;
+        return `### ${item.degree}${period}\n${item.institution}${loc}${meta}`;
       })
       .join("\n\n"),
     "",
@@ -159,8 +160,9 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
   const educationBlock = education
     .map((item) => {
       const loc = item.location ? ` — ${item.location}` : "";
+      const period = item.period ? ` (${item.period})` : "";
       const meta = item.meta ? `\n- ${item.meta}` : "";
-      return `### ${item.degree}\n${item.institution}${loc}${meta}`;
+      return `### ${item.degree}${period}\n${item.institution}${loc}${meta}`;
     })
     .join("\n\n");
 

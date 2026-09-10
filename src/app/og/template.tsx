@@ -271,7 +271,7 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
                 color: muted,
               }}
             >
-              SRMIST · 9.39 / 10
+              Heriot-Watt · SRMIST (9.39)
             </div>
           </div>
         </div>

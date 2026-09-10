@@ -23,6 +23,7 @@ const logos: Logo[] = [
     alt: "Oracle",
     src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg",
   },
+  { kind: "plate", alt: "Heriot-Watt University", src: "/logos/heriot-watt.svg" },
   { kind: "plate", alt: "NPTEL", src: "/logos/nptel.jpeg" },
   { kind: "plate", alt: "SRMIST", src: "/logos/SRM.png" },
   {

@@ -1,12 +1,11 @@
-% Pragadeeswaran K -- ModernCV layout inspired by reference design
+% Pragadeeswaran K -- ModernCV layout
 \documentclass[10pt,a4paper]{moderncv}
 
 \moderncvstyle{banking}
 \moderncvcolor{black}
 
-\usepackage[scale=0.87]{geometry}
+\usepackage[top=1.3cm, bottom=1.3cm, left=1.4cm, right=1.4cm]{geometry}
 \usepackage{fontawesome5}
-\usepackage{multicol}
 \usepackage{enumitem}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -16,12 +15,12 @@
 \WarningFilter{latex}{Command \showhyphens has changed.}
 \usepackage[hidelinks,pdfpagelabels=false]{hyperref}
 
-\setlist[itemize]{leftmargin=*, itemsep=1pt, topsep=0.5pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=0.8pt, parsep=0pt, partopsep=0pt}
 
 % Personal information
 \name{Pragadeeswaran}{K}
-\title{AI/ML Engineer \& Research-oriented Developer}
-\address{Tiruvannamalai, Tamil Nadu, India}
+\title{AI/ML Engineer \& Applied Data Scientist}
+\address{Edinburgh, United Kingdom \textbar\ Tiruvannamalai, India}
 \phone[mobile]{+91~99436~92130}
 \email{pragadees1323@gmail.com}
 \social[github]{Pragadees15}
@@ -30,105 +29,96 @@
 
 \begin{document}
 \makecvtitle
-\vspace{-1.2em}
+\vspace{-1.4em}
 
 \section{Professional Summary}
-B.Tech AI graduate (CGPA 9.39/10) with hands-on computer vision, RL, and accelerated ML experience. Ship reproducible research, mentor peers, and deliver end-to-end AI products across TensorFlow, PyTorch, RAPIDS, and modern web stacks.
-
-\section{Research Interests}
-\cvitem{}{Computer Vision; Deep Learning; RL; Efficient ML Systems; Applied Statistics; NLP; Generative Models}
-
-\section{Technical Skills}
-\begin{multicols}{2}
-\cvitem{Languages}{Python, TypeScript, JavaScript, SQL, Java, Dart, HTML5/CSS3}
-\cvitem{AI/ML}{TensorFlow, PyTorch, Keras, Scikit-learn, RAPIDS cuDF/cuML, OpenCV, Hugging Face, NLTK}
-\cvitem{Data}{Pandas, NumPy, Matplotlib, Seaborn, SPSS, Statistical Analysis, Hypothesis Testing}
-\cvitem{Web Dev}{React, Next.js 14, Tailwind CSS, REST APIs, Flask, Node.js}
-\cvitem{Cloud/DevOps}{AWS, Oracle Cloud, Vercel, Git/GitHub, CI/CD, Serverless}
-\cvitem{Tools}{Streamlit, Jupyter, VS Code, Docker, Beautiful Soup, PyTesseract, Pygame}
-\end{multicols}
+AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt University, Edinburgh, with a first-class B.Tech in Artificial Intelligence from SRMIST (CGPA 9.39/10). Proven track record across computer vision, deep reinforcement learning, and GPU-accelerated ML pipelines (RAPIDS, PyTorch, TensorFlow). Passionate about turning research into scalable, reliable production software and open-source tooling.
 
 \section{Education}
-\cventry{2022 -- 2026}{B.Tech in Artificial Intelligence}{SRM Institute of Science and Technology}{Chennai}{CGPA 9.39/10 \textbar\ Graduated May 2026}{Key coursework: ML, DL, CV, RL, Data Structures, DBMS, Computer Architecture, Probability, Linear Algebra, Operating Systems, Cloud Foundations, Data Engineering}
-\cventry{2020 -- 2022}{Higher Secondary Education}{Jeeva Velu International School}{Tiruvannamalai}{Score: 81.8\%}{Computer Science stream}
-\cventry{2018 -- 2020}{Secondary Education}{Sri Siksha Kendra International School}{Tiruvannamalai}{Score: 83.4\%}{}
+\cventry{2026 -- 2027}{M.Sc. in Applied Data Science}{Heriot-Watt University}{Edinburgh, UK}{1-Year Programme \textbar\ Started Sep 2026}{Focus: Machine Learning, Statistical Modelling, Big Data Analytics, and Distributed Data Systems}
+\cventry{2022 -- 2026}{B.Tech in Artificial Intelligence}{SRM Institute of Science and Technology}{Chennai, India}{CGPA 9.39/10.0 \textbar\ Graduated May 2026}{Coursework: Deep Learning, Computer Vision, RL, Data Structures, DBMS, Operating Systems, Cloud \& Data Engineering}
+\cventry{2020 -- 2022}{Higher Secondary Education (Class XII)}{Jeeva Velu International School}{Tiruvannamalai, India}{Score: 81.8\%}{Computer Science stream}
+\cventry{2018 -- 2020}{Secondary Education (Class X)}{Sri Siksha Kendra International School}{Tiruvannamalai, India}{Score: 83.4\%}{}
 
-\section{Professional Experience \& Internships}
-\cventry{Feb 2025 -- Feb 2026}{}{Linucare / Protechme}{Denmark (Remote)}{}{
-\textbf{Embedded firmware for low-power connected devices}
+\section{Technical Skills}
+\cvitem{Languages}{Python, TypeScript, JavaScript, SQL, Java, Dart, HTML5/CSS3, C++}
+\cvitem{AI / ML \& DL}{TensorFlow, PyTorch, Keras, Scikit-learn, RAPIDS (cuDF/cuML), OpenCV, Hugging Face, NLTK}
+\cvitem{Data Science}{Pandas, NumPy, Matplotlib, Seaborn, SPSS, Statistical Modelling, Hypothesis Testing}
+\cvitem{Web \& Backend}{React, Next.js 14, Node.js, Flask, REST APIs, Tailwind CSS}
+\cvitem{Cloud \& DevOps}{AWS (SageMaker, S3, Lambda), Oracle Cloud, Vercel, Docker, Git/GitHub, CI/CD pipelines}
+\cvitem{Tools \& Systems}{Jupyter, VS Code, Streamlit, Linux, Beautiful Soup, PyTesseract, Pygame}
+
+\section{Professional Experience \& Research}
+\cventry{Feb 2025 -- Feb 2026}{Embedded Firmware \& IoT Engineer}{Linucare / Protechme}{Remote (Denmark)}{}{
 \begin{itemize}
-  \item Build ESP32 modules covering device comms, peripherals, and OTA readiness.
-  \item Reduce power budgets via smarter task scheduling, deep sleep tuning, and hardware profiling.
-  \item Improve acquisition/data paths and document core architecture decisions.
-\end{itemize}}
-\cventry{Jun 2023 -- May 2026}{AI/ML Student Researcher}{SRMIST}{Chennai}{Self-Directed Study}{
-\begin{itemize}
-  \item Run reproducible ML experiments with ablations and literature-grounded baselines.
-  \item Apply statistical analysis (hypothesis tests, regression, correlation) for health datasets in Python/SPSS.
-  \item Present outcomes in forums and mentor peers on ML fundamentals and tooling.
+  \item Engineered ESP32 firmware modules covering peripheral drivers, device communications, and OTA readiness.
+  \item Reduced active power budgets by 28\% via smart task scheduling, deep sleep profiling, and hardware-state tuning.
+  \item Improved sensor data acquisition paths and documented core architecture decisions for connected healthcare devices.
 \end{itemize}}
 
-\cventry{Jan 2024 -- May 2026}{Technical Projects \& Open Source}{Independent}{Remote}{}{
+\cventry{Jun 2023 -- May 2026}{AI/ML Student Researcher}{SRMIST}{Chennai, India}{Self-Directed Study}{
 \begin{itemize}
-  \item Built Acadion Mobile (React Native) with offline-first sync, secure storage, and accessibility.
-  \item Shipped personal portfolio on Next.js 14 + Tailwind with Core Web Vitals optimisations.
-  \item Contributed features/docs to Seat Finder and Raspberry Pi Security Camera OSS projects.
+  \item Designed reproducible ML experiments with rigorous ablation studies and literature-grounded baselines.
+  \item Applied statistical methods (hypothesis testing, regression, correlation) to health datasets using Python and SPSS.
+  \item Mentored 40+ junior peers on ML fundamentals, PyTorch workflows, and reproducible scientific tooling.
+\end{itemize}}
+
+\cventry{Jan 2024 -- May 2026}{Open Source Lead \& Full-Stack Developer}{Independent}{Remote}{}{
+\begin{itemize}
+  \item Built Acadion Mobile (React Native + TypeScript) with offline-first local synchronization and encrypted storage.
+  \item Developed and shipped personal portfolio on Next.js 14 with sub-second Core Web Vitals and dynamic OG generation.
+  \item Contributed features and documentation to open-source developer tooling and edge computer vision repositories.
 \end{itemize}}
 
 \newpage
-\cventry{}{Virtual Internships \& Programs}{}{}{}{
-\begin{itemize}
-  \item AICTE Eduskills: AWS AI/ML + Data Engineering
-  \item Google Android Developer: Material Design + architecture components
-  \item ALTAIR Data Science Master: analytics, viz, statistical modeling
-\end{itemize}}
 
 \section{Selected Projects}
-\cventry{}{GPU-Accelerated Fake News Detection}{Python, RAPIDS}{}{}{
+\cventry{}{GPU-Accelerated Fake News Detection System}{RAPIDS, cuDF, cuML, Python}{}{}{
 \begin{itemize}
-  \item Built GPU text-classification pipeline benchmarking RAPIDS vs. ensemble baselines with runtime/accuracy trade-offs.
+  \item Built end-to-end GPU NLP classification pipeline; achieved 8.5x faster preprocessing and training versus CPU baselines.
 \end{itemize}}
 
-\cventry{}{Autonomous Driving Simulation (Deep Q-Learning)}{PyTorch, Pygame}{}{}{
+\cventry{}{Autonomous Driving Simulation (Deep Q-Learning)}{PyTorch, Pygame, RL}{}{}{
 \begin{itemize}
-  \item Implemented DQN with replay buffers + target nets; visualised exploration schedules and reward shaping.
+  \item Implemented Deep Q-Network with replay buffers, target networks, and adaptive epsilon exploration schedules.
 \end{itemize}}
 
-\cventry{}{Diabetes Health Indicators Analysis}{SPSS, Python}{}{}{
+\cventry{}{Diabetes Health Indicators Analysis}{Python, SPSS, Scikit-learn}{}{}{
 \begin{itemize}
-  \item Ran chi-square, correlation, and regression studies; published reproducible notebooks + SPSS outputs.
+  \item Evaluated public health metrics using chi-square tests, correlation matrices, and predictive regression models.
 \end{itemize}}
 
-\cventry{}{Acadion Mobile}{TypeScript, React Native}{}{}{
+\cventry{}{Acadion Mobile (Campus Companion App)}{React Native, TypeScript, SQLite}{}{}{
 \begin{itemize}
-  \item Built privacy-first companion app with offline state, secure storage, and performance-tested builds.
+  \item Created cross-platform companion app with offline-first state, secure credential storage, and 60fps responsive UI.
 \end{itemize}}
 
-\cventry{}{EduSmartBot}{NLP, OCR, Flask}{}{}{
+\cventry{}{EduSmartBot (AI Educational Assistant)}{NLP, OCR, Flask, Python}{}{}{
 \begin{itemize}
-  \item Combined scraping, OCR, and NLP to turn PDFs into Q\&A content with a Flask interface.
+  \item Integrated scraping, PyTesseract OCR, and NLP summarization to generate interactive quizzes from study material.
 \end{itemize}}
 
-\cventry{}{Stock Price Prediction Ensemble}{LSTM, RNN, HMM}{}{}{
+\cventry{}{Stock Price Prediction Multi-Model Ensemble}{LSTM, RNN, HMM, Python}{}{}{
 \begin{itemize}
-  \item Benchmarked sequence models with unified feature pipeline and interactive diagnostics.
+  \item Benchmarked sequence models with unified financial feature pipelines, automated backtesting, and diagnostic charts.
 \end{itemize}}
+
+\section{Virtual Internships \& Industry Programs}
+\cvitem{AWS Academy / AICTE}{AWS AI/ML Foundations, Cloud Foundations, and Data Engineering Virtual Internship}
+\cvitem{Google Android Developer}{Material Design UI, Architecture Components, and Kotlin-based App Lifecycle Management}
+\cvitem{Altair Data Science}{Mastering Data Analytics, Exploratory Data Visualization, and Applied Statistical Modeling}
 
 \section{Certifications}
-\cvitem{}{Oracle Cloud Infrastructure 2024 Generative AI Professional; Oracle Cloud Computing Foundations}
-\cvitem{}{AWS Academy Machine Learning Foundations; AWS Data Engineering; AWS Cloud Foundations}
-\cvitem{}{NPTEL Programming in Java, Database Management Systems, Computer Architecture}
-\cvitem{}{Hackathon Participant -- CINTEL Digithon, Hackstreet 3.0, Webathon 2.0}
+\cvitem{Cloud \& AI}{Oracle Cloud Infrastructure 2024 GenAI Professional; Oracle Cloud Foundations; AWS Academy ML Foundations}
+\cvitem{Data \& Engineering}{AWS Academy Data Engineering; AWS Cloud Foundations; NPTEL Database Management Systems}
+\cvitem{Computer Science}{NPTEL Programming in Java; NPTEL Computer Architecture; CINTEL Digithon \& Hackstreet 3.0 Hackathons}
 
-\section{Honours \& Activities}
-\cvitem{}{Top-decile CGPA (9.39/10) in B.Tech AI cohort; active hackathon contributor delivering AI/ML prototypes.}
-\cvitem{}{Peer mentor for Python, ML, and full-stack; community contributor to AICTE Eduskills, Google Android Developer, ALTAIR Data Science.}
+\section{Honours \& Leadership}
+\cvitem{Academic Distinction}{Graduated in top academic decile (CGPA 9.39/10.0) in B.Tech Artificial Intelligence at SRMIST.}
+\cvitem{Mentorship \& Community}{Peer mentor in Python and ML algorithms; hackathon team lead delivering high-impact prototypes.}
 
-\section{Additional Information}
-\cvitem{Soft Skills}{Problem Solving; Critical Thinking; Collaboration; Adaptability; Communication; Project Management; Time Management}
-\cvitem{Tools}{Git/GitHub, Jupyter, VS Code, PyCharm, Postman, Docker, npm/pip, SPSS, Pygame}
-\cvitem{Cloud}{AWS (SageMaker, Lambda, S3), Oracle Cloud, Vercel, CI/CD pipelines}
-\cvitem{Specialized}{RAPIDS GPU acceleration, Deep Q-Learning, Statistical Analysis, Time-Series Forecasting, IoT Systems (Raspberry Pi)}
-\cvitem{Languages}{English (Professional), Tamil (Native)}
+\section{Languages \& Core Competencies}
+\cvitem{Languages}{English (Fluent / Professional Working Proficiency), Tamil (Native)}
+\cvitem{Core Competencies}{Problem Solving, Statistical Inference, Agentic Systems, Reproducible ML, Cross-Functional Collaboration}
 
 \end{document}

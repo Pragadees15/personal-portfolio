@@ -4,6 +4,7 @@ export type EducationItem = {
   degree: string;
   institution: string;
   location?: string;
+  period?: string;
   meta?: string;
 };
 
@@ -89,19 +90,29 @@ export const researchInterests = [
 
 export const education: EducationItem[] = [
   {
+    degree: "M.Sc. Applied Data Science",
+    institution: "Heriot-Watt University",
+    location: "Edinburgh, United Kingdom",
+    period: "2026 — 2027",
+    meta: "1-Year Programme • Started Sep 2026 (Expected 2027)",
+  },
+  {
     degree: "B.Tech, Artificial Intelligence",
     institution: "SRM Institute of Science and Technology",
     location: "Chennai, India",
+    period: "2022 — 2026",
     meta: "CGPA 9.39/10.0 | Graduated: May 2026",
   },
   {
     degree: "Higher Secondary (Class 12)",
     institution: "Jeeva Velu Intl. School",
+    period: "2020 — 2022",
     meta: "2022 • 81.8% (Computer Science)",
   },
   {
     degree: "Secondary (Class 10)",
     institution: "Sri Siksha Kendra Intl. School",
+    period: "2018 — 2020",
     meta: "2020 • 83.4%",
   },
 ];

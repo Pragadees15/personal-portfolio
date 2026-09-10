@@ -12,6 +12,11 @@ type LogoCandidate = { src: string; alt: string };
 
 function getInstitutionLogoCandidates(name: string): LogoCandidate[] {
   const k = name.toLowerCase();
+  if (k.includes("heriot-watt") || k.includes("heriot watt")) {
+    return [
+      { src: "/logos/heriot-watt.svg", alt: "Heriot-Watt University" },
+    ];
+  }
   if (k.includes("srm")) {
     return [
       { src: "/logos/SRM.png", alt: "SRM Institute of Science and Technology" },
@@ -96,7 +101,7 @@ function EducationRow({
   isLast: boolean;
 }) {
   const grade = getGradeInfo(item.meta);
-  const isPursuing = item.meta?.toLowerCase().includes("expected");
+  const isPursuing = /(expected|pursuing|present|started)/i.test(item.meta ?? "");
 
   return (
     <article
@@ -138,9 +143,7 @@ function EducationRow({
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="chip-mono">
               <Calendar className="h-3 w-3" />
-              {/(Expected|Graduated)/i.test(item.meta ?? "")
-                ? "2022 — 2026"
-                : item.meta?.match(/\b20\d{2}\b/)?.[0] || "Present"}
+              {item.period || item.meta?.match(/\b20\d{2}\b/)?.[0] || "Present"}
             </span>
             {isPursuing && (
               <span className="chip-mono text-foreground border-foreground/40">
@@ -169,7 +172,7 @@ function EducationRow({
           </div>
         ) : (
           <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.16em]">
-            Completed
+            {isPursuing ? "In Progress" : "Completed"}
           </span>
         )}
       </div>
@@ -188,10 +191,11 @@ export function Education() {
       </SectionHeading>
 
       <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Pragadeeswaran K is a B.Tech Artificial Intelligence
-        graduate of SRM Institute of Science and Technology, with a CGPA of
-        9.39/10. Coursework spans deep learning, computer vision,
-        reinforcement learning, statistics and modern ML systems —
+        Pragadeeswaran K is currently pursuing an MSc in Applied Data Science
+        at Heriot-Watt University, Edinburgh, and holds a B.Tech in Artificial
+        Intelligence from SRM Institute of Science and Technology (CGPA
+        9.39/10). Coursework spans machine learning, applied data science,
+        computer vision, reinforcement learning, statistics, and modern ML systems —
         complemented by independent research and open-source projects.
       </p>
 
