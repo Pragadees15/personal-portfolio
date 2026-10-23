@@ -151,14 +151,6 @@ export function Leadership() {
         {" people, not just for them."}
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Building human-centered AI is a team sport. The work below — leading
-        hackathon pods, maintaining open-source experience kits and
-        facilitating community programs — is where I&apos;ve practiced
-        moving from solo prototypes to shared, reusable software with
-        teammates and contributors.
-      </p>
-
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
         {leadership.map((activity, i) => {
           const Icon = getIconForActivity(i);

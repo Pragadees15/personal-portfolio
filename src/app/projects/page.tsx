@@ -111,14 +111,6 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <p className="-mt-6 mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        A curated archive of AI/ML and full-stack projects by
-        {" "}<span className="text-foreground">{profile.name}</span> — from
-        GPU-accelerated NLP and deep reinforcement learning agents to
-        privacy-first mobile apps and developer tools. Each card shows the
-        stack, the outcome and a link to the source.
-      </p>
-
       <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Use the filter bar below to narrow by language or framework, sort
         alphabetically, or jump straight to the GitHub repository. Looking

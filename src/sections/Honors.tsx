@@ -237,14 +237,6 @@ export function Honors() {
         {" & big lessons."}
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        A handful of recognitions earned along the way — top-decile academic
-        performance, national virtual internships, multi-cloud
-        certifications, hackathons and open-source experience kits. Each one
-        came with a lesson that&apos;s shaped how I approach AI/ML
-        engineering today.
-      </p>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
         {honors.map((honor, index) => (
           <HonorCard key={honor.title} honor={honor} index={index} />

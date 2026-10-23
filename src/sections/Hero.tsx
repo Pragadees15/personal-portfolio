@@ -9,6 +9,7 @@ import {
   Github,
   FileText,
   MapPin,
+  Zap,
 } from "lucide-react";
 
 import { profile } from "@/data/resume";
@@ -30,7 +31,8 @@ const ROLES = [
 export function Hero({ avatarUrl }: HeroProps) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [time, setTime] = useState("");
+  const [tnTime, setTnTime] = useState("");
+  const [ediTime, setEdiTime] = useState("");
 
   useEffect(() => {
     const onResize = () => setIsMobile(isMobileDevice());
@@ -38,9 +40,17 @@ export function Hero({ avatarUrl }: HeroProps) {
 
     const updateTime = () => {
       const now = new Date();
-      setTime(
+      setTnTime(
         new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(now),
+      );
+      setEdiTime(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/London",
           hour: "numeric",
           minute: "2-digit",
           hour12: true,
@@ -54,7 +64,7 @@ export function Hero({ avatarUrl }: HeroProps) {
     });
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("open-resume-viewer", open);
-    const id = window.setInterval(updateTime, 60_000);
+    const id = window.setInterval(updateTime, 10_000);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -89,9 +99,20 @@ export function Hero({ avatarUrl }: HeroProps) {
           </div>
 
           <div className="col-span-2 sm:col-span-3 flex flex-col gap-1 sm:items-end sm:text-right">
-            <span className="section-label">
-              {profile.location} · {time || "—"}
-            </span>
+            <div
+              className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:justify-end font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums"
+              title="Tamil Nadu (IST, Asia/Kolkata) · Edinburgh (GMT/BST, Europe/London)"
+            >
+              <span className="inline-flex items-center gap-1">
+                <span className="text-foreground font-medium">TN</span> {tnTime || "—"}
+                <span className="text-[9px] opacity-60">IST</span>
+              </span>
+              <span className="opacity-30">/</span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-foreground font-medium">EDI</span> {ediTime || "—"}
+                <span className="text-[9px] opacity-60">UK</span>
+              </span>
+            </div>
             <span className="font-mono text-xs text-foreground inline-flex items-center gap-2 sm:justify-end">
               <span className="status-dot" />
               Available for work
@@ -145,6 +166,17 @@ export function Hero({ avatarUrl }: HeroProps) {
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>Read the Résumé</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new Event("open-recruiter-mode"))
+                }
+                className="btn-ghost-mono"
+                title="60-second summary for hiring managers"
+              >
+                <Zap className="h-3.5 w-3.5 text-[var(--accent-lime)]" />
+                <span>60s Pitch</span>
               </button>
               <a
                 href={profile.github}

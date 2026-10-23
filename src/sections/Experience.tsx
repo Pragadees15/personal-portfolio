@@ -218,13 +218,6 @@ export function Experience() {
         <em className="italic">applied AI</em>.
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        A condensed timeline of where I&apos;ve shipped real software — from
-        embedded firmware on ESP32 devices to AI/ML student research and
-        production-grade open-source work. Each role below pairs a clear
-        outcome with the practices that made it repeatable.
-      </p>
-
       <div className="border-t border-foreground/10">
         {sortedExperiences.map((exp, i) => {
           const isPresent = exp.end?.toLowerCase().includes("present");

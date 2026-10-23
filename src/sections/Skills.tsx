@@ -1,8 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import { Grid, Network } from "lucide-react";
 import { skillsGrouped } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { cn } from "@/lib/utils";
+
+const SkillMap = dynamic(() => import("@/components/SkillMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[460px] w-full rounded-xl border border-foreground/10 bg-secondary/30 animate-pulse" />
+  ),
+});
 
 /**
  * Skill icons render as CSS masks of the SimpleIcons SVGs, painted with
@@ -137,6 +147,8 @@ export function Skills() {
     ...skillsGrouped.tools,
   ];
 
+  const [viewMode, setViewMode] = useState<"marquee" | "graph">("marquee");
+
   return (
     <section
       id="skills"
@@ -147,15 +159,7 @@ export function Skills() {
         {" arsenal."}
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Pragadeeswaran K works across the full ML stack — from Python, PyTorch
-        and TensorFlow for deep learning research, to Next.js, React and
-        Tailwind for shipping AI products. The trade-craft below is grouped
-        by the layer it serves: languages, AI/ML frameworks, data science,
-        web, cloud and developer tools.
-      </p>
-
-      <div className="mb-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4 text-sm">
+      <div className="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4 text-sm">
         {groups.map((g) => (
           <div key={g.title} className="flex items-center gap-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground tabular-nums">
@@ -166,12 +170,53 @@ export function Skills() {
         ))}
       </div>
 
+      {/* View Mode Toggle */}
+      <div className="flex items-center justify-between gap-4 mb-8">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          Presentation
+        </span>
+        <div className="inline-flex rounded-lg border border-foreground/15 p-1 bg-secondary/40">
+          <button
+            type="button"
+            onClick={() => setViewMode("marquee")}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-[0.14em] rounded-md transition-colors",
+              viewMode === "marquee"
+                ? "bg-foreground text-background font-semibold shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Grid className="h-3.5 w-3.5" />
+            <span>Tape Grid</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("graph")}
+            className={cn(
+              "flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-[0.14em] rounded-md transition-colors",
+              viewMode === "graph"
+                ? "bg-foreground text-background font-semibold shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Network className="h-3.5 w-3.5" />
+            <span>Interactive Graph</span>
+          </button>
+        </div>
+      </div>
+
       <div className="rule-h" />
 
-      <div className="my-10 flex flex-col gap-5">
-        <Marquee items={row1} direction="left" durationSec={42} />
-        <Marquee items={row2} direction="right" durationSec={50} />
-      </div>
+      {viewMode === "marquee" ? (
+        <div className="my-10 flex flex-col gap-5">
+          <Marquee items={row1} direction="left" durationSec={42} />
+          <Marquee items={row2} direction="right" durationSec={50} />
+        </div>
+      ) : (
+        <div className="my-8">
+          <SkillMap />
+        </div>
+      )}
 
       <div className="rule-h" />
     </section>

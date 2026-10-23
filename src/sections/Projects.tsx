@@ -100,12 +100,6 @@ export default async function Projects() {
         A small <em className="italic">archive</em>
         {" of things I've made."}
       </SectionHeading>
-      <p className="-mt-6 mb-12 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        A curated set of AI/ML and full-stack projects that show how I move
-        from research ideas to reliable, shipped products — from
-        GPU-accelerated pipelines to production-ready tools and education
-        apps.
-      </p>
       <ProjectsClient projects={projects} />
     </section>
   );

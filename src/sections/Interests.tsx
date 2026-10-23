@@ -157,14 +157,6 @@ export function Interests() {
         {" over."}
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        These are the research and engineering threads I keep pulling on —
-        from computer vision and deep learning to reinforcement learning,
-        agentic AI, generative models and efficient ML for the edge.
-        Together they shape the kind of human-centered AI products I most
-        enjoy building.
-      </p>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
         {researchInterests.map((interest, idx) => (
           <InterestCard key={interest} interest={interest} index={idx} />

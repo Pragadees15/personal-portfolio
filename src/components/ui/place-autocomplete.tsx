@@ -178,12 +178,13 @@ function usePlaceSearch({
     const [hasSearched, setHasSearched] = React.useState(false)
 
     const debouncedQuery = useDebounce(query, debounceMs)
+    const isQueryEmpty = !debouncedQuery.trim()
+    const searchUrl = isQueryEmpty
+        ? ""
+        : buildSearchUrl({ query: debouncedQuery, ...props })
 
     React.useEffect(() => {
-        if (!debouncedQuery.trim()) {
-            setResults([])
-            setIsLoading(false)
-            setHasSearched(false)
+        if (!searchUrl) {
             return
         }
 
@@ -195,8 +196,7 @@ function usePlaceSearch({
             setHasSearched(true)
 
             try {
-                const url = buildSearchUrl({ query: debouncedQuery, ...props })
-                const response = await fetch(url, {
+                const response = await fetch(searchUrl, {
                     signal: abortController.signal,
                 })
 
@@ -228,9 +228,14 @@ function usePlaceSearch({
         fetchResults()
 
         return () => abortController.abort()
-    }, [debouncedQuery, props])
+    }, [searchUrl])
 
-    return { results, isLoading, error, hasSearched }
+    return {
+        results: isQueryEmpty ? [] : results,
+        isLoading: isQueryEmpty ? false : isLoading,
+        error: isQueryEmpty ? null : error,
+        hasSearched: isQueryEmpty ? false : hasSearched,
+    }
 }
 
 function PlaceAutocomplete({

@@ -48,7 +48,9 @@ export function PdfViewer({
   
   // Store the onLoadSuccess callback in a ref to avoid re-renders
   const onLoadSuccessRef = useRef(onLoadSuccess);
-  onLoadSuccessRef.current = onLoadSuccess;
+  useEffect(() => {
+    onLoadSuccessRef.current = onLoadSuccess;
+  }, [onLoadSuccess]);
 
   // Load react-pdf module once
   useEffect(() => {
@@ -143,11 +145,13 @@ export function PdfViewer({
   const documentKey = useMemo(() => `${file}::${reloadSeed}`, [file, reloadSeed]);
 
   // Reset states when document changes
-  useEffect(() => {
+  const [prevDocumentKey, setPrevDocumentKey] = useState(documentKey);
+  if (prevDocumentKey !== documentKey) {
+    setPrevDocumentKey(documentKey);
     setDocumentLoaded(false);
     setPageRendered(false);
     setLoadError(null);
-  }, [documentKey]);
+  }
 
   // Memoized callbacks - CRITICAL to prevent re-renders
   const handleLoadSuccess = useCallback(({ numPages: totalPages }: { numPages: number }) => {

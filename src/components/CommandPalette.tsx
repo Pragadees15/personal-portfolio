@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { profile } from "@/data/resume";
+import { Sparkles, ArrowUpRight } from "lucide-react";
+import { buildPassages, scoreQueryAgainstPassage } from "@/components/AskMeAnything";
 
 type Action = {
   id: string;
@@ -60,6 +62,16 @@ export function CommandPalette() {
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     return [
+      {
+        id: "recruiter-pitch",
+        label: "Open Recruiter Brief (60s Pitch)",
+        keywords: "recruiter pitch hiring summary tl;dr 60s brief hr interview",
+        kbd: "⌘P",
+        onRun: () => {
+          setOpen(false);
+          window.dispatchEvent(new Event("open-recruiter-mode"));
+        },
+      },
       { id: "go-terminal", label: "Go to Developer Terminal", keywords: "terminal console", onRun: jump("terminal") },
       { id: "go-about", label: "Go to About", keywords: "about summary", onRun: jump("about") },
       { id: "go-skills", label: "Go to Skills", keywords: "skills tech stack", onRun: jump("skills") },
@@ -70,10 +82,28 @@ export function CommandPalette() {
       {
         id: "copy-email",
         label: "Copy Email Address",
-        keywords: "email clipboard",
+        keywords: "email clipboard contact",
         kbd: "Enter",
         onRun: () => {
           navigator.clipboard.writeText(profile.email);
+          setOpen(false);
+        },
+      },
+      {
+        id: "copy-phone-uk",
+        label: `Copy UK Mobile (${profile.phoneUK})`,
+        keywords: "phone mobile uk call edinburgh telephone",
+        onRun: () => {
+          navigator.clipboard.writeText(profile.phoneUK);
+          setOpen(false);
+        },
+      },
+      {
+        id: "copy-phone-in",
+        label: `Copy India Direct (${profile.phoneIN})`,
+        keywords: "phone mobile india call tamil nadu telephone",
+        onRun: () => {
+          navigator.clipboard.writeText(profile.phoneIN);
           setOpen(false);
         },
       },
@@ -199,6 +229,17 @@ export function CommandPalette() {
     return actions.filter((a) => `${a.label} ${a.keywords ?? ""}`.toLowerCase().includes(q));
   }, [query, actions]);
 
+  const aiResults = useMemo(() => {
+    const q = query.trim();
+    if (q.length < 2) return [];
+    const passages = buildPassages();
+    return passages
+      .map((p) => ({ passage: p, score: scoreQueryAgainstPassage(q, p) }))
+      .filter((item) => item.score > 0.12)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }, [query]);
+
   const handleKey = useCallback(
     (e: KeyboardEvent) => {
       const isMac = navigator.platform.toLowerCase().includes("mac");
@@ -280,6 +321,55 @@ export function CommandPalette() {
             <span className="hidden sm:inline">↑/↓ navigate · ⏎ run · esc close</span>
             <span className="sm:hidden text-[10px]">Tap to select</span>
           </div>
+
+          {aiResults.length > 0 && (
+            <div className="mt-3 mb-2 rounded-lg border border-[var(--accent-lime)]/30 bg-[var(--accent-lime)]/5 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)] font-semibold mb-2">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>AI Knowledge Match</span>
+              </div>
+              <div className="space-y-2">
+                {aiResults.map(({ passage }) => (
+                  <div
+                    key={passage.id}
+                    onClick={() => {
+                      setOpen(false);
+                      if (passage.href && passage.href.startsWith("http")) {
+                        window.open(passage.href, "_blank", "noopener,noreferrer");
+                      } else {
+                        const sectionMap: Record<string, string> = {
+                          summary: "about",
+                          interest: "interests",
+                          edu: "education",
+                          cert: "certifications",
+                          skills: "skills",
+                          proj: "projects",
+                          exp: "experience",
+                          honor: "honors",
+                          lead: "leadership",
+                          contact: "contact",
+                        };
+                        const prefix = passage.id.split("-")[0];
+                        const sectionId = sectionMap[prefix] || "about";
+                        const el = document.getElementById(sectionId);
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    className="group cursor-pointer rounded-md p-2 transition hover:bg-secondary/80 border border-foreground/5 bg-background/50"
+                  >
+                    <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+                      <span>{passage.title}</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-40 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                    <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                      {passage.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <ul
             ref={listRef}
             className="mt-3 max-h-[50vh] sm:max-h-72 overflow-y-auto overscroll-contain"

@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Background } from "@/components/Background";
 import HyperModeToggle from "@/components/HyperModeToggle";
 import CommandPalette from "@/components/CommandPalette";
+import RecruiterModal from "@/components/RecruiterModal";
 import { profile } from "@/data/resume";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { getGithubUsernameFromUrl } from "@/lib/github";
@@ -298,6 +299,7 @@ export default function RootLayout({
           <ThemeProvider>
             <HyperModeToggle />
             <CommandPalette />
+            <RecruiterModal />
             <Background />
             {children}
           </ThemeProvider>

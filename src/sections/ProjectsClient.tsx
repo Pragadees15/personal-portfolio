@@ -3,6 +3,7 @@
 import Image from "next/image";
 import {
   ArrowUpRight,
+  Cpu,
   ExternalLink,
   Github,
   Layers,
@@ -102,6 +103,39 @@ function getRemoteProjectImage(project: AnyProject): string | undefined {
   }
   return undefined;
 }
+
+const ARCH_PIPELINES: Record<string, string[]> = {
+  "GPU-Accelerated Fake News Detection System": [
+    "Raw Text Stream",
+    "NVIDIA cuDF Tokenizer",
+    "cuML Classifier",
+    "GPU Inference",
+  ],
+  "Autonomous Driving Simulation (Deep Q-Learning)": [
+    "Pygame Telemetry",
+    "State Feature Vector",
+    "DQN Replay Buffer",
+    "Continuous Control",
+  ],
+  "EduSmartBot (AI Educational Assistant)": [
+    "PDF / Web Stream",
+    "PyTesseract OCR",
+    "NLP Transformer",
+    "Automated Quiz Engine",
+  ],
+  "Acadion Mobile (SRM Academia Companion)": [
+    "SRM Portal API",
+    "Token Security Vault",
+    "Offline State Engine",
+    "React Native UX",
+  ],
+  "Stock Price Prediction (Multi-Model Ensemble)": [
+    "Market Time Series",
+    "Feature Engineering",
+    "HMM + LSTM Ensemble",
+    "Error Evaluation",
+  ],
+};
 
 export default function ProjectsClient({ projects }: ProjectsClientProps) {
   const [query, setQuery] = useState("");
@@ -340,6 +374,18 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                           +{(project.stack?.length ?? 0) - 3}
                         </span>
                       )}
+                    </div>
+                  )}
+
+                  {project.title && ARCH_PIPELINES[project.title] && (
+                    <div
+                      className="mt-3.5 pt-2 border-t border-foreground/10 flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground"
+                      title={`ML Pipeline: ${ARCH_PIPELINES[project.title].join(" ➔ ")}`}
+                    >
+                      <Cpu className="h-3 w-3 text-[var(--accent-lime)] shrink-0" />
+                      <span className="truncate">
+                        {ARCH_PIPELINES[project.title].join(" ➔ ")}
+                      </span>
                     </div>
                   )}
                 </div>

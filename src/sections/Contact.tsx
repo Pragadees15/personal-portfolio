@@ -10,6 +10,7 @@ import {
   Linkedin,
   Loader2,
   MapPin,
+  Phone,
   Send,
 } from "lucide-react";
 
@@ -29,13 +30,14 @@ export function Contact({ avatarUrl }: ContactProps) {
   const [status, setStatus] = useState<StatusState>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [time, setTime] = useState<string>("");
+  const [tnTime, setTnTime] = useState<string>("");
+  const [ediTime, setEdiTime] = useState<string>("");
   const [isWorkingHours, setIsWorkingHours] = useState(false);
 
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      setTime(
+      setTnTime(
         new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Kolkata",
           hour: "numeric",
@@ -43,17 +45,35 @@ export function Contact({ avatarUrl }: ContactProps) {
           hour12: true,
         }).format(now),
       );
-      const istHours = parseInt(
+      setEdiTime(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/London",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(now),
+      );
+      const tnHours = parseInt(
         new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Kolkata",
           hour: "numeric",
           hour12: false,
         }).format(now),
       );
-      setIsWorkingHours(istHours >= 10 && istHours <= 23);
+      const ediHours = parseInt(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/London",
+          hour: "numeric",
+          hour12: false,
+        }).format(now),
+      );
+      // Working hours if active in either Tamil Nadu (10:00 - 23:00 IST) or Edinburgh (09:00 - 20:00 GMT/BST)
+      setIsWorkingHours(
+        (tnHours >= 10 && tnHours <= 23) || (ediHours >= 9 && ediHours <= 20),
+      );
     };
     updateTime();
-    const t = setInterval(updateTime, 60_000);
+    const t = setInterval(updateTime, 10_000);
     return () => clearInterval(t);
   }, []);
 
@@ -165,10 +185,18 @@ export function Contact({ avatarUrl }: ContactProps) {
                 </p>
               </div>
             </div>
-            <span className="chip-mono">
-              <Clock className="h-3 w-3" />
-              {time || "—"}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5 justify-end">
+              <span className="chip-mono" title="Tamil Nadu Time (Asia/Kolkata · IST)">
+                <Clock className="h-3 w-3 text-muted-foreground" />
+                <span className="text-[10px] text-muted-foreground font-semibold">TN</span>
+                {tnTime || "—"}
+              </span>
+              <span className="chip-mono" title="Edinburgh Time (Europe/London · GMT/BST)">
+                <Clock className="h-3 w-3 text-muted-foreground" />
+                <span className="text-[10px] text-muted-foreground font-semibold">EDI</span>
+                {ediTime || "—"}
+              </span>
+            </div>
           </header>
 
           <div className="flex items-center gap-2">
@@ -191,9 +219,16 @@ export function Contact({ avatarUrl }: ContactProps) {
             what you&apos;re building.
           </p>
 
-          <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono uppercase tracking-[0.14em]">
-            <MapPin className="h-3.5 w-3.5" />
-            {profile.location}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs text-muted-foreground font-mono uppercase tracking-[0.14em]">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-foreground/80 shrink-0" />
+              Tamil Nadu, IN
+            </span>
+            <span className="hidden sm:inline opacity-30">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-foreground/80 shrink-0" />
+              Edinburgh, UK
+            </span>
           </div>
 
           <div className="rule-h" />
@@ -215,6 +250,43 @@ export function Contact({ avatarUrl }: ContactProps) {
                 <Copy className="h-4 w-4 text-muted-foreground" />
               )}
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href={`tel:${profile.phoneUK.replace(/\s+/g, "")}`}
+              className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
+              title="Call UK Mobile (+44 7344733803)"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    UK Mobile
+                  </span>
+                  <span className="block font-mono text-xs font-semibold text-foreground truncate">
+                    {profile.phoneUK}
+                  </span>
+                </div>
+              </div>
+            </a>
+            <a
+              href={`tel:${profile.phoneIN.replace(/[^+\d]/g, "")}`}
+              className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
+              title="Call India Direct (+91-9943692130)"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    India Direct
+                  </span>
+                  <span className="block font-mono text-xs font-semibold text-foreground truncate">
+                    {profile.phoneIN}
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

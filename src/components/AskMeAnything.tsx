@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { profile as resumeProfile, researchInterests, education, certifications, skillsGrouped, projects, experiences, honors, leadership } from "@/data/resume";
 import { profile as basicProfile } from "@/data/profile";
 
-type Passage = {
+export type Passage = {
   id: string;
   title: string;
   text: string;
@@ -19,7 +19,7 @@ function tokenize(text: string): string[] {
   return normalize(text).split(" ").filter(Boolean);
 }
 
-function scoreQueryAgainstPassage(query: string, passage: Passage): number {
+export function scoreQueryAgainstPassage(query: string, passage: Passage): number {
   const queryTokens = tokenize(query);
   if (queryTokens.length === 0) return 0;
 
@@ -50,7 +50,7 @@ function scoreQueryAgainstPassage(query: string, passage: Passage): number {
   return (overlap + bigramBonus) / normalization;
 }
 
-function buildPassages(): Passage[] {
+export function buildPassages(): Passage[] {
   const items: Passage[] = [];
 
   items.push({

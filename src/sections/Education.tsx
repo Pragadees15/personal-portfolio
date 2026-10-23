@@ -190,15 +190,6 @@ export function Education() {
         Where I learned to <em className="italic">think</em>.
       </SectionHeading>
 
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        Pragadeeswaran K is currently pursuing an MSc in Applied Data Science
-        at Heriot-Watt University, Edinburgh, and holds a B.Tech in Artificial
-        Intelligence from SRM Institute of Science and Technology (CGPA
-        9.39/10). Coursework spans machine learning, applied data science,
-        computer vision, reinforcement learning, statistics, and modern ML systems —
-        complemented by independent research and open-source projects.
-      </p>
-
       <div className="border-t border-foreground/10">
         {education.map((item, index) => (
           <EducationRow

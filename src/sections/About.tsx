@@ -10,11 +10,11 @@ import {
   Github,
   Linkedin,
   Mail,
-  MapPin,
 } from "lucide-react";
 
 import { profile, projects, education, researchInterests } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { DualLocationJourney } from "@/components/DualLocationJourney";
 
 type AboutProps = {
   avatarUrl: string;
@@ -136,23 +136,8 @@ export function About({ avatarUrl }: AboutProps) {
             </div>
           </div>
 
-          {/* LOCATION */}
-          <div className="col-span-2 card-flat hover-lift p-6 flex items-center gap-5 min-h-[120px]">
-            <div className="relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-foreground/15">
-              <MapPin className="h-4 w-4" />
-            </div>
-            <div className="flex-1">
-              <p className="section-label">Based in</p>
-              <p className="font-display italic text-2xl leading-tight mt-1">
-                {profile.location}
-              </p>
-            </div>
-            <span className="font-mono text-xs text-muted-foreground tabular-nums">
-              12.22°N
-              <br />
-              79.07°E
-            </span>
-          </div>
+          {/* DUAL LOCATION JOURNEY */}
+          <DualLocationJourney />
         </aside>
 
         {/* CONNECT */}

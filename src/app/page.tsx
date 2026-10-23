@@ -50,7 +50,7 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-y-10 gap-x-8">
             <div className="sm:col-span-6 lg:col-span-7 flex flex-col gap-6">
               <p className="font-display text-4xl sm:text-5xl leading-[0.96] max-w-2xl">
-                Made with curiosity in <em className="italic">Tiruvannamalai</em>
+                Made with curiosity in <em className="italic">Tiruvannamalai</em> &amp; <em className="italic">Edinburgh</em>
                 <span className="lime-mark">.</span>
               </p>
               <p className="text-muted-foreground max-w-md text-sm leading-relaxed">

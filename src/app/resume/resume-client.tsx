@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { isMobileDevice } from "@/lib/utils";
 import {
   ArrowLeft,
@@ -22,6 +23,7 @@ const STEPPER =
   "rounded-md border border-foreground/15 bg-background p-1.5 text-foreground hover:border-foreground/40 transition-colors disabled:opacity-30 disabled:cursor-not-allowed";
 
 export default function ResumeClient() {
+  const router = useRouter();
   const isMobile = isMobileDevice();
   const [zoom, setZoom] = useState(1);
   const [pageNumber, setPageNumber] = useState(1);
@@ -58,10 +60,10 @@ export default function ResumeClient() {
       if (window.history.length > 1) {
         window.history.back();
       } else {
-        window.location.href = "/";
+        router.push("/");
       }
     } catch {
-      window.location.href = "/";
+      router.push("/");
     }
   }
 

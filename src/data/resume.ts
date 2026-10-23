@@ -60,10 +60,13 @@ export type LeadershipItem = {
 export const profile = {
   name: "Pragadeeswaran K",
   role: "AI/ML Engineer",
-  location: "Tiruvannamalai, IN",
-  timezone: "IST (UTC+05:30)",
+  location: "Tamil Nadu, IN & Edinburgh, UK",
+  timezone: "IST (UTC+05:30) & GMT/BST",
   email: "pragadees1323@gmail.com",
-  phone: "+91-9943692130",
+  phone: "+44 7344733803",
+  phoneSecondary: "+91-9943692130",
+  phoneUK: "+44 7344733803",
+  phoneIN: "+91-9943692130",
   github: "https://github.com/Pragadees15",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
   // Short tagline for hero

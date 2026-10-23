@@ -178,8 +178,20 @@ export function Navbar() {
           </span>
         </div>
 
-        {/* Right cluster — command, theme, menu */}
+        {/* Right cluster — recruiter pitch, command, theme, menu */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new Event("open-recruiter-mode"))
+            }
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/10 px-3 h-9 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition hover:border-[var(--accent-lime)] hover:bg-[var(--accent-lime)]/20"
+            aria-label="Open 60-second recruiter brief"
+            title="60-second summary for hiring managers"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-lime)]" />
+            <span>60s Pitch</span>
+          </button>
           <button
             type="button"
             onClick={() =>
