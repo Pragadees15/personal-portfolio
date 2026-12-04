@@ -3,8 +3,8 @@ export const profile = {
   title: "AI/ML Engineer",
   location: "Edinburgh, UK & Tiruvannamalai, IN",
   email: "pragadees1323@gmail.com",
-  phone: "+44 7344733803",
-  phoneSecondary: "+91-9943692130",
+  phone: "+44 7344 733803",
+  phoneSecondary: "+91 99436 92130",
   github: "https://github.com/Pragadees15",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
   summary:

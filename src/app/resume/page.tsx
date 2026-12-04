@@ -1,4 +1,12 @@
-import { profile } from "@/data/resume";
+import {
+  certifications,
+  education,
+  experiences,
+  honors,
+  profile,
+  projects,
+  skillsGrouped,
+} from "@/data/resume";
 import { getSiteUrl } from "@/lib/site";
 import ResumePageClient from "./resume-page-client";
 
@@ -7,7 +15,9 @@ export const dynamic = "force-static";
 const siteUrl = getSiteUrl();
 
 export const metadata = {
-  title: "Résumé — AI/ML Engineer Building Human-Centered AI",
+  title: {
+    absolute: "Pragadeeswaran K — Résumé | AI/ML Engineer",
+  },
   description:
     "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI. Computer vision, deep learning, reinforcement learning and efficient ML systems experience (CGPA 9.39/10).",
   alternates: {
@@ -15,7 +25,7 @@ export const metadata = {
     types: { "text/markdown": "/resume.md" },
   },
   openGraph: {
-    title: "Résumé — Pragadeeswaran K",
+    title: "Pragadeeswaran K — Résumé | AI/ML Engineer",
     description:
       "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI.",
     url: "/resume",
@@ -30,7 +40,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Résumé — Pragadeeswaran K",
+    title: "Pragadeeswaran K — Résumé | AI/ML Engineer",
     description:
       "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI.",
     images: ["/resume/opengraph-image"],
@@ -85,7 +95,7 @@ const breadcrumbSchema = {
 
 export default function ResumePage() {
   return (
-    <>
+    <main className="min-h-[100dvh] bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeSchema) }}
@@ -95,7 +105,177 @@ export default function ResumePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <ResumePageClient />
-    </>
+
+      {/* Crawlable static HTML résumé summary for search engines, screen readers, and <noscript> */}
+      <section
+        id="resume-summary"
+        aria-label="Static résumé summary"
+        className="site-container border-t border-foreground/10 py-12 sm:py-16 space-y-10"
+      >
+        <noscript>
+          <div className="rounded-md border border-foreground/20 bg-secondary/40 p-4 text-sm">
+            <p>
+              Interactive PDF rendering requires JavaScript. You can{" "}
+              <a href="/resume.pdf" className="underline font-medium">
+                download the résumé PDF directly
+              </a>{" "}
+              or read the complete HTML summary below.
+            </p>
+          </div>
+        </noscript>
+
+        <header className="space-y-3 border-b border-foreground/10 pb-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            Curriculum Vitae · Plain-Text Summary
+          </p>
+          <h2 className="font-display italic text-3xl sm:text-4xl">
+            {profile.name} — {profile.role}
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
+            {profile.summary}
+          </p>
+          <p className="font-mono text-xs text-muted-foreground">
+            {profile.location} · {profile.email} ·{" "}
+            <a href={profile.github} className="underline">
+              GitHub
+            </a>{" "}
+            ·{" "}
+            <a href={profile.linkedin} className="underline">
+              LinkedIn
+            </a>{" "}
+            ·{" "}
+            <a href="/resume.pdf" className="underline">
+              Download PDF
+            </a>
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="space-y-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Experience
+            </h3>
+            <ul className="space-y-5">
+              {experiences.map((exp) => (
+                <li key={exp.title} className="space-y-1.5">
+                  <p className="font-medium text-foreground">
+                    {exp.title} — {exp.org}
+                  </p>
+                  {(exp.start || exp.end || exp.location) && (
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {[
+                        [exp.start, exp.end].filter(Boolean).join(" — "),
+                        exp.location,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
+                  <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                    {exp.bullets.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Education
+              </h3>
+              <ul className="space-y-4">
+                {education.map((edu) => (
+                  <li key={edu.degree} className="space-y-1">
+                    <p className="font-medium text-foreground">
+                      {edu.degree} — {edu.institution}
+                    </p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {[edu.location, edu.period, edu.meta]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Selected Projects
+              </h3>
+              <ul className="space-y-3">
+                {projects
+                  .filter((p) => p.featured)
+                  .map((proj) => (
+                    <li key={proj.title} className="space-y-1">
+                      <p className="font-medium text-foreground">
+                        {proj.title}{" "}
+                        <span className="font-mono text-xs text-muted-foreground">
+                          ({proj.stack.join(", ")})
+                        </span>
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {proj.bullets[0]}
+                      </p>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Technical Skills
+              </h3>
+              <dl className="space-y-1 text-sm text-muted-foreground">
+                <div>
+                  <dt className="inline font-medium text-foreground">Languages: </dt>
+                  <dd className="inline">{skillsGrouped.languages.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">AI / ML: </dt>
+                  <dd className="inline">{skillsGrouped.aiMl.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">Data Science: </dt>
+                  <dd className="inline">{skillsGrouped.dataScience.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">Web &amp; Backend: </dt>
+                  <dd className="inline">{skillsGrouped.web.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">Cloud &amp; DevOps: </dt>
+                  <dd className="inline">{skillsGrouped.cloudDevops.join(", ")}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Credentials &amp; Honors ({certifications.length} total)
+              </h3>
+              <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                {honors.map((h) => (
+                  <li key={h.title}>
+                    <span className="text-foreground font-medium">{h.title}</span> —{" "}
+                    {h.description}
+                  </li>
+                ))}
+                {certifications.map((c) => (
+                  <li key={c.title}>
+                    {c.title}
+                    {c.issued ? ` (${c.issued}${c.expires ? ` · Expires ${c.expires}` : ""})` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
 

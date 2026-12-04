@@ -46,7 +46,7 @@ export function Contact({ avatarUrl }: ContactProps) {
         }).format(now),
       );
       setEdiTime(
-        new Intl.DateTimeFormat("en-GB", {
+        new Intl.DateTimeFormat("en-US", {
           timeZone: "Europe/London",
           hour: "numeric",
           minute: "2-digit",
@@ -188,12 +188,12 @@ export function Contact({ avatarUrl }: ContactProps) {
             <div className="flex flex-wrap items-center gap-1.5 justify-end">
               <span className="chip-mono" title="Tamil Nadu Time (Asia/Kolkata · IST)">
                 <Clock className="h-3 w-3 text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground font-semibold">TN</span>
+                <span className="text-[10px] text-muted-foreground font-semibold">TN</span>{" "}
                 {tnTime || "—"}
               </span>
               <span className="chip-mono" title="Edinburgh Time (Europe/London · GMT/BST)">
                 <Clock className="h-3 w-3 text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground font-semibold">EDI</span>
+                <span className="text-[10px] text-muted-foreground font-semibold">EDI</span>{" "}
                 {ediTime || "—"}
               </span>
             </div>
@@ -256,7 +256,7 @@ export function Contact({ avatarUrl }: ContactProps) {
             <a
               href={`tel:${profile.phoneUK.replace(/\s+/g, "")}`}
               className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
-              title="Call UK Mobile (+44 7344733803)"
+              title={`Call UK Mobile (${profile.phoneUK})`}
             >
               <div className="flex items-center gap-2 min-w-0">
                 <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />
@@ -273,7 +273,7 @@ export function Contact({ avatarUrl }: ContactProps) {
             <a
               href={`tel:${profile.phoneIN.replace(/[^+\d]/g, "")}`}
               className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
-              title="Call India Direct (+91-9943692130)"
+              title={`Call India Direct (${profile.phoneIN})`}
             >
               <div className="flex items-center gap-2 min-w-0">
                 <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />

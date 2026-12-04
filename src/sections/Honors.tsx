@@ -20,11 +20,11 @@ function getHonorLogoCandidates(...parts: Array<string | undefined>): LogoCandid
   const k = parts.filter(Boolean).join(" ").toLowerCase();
   if (!k) return [];
 
-  if (k.includes("srm") || k.includes("cgpa")) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
-  }
   if (k.includes("nptel")) {
     return [{ src: "/logos/nptel.jpeg", alt: "NPTEL", kind: "plate" }];
+  }
+  if (k.includes("srm") || k.includes("cgpa")) {
+    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
   }
   if (k.includes("aws")) {
     return [

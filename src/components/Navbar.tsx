@@ -155,10 +155,10 @@ export function Navbar() {
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Pragadeeswaran K
+              Pragadeeswaran K{" "}
             </span>
             <span className="font-display text-base italic -mt-0.5">
-              AI/ML Engineer
+              <span className="sr-only">— </span>AI/ML Engineer
             </span>
           </span>
         </Link>

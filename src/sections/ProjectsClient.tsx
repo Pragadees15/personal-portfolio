@@ -105,35 +105,35 @@ function getRemoteProjectImage(project: AnyProject): string | undefined {
 }
 
 const ARCH_PIPELINES: Record<string, string[]> = {
-  "GPU-Accelerated Fake News Detection System": [
-    "Raw Text Stream",
-    "NVIDIA cuDF Tokenizer",
-    "cuML Classifier",
-    "GPU Inference",
-  ],
-  "Autonomous Driving Simulation (Deep Q-Learning)": [
-    "Pygame Telemetry",
-    "State Feature Vector",
-    "DQN Replay Buffer",
-    "Continuous Control",
-  ],
-  "EduSmartBot (AI Educational Assistant)": [
-    "PDF / Web Stream",
-    "PyTesseract OCR",
-    "NLP Transformer",
-    "Automated Quiz Engine",
-  ],
-  "Acadion Mobile (SRM Academia Companion)": [
+  "Acadion Mobile": [
     "SRM Portal API",
     "Token Security Vault",
     "Offline State Engine",
     "React Native UX",
   ],
-  "Stock Price Prediction (Multi-Model Ensemble)": [
-    "Market Time Series",
-    "Feature Engineering",
-    "HMM + LSTM Ensemble",
-    "Error Evaluation",
+  EduSmartBot: [
+    "PDF / Web Stream",
+    "PyTesseract OCR",
+    "Ollama LLM",
+    "Adaptive Quiz Engine",
+  ],
+  "Seat Finder": [
+    "SRMIST Exam Portal",
+    "Parallel Fan-Out",
+    "Venue Parser",
+    "PNG / PDF Export",
+  ],
+  "Self-Driving Car": [
+    "9 Ray-Cast Sensors",
+    "State Vector",
+    "PyTorch DQN",
+    "60+ FPS Control",
+  ],
+  "GPU-Accelerated Fake News Detection System": [
+    "Raw Text Stream",
+    "NVIDIA cuDF Tokenizer",
+    "cuML Classifier",
+    "GPU Inference",
   ],
 };
 
@@ -356,7 +356,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                     />
                   </header>
 
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground line-clamp-2">
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
                     {project.bullets && project.bullets.length > 0
                       ? project.bullets[0]
                       : `Outcome-focused build using ${project.stack?.[0] ?? "modern tooling"} to solve a real problem with a clean user experience.`}

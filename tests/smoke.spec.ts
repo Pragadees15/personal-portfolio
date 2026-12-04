@@ -8,7 +8,7 @@ test("home page loads", async ({ page }) => {
 
 test("resume page loads", async ({ page }) => {
   await page.goto("/resume");
-  await expect(page).toHaveTitle(/Resume/i);
+  await expect(page).toHaveTitle(/R[eé]sum[eé]/i);
 });
 
 test("projects filtering shows empty state for unlikely query", async ({ page }) => {

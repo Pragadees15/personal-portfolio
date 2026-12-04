@@ -177,7 +177,7 @@ export default function DevTerminal() {
               <div className="mt-1 w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_10px_2px_rgba(59,130,246,0.5)]" />
               <div>
                 <span className="font-bold text-zinc-100">Personal Portfolio</span>
-                <p className="text-zinc-400 text-sm">Next.js 15, React 19, Tailwind CSS. You are here.</p>
+                <p className="text-zinc-400 text-sm">Next.js 16, React 19, Tailwind CSS. You are here.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">

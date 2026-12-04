@@ -29,12 +29,11 @@ export function Terminal() {
         <aside className="lg:col-span-4 order-2 lg:order-1 space-y-6">
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             A small, on-page terminal — built because nothing communicates
-            engineer-energy quite like a blinking caret. Try
-            <span className="mx-1 inline-flex items-center font-mono text-foreground"> whoami</span>
-            ,
-            <span className="mx-1 inline-flex items-center font-mono text-foreground"> projects</span>
-            or
-            <span className="mx-1 inline-flex items-center font-mono text-foreground"> contact</span>
+            engineer-energy quite like a blinking caret. Try{" "}
+            <span className="inline-flex items-center font-mono text-foreground">whoami</span>,{" "}
+            <span className="inline-flex items-center font-mono text-foreground">projects</span>{" "}
+            or{" "}
+            <span className="inline-flex items-center font-mono text-foreground">contact</span>{" "}
             to start.
           </p>
           <div className="grid grid-cols-2 gap-3 max-w-xs">

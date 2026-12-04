@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { profile } from "@/data/resume";
+import { FEATURED_PROJECT_COUNT, profile } from "@/data/resume";
 import {
   Briefcase,
   Check,
@@ -116,8 +116,8 @@ export function RecruiterModal() {
                 <span className="text-foreground">Heriot-Watt University, Edinburgh, UK</span>.
               </p>
               <p>
-                🏛️ <strong className="text-foreground">B.Tech in Artificial Intelligence</strong> from{" "}
-                <span className="text-foreground">SRM Institute of Science & Technology</span> —{" "}
+                B.Tech in Artificial Intelligence from{" "}
+                <span className="text-foreground">SRMIST</span> —{" "}
                 <span className="font-mono text-foreground font-semibold">CGPA 9.39/10</span> (Top Decile).
               </p>
             </div>
@@ -144,8 +144,8 @@ export function RecruiterModal() {
               <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground">CGPA / 10</p>
             </div>
             <div className="rounded border border-foreground/10 p-2.5 text-center">
-              <span className="font-mono text-lg font-bold tabular-nums text-foreground">10+</span>
-              <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground">Shipped AI Builds</p>
+              <span className="font-mono text-lg font-bold tabular-nums text-foreground">{FEATURED_PROJECT_COUNT}</span>
+              <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground">Featured Builds</p>
             </div>
             <div className="rounded border border-foreground/10 p-2.5 text-center">
               <span className="font-mono text-lg font-bold tabular-nums text-foreground">Dual</span>

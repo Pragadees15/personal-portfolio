@@ -49,7 +49,7 @@ export function Hero({ avatarUrl }: HeroProps) {
         }).format(now),
       );
       setEdiTime(
-        new Intl.DateTimeFormat("en-GB", {
+        new Intl.DateTimeFormat("en-US", {
           timeZone: "Europe/London",
           hour: "numeric",
           minute: "2-digit",
@@ -85,14 +85,16 @@ export function Hero({ avatarUrl }: HeroProps) {
         {/* TOP META — masthead */}
         <div className="grid grid-cols-2 sm:grid-cols-12 gap-y-4 gap-x-6 mb-12 sm:mb-16 reveal-stagger">
           <div className="col-span-1 sm:col-span-3 flex flex-col gap-1">
-            <span className="section-label">Vol. 26 / Edition I</span>
+            <span className="section-label">
+              Vol. 26 / Edition I<span className="sr-only"> · </span>
+            </span>
             <span className="font-mono text-xs text-foreground tabular-nums">
               {new Date().getFullYear()}
             </span>
           </div>
 
           <div className="col-span-1 sm:col-span-6 flex flex-col gap-1 sm:items-center sm:text-center">
-            <span className="section-label">A portfolio by</span>
+            <span className="section-label">A portfolio by{" "}</span>
             <span className="font-display italic text-base">
               Pragadeeswaran K
             </span>
@@ -137,9 +139,10 @@ export function Hero({ avatarUrl }: HeroProps) {
             </div>
 
             <h1 className="display-serif text-[clamp(3rem,11vw,9rem)] leading-[0.92] tracking-[-0.035em]">
-              <span className="block">{first}</span>
+              <span className="block">{first}{" "}</span>
               <span className="block italic">
                 <span className="lime-mark">{rest.join(" ")}</span>
+                <span className="sr-only"> — </span>
               </span>
               <span className="block text-muted-foreground/80">
                 building <span className="italic">human-</span>
@@ -203,7 +206,7 @@ export function Hero({ avatarUrl }: HeroProps) {
             <figure className="relative aspect-[4/5] w-full max-w-sm self-end overflow-hidden rounded-sm border border-foreground/15 bg-secondary">
               <Image
                 src={avatarUrl}
-                alt={`Portrait of ${profile.name}, ${profile.role} based in ${profile.location}`}
+                alt="Portrait of Pragadeeswaran K, AI/ML Engineer based in Edinburgh, UK"
                 fill
                 priority
                 sizes="(max-width: 1024px) 60vw, 360px"
@@ -219,7 +222,7 @@ export function Hero({ avatarUrl }: HeroProps) {
               <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
               <figcaption className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-white">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
-                  fig. 01 — author
+                  fig. 01 — author<span className="sr-only"> · </span>
                 </span>
                 <span className="font-display italic text-sm">est. 2004</span>
               </figcaption>
@@ -244,6 +247,7 @@ export function Hero({ avatarUrl }: HeroProps) {
               {[...ROLES, ...ROLES, ...ROLES, ...ROLES].map((role, idx) => (
                 <span
                   key={`${role}-${idx}`}
+                  aria-hidden={idx >= ROLES.length ? "true" : undefined}
                   className="inline-flex items-center gap-3 whitespace-nowrap font-display italic text-3xl sm:text-4xl text-muted-foreground/70"
                 >
                   {role}

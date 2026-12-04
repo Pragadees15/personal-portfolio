@@ -8,7 +8,13 @@ export type EducationItem = {
   meta?: string;
 };
 
-export type CertificationItem = { title: string; issuer?: string; link?: string };
+export type CertificationItem = {
+  title: string;
+  issuer?: string;
+  issued?: string;
+  expires?: string;
+  link?: string;
+};
 
 export type ExperienceItem = {
   title: string;
@@ -63,16 +69,16 @@ export const profile = {
   location: "Tamil Nadu, IN & Edinburgh, UK",
   timezone: "IST (UTC+05:30) & GMT/BST",
   email: "pragadees1323@gmail.com",
-  phone: "+44 7344733803",
-  phoneSecondary: "+91-9943692130",
-  phoneUK: "+44 7344733803",
-  phoneIN: "+91-9943692130",
+  phone: "+44 7344 733803",
+  phoneSecondary: "+91 99436 92130",
+  phoneUK: "+44 7344 733803",
+  phoneIN: "+91 99436 92130",
   github: "https://github.com/Pragadees15",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
   // Short tagline for hero
-  tagline: "Designing human‑centered AI: quick to launch, effortless to trust.",
+  tagline: "Designing human-centered AI: quick to launch, effortless to trust.",
   summary:
-    "AI/ML engineer passionate about turning research into reliable, usable products. I work across computer vision, deep learning, reinforcement learning, and agentic AI. My focus is on efficient training and clean, reproducible pipelines (CGPA 9.39/10). I love shipping experiences with elegant UX and clear documentation, and I actively build open‑source projects and learning tools.",
+    "AI/ML engineer passionate about turning research into reliable, usable products. I work across computer vision, deep learning, reinforcement learning, and agentic AI. My focus is on efficient training and clean, reproducible pipelines (CGPA 9.39/10). I love shipping experiences with elegant UX and clear documentation, and I actively build open-source projects and learning tools.",
   links: [
     { label: "GitHub", href: "https://github.com/Pragadees15" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pragadees15/" },
@@ -101,37 +107,88 @@ export const education: EducationItem[] = [
   },
   {
     degree: "B.Tech, Artificial Intelligence",
-    institution: "SRM Institute of Science and Technology",
+    institution: "SRMIST",
     location: "Chennai, India",
     period: "2022 — 2026",
     meta: "CGPA 9.39/10.0 | Graduated: May 2026",
   },
-  {
-    degree: "Higher Secondary (Class 12)",
-    institution: "Jeeva Velu Intl. School",
-    period: "2020 — 2022",
-    meta: "2022 • 81.8% (Computer Science)",
-  },
-  {
-    degree: "Secondary (Class 10)",
-    institution: "Sri Siksha Kendra Intl. School",
-    period: "2018 — 2020",
-    meta: "2020 • 83.4%",
-  },
 ];
 
 export const certifications: CertificationItem[] = [
-  { title: "NPTEL: Programming in Java", link: "/cert-nptel-java.pdf" },
-  { title: "NPTEL: Database Management System", link: "/cert-nptel-dbms.pdf" },
-  { title: "NPTEL: Computer Architecture", link: "/cert-nptel-computer-architecture.pdf" },
-  { title: "Oracle Cloud Infrastructure 2024 GenAI Certified Professional", link: "/cert-oracle-cloud-infrastructure.pdf" },
-  { title: "Oracle Cloud Computing Foundations", link: "/cert-oracle-cloud-computing.pdf" },
-  { title: "AWS Academy: Machine Learning Foundations", link: "/cert-aws-machine-learning.pdf" },
-  { title: "AWS Academy: Data Engineering", link: "/cert-aws-data-engineering.pdf" },
-  { title: "AWS Academy: Cloud Foundations", link: "/cert-aws-cloud-foundations.pdf" },
-  { title: "Hackathon: CINTEL Digithon", link: "/cert-cintel-digithon.pdf" },
-  { title: "Hackathon: Hackstreet 3.0", link: "/cert-hackstreet-3.pdf" },
-  { title: "Hackathon: Webathon 2.0", link: "/cert-webathon.pdf" },
+  {
+    title: "NPTEL: Programming in Java",
+    issuer: "NPTEL",
+    issued: "Oct 2023",
+    expires: "No expiry",
+    link: "/cert-nptel-java.pdf",
+  },
+  {
+    title: "NPTEL: Database Management System",
+    issuer: "NPTEL",
+    issued: "Sep 2024",
+    expires: "No expiry",
+    link: "/cert-nptel-dbms.pdf",
+  },
+  {
+    title: "NPTEL: Computer Architecture",
+    issuer: "NPTEL",
+    issued: "Oct 2023",
+    expires: "No expiry",
+    link: "/cert-nptel-computer-architecture.pdf",
+  },
+  {
+    title: "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
+    issuer: "Oracle University",
+    issued: "Jul 2024",
+    expires: "Jul 2026",
+    link: "/cert-oracle-cloud-computing.pdf",
+  },
+  {
+    title: "Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate",
+    issuer: "Oracle University",
+    issued: "Feb 2025",
+    expires: "Feb 2027",
+    link: "/cert-oracle-cloud-infrastructure.pdf",
+  },
+  {
+    title: "AWS Academy: Machine Learning Foundations",
+    issuer: "AWS Academy",
+    issued: "Jun 2023",
+    expires: "No expiry",
+    link: "/cert-aws-machine-learning.pdf",
+  },
+  {
+    title: "AWS Academy: Data Engineering",
+    issuer: "AWS Academy",
+    issued: "Sep 2023",
+    expires: "No expiry",
+    link: "/cert-aws-data-engineering.pdf",
+  },
+  {
+    title: "AWS Academy: Cloud Foundations",
+    issuer: "AWS Academy",
+    issued: "Jun 2023",
+    expires: "No expiry",
+    link: "/cert-aws-cloud-foundations.pdf",
+  },
+  {
+    title: "Hackathon: CINTEL Digithon",
+    issuer: "SRMIST",
+    issued: "2024",
+    link: "/cert-cintel-digithon.pdf",
+  },
+  {
+    title: "Hackathon: Hackstreet 3.0",
+    issuer: "SRMIST",
+    issued: "2024",
+    link: "/cert-hackstreet-3.pdf",
+  },
+  {
+    title: "Hackathon: Webathon 2.0",
+    issuer: "SRMIST",
+    issued: "2024",
+    link: "/cert-webathon.pdf",
+  },
 ];
 
 export const skillsGrouped = {
@@ -147,73 +204,79 @@ export const skillsGrouped = {
     "Hugging Face",
   ],
   dataScience: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "SPSS", "Stats", "Hypothesis Testing"],
-  web: ["React", "Next.js 14", "Tailwind CSS", "TypeScript", "REST APIs", "Flask", "Node.js"],
+  web: ["React", "Next.js 16", "Tailwind CSS", "REST APIs", "Flask", "Node.js"],
   cloudDevops: ["AWS", "Oracle Cloud", "Vercel", "Git/GitHub", "CI/CD", "Serverless"],
   tools: ["Streamlit", "Jupyter", "VS Code", "Beautiful Soup", "PyTesseract", "Docker", "Pygame"],
 };
 
 export const projects: ProjectItem[] = [
   {
+    title: "Acadion Mobile",
+    stack: ["TypeScript", "React Native", "TanStack Query"],
+    bullets: [
+      "Offline-first React Native campus companion with local state caching, encrypted token storage, and 60fps Reanimated UI across 8+ academic modules.",
+    ],
+    repo: "https://github.com/Pragadees15/acadion-mobile",
+    tags: ["Mobile", "TypeScript", "Offline-First"],
+    featured: true,
+  },
+  {
+    title: "EduSmartBot",
+    stack: ["Python", "Flask", "OCR"],
+    bullets: [
+      "Flask AI study studio integrating PyTesseract + vision OCR, web scraping, and local Ollama inference across 5 interactive study modules.",
+    ],
+    repo: "https://github.com/Pragadees15/EduSmartBot",
+    tags: ["AI/ML", "NLP", "Education"],
+    featured: true,
+  },
+  {
+    title: "Seat Finder",
+    stack: ["TypeScript", "Next.js", "Parallel Scraping"],
+    bullets: [
+      "Next.js exam seat locator using parallel fan-out scraping to resolve SRMIST venue, room, and seat allocations in seconds with PNG/PDF export.",
+    ],
+    repo: "https://github.com/Pragadees15/seat-finder",
+    demo: "https://seat-finder-react.vercel.app",
+    tags: ["TypeScript", "Full-Stack", "Scraping"],
+    featured: true,
+  },
+  {
+    title: "Self-Driving Car",
+    stack: ["Python", "PyTorch", "Reinforcement Learning"],
+    bullets: [
+      "PyTorch Deep Q-Learning autonomous driving simulation with 9 ray-cast sensors, GPU-accelerated training at 200+ episodes/min, and 60+ FPS Pygame telemetry.",
+    ],
+    repo: "https://github.com/Pragadees15/Self-driving-car",
+    tags: ["Reinforcement Learning", "PyTorch", "Simulation"],
+    featured: true,
+  },
+  {
     title: "GPU-Accelerated Fake News Detection System",
     stack: ["RAPIDS", "cuDF", "cuML", "Python"],
     bullets: [
-      "Built text classification with GPU-accelerated preprocessing and training",
-      "Compared runtime/accuracy trade-offs across dataset sizes",
+      "Built text classification with GPU-accelerated preprocessing and training achieving 95%+ accuracy and 15x faster processing than CPU baselines.",
     ],
-    repo: "https://github.com/Pragadees15",
+    repo: "https://github.com/Pragadees15/fake-news-detector",
     tags: ["AI/ML", "NLP", "GPU"],
-    featured: true,
-  },
-  {
-    title: "Autonomous Driving Simulation (Deep Q-Learning)",
-    stack: ["PyTorch", "RL", "Pygame"],
-    bullets: [
-      "Implemented DQN with replay + target networks; studied stability",
-      "Analyzed learning curves and exploration schedules",
-    ],
-    repo: "https://github.com/Pragadees15",
-    tags: ["Reinforcement Learning", "Simulation"],
-    featured: true,
-  },
-  {
-    title: "Acadion Mobile (SRM Academia Companion)",
-    stack: ["React Native", "TypeScript"],
-    bullets: [
-      "Privacy-first companion app with offline-first state and secure storage",
-    ],
-    repo: "https://github.com/Pragadees15",
-    tags: ["Mobile", "Full-Stack", "DX"],
-    featured: true,
-  },
-  {
-    title: "EduSmartBot (AI Educational Assistant)",
-    stack: ["NLP", "Flask", "OCR", "Scraping"],
-    bullets: ["Integrated scraping, PyTesseract OCR, and quiz generation"],
-    repo: "https://github.com/Pragadees15",
-    tags: ["AI/ML", "Education"],
-    featured: true,
-  },
-  {
-    title: "Stock Price Prediction (Multi-Model Ensemble)",
-    stack: ["Time Series", "HMM", "LSTM", "RNN"],
-    bullets: ["Compared HMM/LSTM/RNN baselines with standard error metrics"],
-    repo: "https://github.com/Pragadees15",
-    tags: ["Time Series", "Finance"],
+    featured: false,
   },
 ];
+
+export const FEATURED_PROJECT_COUNT = projects.filter((p) => p.featured).length;
 
 export const experiences: ExperienceItem[] = [
   {
     title: "Embedded Firmware Engineer",
-    org: "Linucare / Protechme • SRM University",
+    org: "Linucare / Protechme · SRMIST (Part-time, Remote alongside B.Tech)",
     location: "Denmark (Remote)",
     start: "Feb 2025",
     end: "Feb 2026",
     bullets: [
-      "Developing ESP32 firmware modules for communication logic, peripheral control, and device telemetry.",
-      "Optimizing power budgets through task scheduling, sleep-state strategies, and hardware-level tuning.",
-      "Improving signal acquisition, data handling, and system responsiveness for low-power connected devices.",
-      "Driving power profiling efforts and contributing to core firmware documentation and architecture decisions.",
+      "Developed ESP32 firmware modules for communication logic, peripheral control, and device telemetry.",
+      "Optimized power budgets through task scheduling, sleep-state strategies, and hardware-level tuning.",
+      "Improved signal acquisition, data handling, and system responsiveness for low-power connected devices.",
+      "Drove power profiling efforts and contributed to core firmware documentation and architecture decisions.",
     ],
   },
   {
@@ -223,9 +286,9 @@ export const experiences: ExperienceItem[] = [
     start: "Jun 2023",
     end: "May 2026",
     bullets: [
-      "Designed and executed ML experiments; reproducible pipelines and ablations",
-      "Statistical analysis with Python/SPSS: hypothesis tests, correlation, regression",
-      "Baseline replication and literature review; presented findings and mentored peers",
+      "Designed and executed ML experiments with reproducible pipelines and ablation studies.",
+      "Conducted statistical analysis with Python and SPSS covering hypothesis tests, correlation, and regression.",
+      "Completed baseline replications and literature reviews, presenting findings and mentoring peers.",
     ],
   },
   {
@@ -235,18 +298,18 @@ export const experiences: ExperienceItem[] = [
     start: "Jan 2024",
     end: "Present",
     bullets: [
-      "Built Acadion Mobile; portfolio with Next.js 14 & Tailwind; CI/CD and testing workflows",
-      "Contributed to open-source (Seat Finder, Acadion Mobile, Raspberry Pi Security Camera)",
+      "Built Acadion Mobile and portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.",
+      "Contributed to open-source repositories including Seat Finder, Acadion Mobile, and Raspberry Pi Security Camera.",
     ],
   },
   {
     title: "Internships & Virtual Programs",
-    org: "AICTE Eduskills, Google Android Developer, ALTAIR",
+    org: "AICTE EduSkills, Google Android Developer, Altair",
     bullets: [
-      "AWS AI-ML Virtual Internship: SageMaker, deployment, MLOps",
-      "AWS Data Engineering: pipelines, ETL, warehousing",
-      "Android Dev: Material Design, architecture components",
-      "ALTAIR Data Science Master: analytics, visualization, modeling",
+      "AWS AI-ML Virtual Internship covering SageMaker workflows, deployment, and MLOps.",
+      "AWS Data Engineering track covering data pipelines, ETL workflows, and warehousing.",
+      "Google Android Developer program covering Material Design and architecture components.",
+      "Altair Data Science Master track covering analytics, visualization, and predictive modeling.",
     ],
   },
 ];
@@ -254,9 +317,9 @@ export const experiences: ExperienceItem[] = [
 export const honors: HonorItem[] = [
   {
     title: "Top Decile CGPA — 9.39/10",
-    issuer: "SRM Institute of Science and Technology",
+    issuer: "SRMIST",
     date: "2022 — 2026",
-    description: "Ranked in the top decile with a 9.39 CGPA while completing AI core labs, electives, and project work.",
+    description: "Ranked in the top decile with a 9.39 CGPA while completing AI core labs, electives, and research project work.",
     highlights: [
       { label: "CGPA", value: "9.39 / 10" },
       { label: "Focus", value: "AI labs & electives" },
@@ -264,51 +327,28 @@ export const honors: HonorItem[] = [
     tags: ["Academic Excellence", "SRMIST"],
   },
   {
-    title: "AICTE x AWS Virtual Internship (AI-ML + Data Eng)",
-    issuer: "AICTE Eduskills • AWS Academy",
-    date: "2024",
-    description: "Completed national virtual internship tracks focused on SageMaker workflows, MLOps, and analytics pipelines with weekly mentor reviews.",
-    highlights: [
-      { label: "Tracks", value: "AI-ML & Data" },
-      { label: "Deliverables", value: "End-to-end labs" },
-    ],
-    tags: ["National Program", "AWS", "MLOps"],
-    link: "/cert-aws-machine-learning.pdf",
-  },
-  {
     title: "Multi-cloud & NPTEL Certification Streak",
-    issuer: "Oracle • AWS Academy • NPTEL",
-    date: "2023 — 2024",
-    description: "Finished 9 industry-backed credentials spanning Oracle Cloud, AWS cloud/data/ML, and NPTEL core CS courses to reinforce fundamentals.",
+    issuer: "Oracle • AWS Academy • NPTEL • SRMIST",
+    date: "2023 — 2025",
+    description: "Earned 11 verified credentials (8 certifications + 3 hackathons) spanning Oracle Cloud, AWS cloud/data/ML, NPTEL core CS courses, and SRMIST hackathons.",
     highlights: [
-      { label: "Credentials", value: "9 issued" },
-      { label: "Domains", value: "Cloud • ML • CS" },
+      { label: "Credentials", value: "11 total" },
+      { label: "Breakdown", value: "8 certs · 3 hackathons" },
     ],
     tags: ["Certifications", "Continuous Learning"],
-    link: "/cert-oracle-cloud-infrastructure.pdf",
+    link: "/cert-oracle-cloud-computing.pdf",
   },
   {
-    title: "Rapid Hackathon Builder",
+    title: "First Prize — Pentathon 2.0 & CINTEL Digithon",
     issuer: "CINTEL Digithon • Hackstreet 3.0 • Webathon 2.0",
     date: "2024",
-    description: "Led small teams to deliver polished MVPs for social impact, developer workflows, and education challenges within 24–36 hour hackathons.",
+    description: "Awarded first prize in Pentathon 2.0 (Hackstreet 3.0 & Webathon 2.0) and delivered a working prototype at CINTEL Digithon within 24-36 hour sprints.",
     highlights: [
-      { label: "Events", value: "3 shipped" },
-      { label: "Role", value: "Lead dev & UI" },
+      { label: "Events", value: "3 hackathons" },
+      { label: "Outcome", value: "First Prize (2024)" },
     ],
-    tags: ["Hackathons", "Product Sense", "Teamwork"],
+    tags: ["Hackathons", "Awards"],
     link: "/cert-hackstreet-3.pdf",
-  },
-  {
-    title: "Open-source Experience Kits",
-    issuer: "GitHub Community",
-    date: "Ongoing",
-    description: "Documented and released reproducible guides for projects like Acadion Mobile, Seat Finder, and a Raspberry Pi security camera to help peers learn faster.",
-    highlights: [
-      { label: "Projects", value: "4+ shipped" },
-      { label: "Focus", value: "Docs & UX" },
-    ],
-    tags: ["Open Source", "Documentation"],
   },
 ];
 
@@ -317,54 +357,54 @@ export const leadership: LeadershipItem[] = [
     title: "Hackathon Pod Lead",
     role: "Product & Tech Lead",
     org: "CINTEL Digithon • Hackstreet 3.0 • Webathon 2.0",
-    timeframe: "2024 — 2025",
+    timeframe: "2024",
     location: "Chennai, India & Remote",
-    description: "Formed cross-functional pods and shepherded AI + UX MVPs from idea to demo-ready builds under 24–36 hour hackathon timelines.",
+    description: "Formed cross-functional student pods and guided AI + UX MVPs from problem scoping to live judge demos under 24-36 hour timelines.",
     bullets: [
-      "Scoped the problem, split the backlog, and unblocked teammates with rapid architecture decisions",
-      "Balanced ML experimentation with polished UI flows so judges could feel the product vision",
+      "Scoped the architecture, split engineering tasks, and unblocked teammates during overnight sprints.",
+      "Paired ML experimentation with responsive frontend prototypes for live technical judging.",
     ],
     impact: [
-      { label: "Hackathons", value: "3 shipped" },
-      { label: "Team size", value: "4–6 builders" },
+      { label: "Hackathons", value: "3 led" },
+      { label: "Team size", value: "4-6 builders" },
     ],
     tags: ["Hackathons", "Product Sense", "Rapid Delivery"],
     link: "/cert-hackstreet-3.pdf",
   },
   {
-    title: "Open-source Maintainer & Docs Steward",
+    title: "Open-Source Maintainer & Docs Steward",
     role: "Docs & UX Steward",
     org: "GitHub Community",
     timeframe: "2022 — Present",
     location: "Remote",
-    description: "Package personal projects (Acadion Mobile, Seat Finder, Raspberry Pi Security Camera) into plug-and-play templates with walkthrough docs and Loom-style demos.",
+    description: "Packaged personal builds (Acadion Mobile, EduSmartBot, Seat Finder, Self-Driving Car, Raspberry Pi Security Camera) with quick-start guides and architecture walkthroughs.",
     bullets: [
-      "Maintained issue templates, release notes, and quick-start scripts to lower contributor friction",
-      "Added architecture maps, screenshots, and FAQ sections so readers can install in under 10 minutes",
+      "Maintained issue templates, release notes, and setup scripts to lower contributor onboarding friction.",
+      "Added architecture maps, screenshots, and FAQs so developers can run builds locally in minutes.",
     ],
     impact: [
-      { label: "Starter kits", value: "4 released" },
+      { label: "Featured builds", value: "4 shipped" },
       { label: "Clones/Forks", value: "35+" },
     ],
     tags: ["Open Source", "Documentation", "Developer Experience"],
     link: "https://github.com/Pragadees15",
   },
   {
-    title: "Community Programs & Labs",
-    role: "Participant & Facilitator",
-    org: "AICTE Eduskills • Google Android • Altair & more",
-    timeframe: "2023 — 2024",
-    location: "Hybrid",
-    description: "Active in national upskilling cohorts and virtual internships, sharing recap notes, mini-projects, and curated resources so peers can keep pace with fast-moving ML trends.",
+    title: "Peer AI/ML Mentor & Study Facilitator",
+    role: "Peer Mentor",
+    org: "SRMIST AI Cohort",
+    timeframe: "2023 — 2025",
+    location: "Chennai, India",
+    description: "Mentored fellow undergraduates through ML fundamentals, PyTorch model debugging, and reproducible research workflows.",
     bullets: [
-      "Facilitated study groups for AICTE x AWS, Google Android Developer Club, and Altair Data Science Master",
-      "Documented weekly takeaways plus action items to help juniors replicate lab work quickly",
+      "Organized peer code reviews and study sessions covering computer vision, deep learning, and data pipelines.",
+      "Shared structured experiment templates and lab notes so juniors could replicate baseline models quickly.",
     ],
     impact: [
-      { label: "Programs", value: "5+ cohorts" },
-      { label: "Mini projects", value: "8 shipped" },
+      { label: "Peers mentored", value: "40+ students" },
+      { label: "Focus", value: "PyTorch & ML Labs" },
     ],
-    tags: ["Community", "Programs", "Knowledge Sharing"],
+    tags: ["Mentorship", "Community", "Knowledge Sharing"],
   },
 ];
 

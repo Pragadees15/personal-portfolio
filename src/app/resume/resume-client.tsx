@@ -153,7 +153,7 @@ export default function ResumeClient() {
   );
 
   return (
-    <main
+    <div
       className={cn(
         "min-h-[100dvh] bg-background text-foreground",
         isMobile ? "pb-[12rem]" : "",
@@ -248,6 +248,6 @@ export default function ResumeClient() {
           {mobileControls}
         </div>
       )}
-    </main>
+    </div>
   );
 }

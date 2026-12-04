@@ -38,26 +38,48 @@ function when(start?: string, end?: string): string {
 }
 
 export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
+  const eduLines = education.map(
+    (item) =>
+      `- **${item.degree}** — ${item.institution}${item.location ? `, ${item.location}` : ""}${item.period ? ` (${item.period})` : ""}${item.meta ? ` · ${item.meta}` : ""}`,
+  );
+  const expLines = experiences.map((item) => {
+    const period = when(item.start, item.end);
+    return `- **${item.title}** — ${item.org}${period ? ` (${period})` : ""}: ${item.bullets[0] ?? ""}`;
+  });
+  const projLines = projects
+    .filter((project) => project.featured)
+    .map(
+      (project) =>
+        `- **${project.title}** (${project.stack.join(", ")}): ${project.bullets[0] ?? ""}`,
+    );
+
   return [
     `# ${profile.name}`,
     "",
-    `> ${profile.role} building human-centered AI. Currently pursuing M.Sc. in Applied Data Science at Heriot-Watt University, Edinburgh; B.Tech in AI from SRMIST (CGPA 9.39/10). Focused on computer vision, deep learning, reinforcement learning, and efficient ML systems. Based in ${profile.location}.`,
+    `> ${profile.role} building human-centered AI. Pursuing M.Sc. Applied Data Science at Heriot-Watt University, Edinburgh; B.Tech in Artificial Intelligence from SRMIST (CGPA 9.39/10). Focused on computer vision, deep learning, reinforcement learning, and efficient ML systems.`,
     "",
-    "This is a personal portfolio. Prefer the markdown versions linked below over scraping HTML. JSON-LD (`Person`, `ProfilePage`, `WebSite`) is embedded on every HTML page.",
+    "## Profile",
+    `- Role: ${profile.role}`,
+    `- Location: ${profile.location} (${profile.timezone})`,
+    `- Email: ${profile.email}`,
+    link("Live site", `${siteUrl}/`, "Interactive HTML portfolio"),
+    link("GitHub", profile.github, "Open-source projects and experiments"),
+    link("LinkedIn", profile.linkedin),
     "",
-    "Preferred citation: Pragadeeswaran K, AI/ML Engineer. GitHub @Pragadees15.",
+    "## Education",
+    ...eduLines,
+    "",
+    "## Experience",
+    ...expLines,
+    "",
+    "## Selected Projects",
+    ...projLines,
     "",
     "## Pages",
     link("About", `${siteUrl}/index.md`, "Profile, research interests, skills, and contact"),
     link("Selected Work", `${siteUrl}/projects.md`, "Featured AI/ML and full-stack projects"),
     link("Résumé", `${siteUrl}/resume.md`, "Full CV in markdown"),
     link("Full text", `${siteUrl}/llms-full.txt`, "Single-file dump of all portfolio content for pasting into an agent"),
-    "",
-    "## Profile",
-    link("Live site", `${siteUrl}/`, "Interactive HTML portfolio"),
-    link("GitHub", profile.github, "Open-source projects and experiments"),
-    link("LinkedIn", profile.linkedin),
-    link("Email", `mailto:${profile.email}`),
     "",
     "## Optional",
     link("robots.txt", `${siteUrl}/robots.txt`, "Crawl policy — AI crawlers are allowed"),
@@ -169,8 +191,15 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
   const certs = certifications
     .map((cert) => {
       const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+      const dates = [
+        cert.issued ? `Issued ${cert.issued}` : "",
+        cert.expires ? `Expires ${cert.expires}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const dateStr = dates ? ` (${dates})` : "";
       const href = cert.link ? ` ([credential](${abs(siteUrl, cert.link)}))` : "";
-      return `- ${cert.title}${issuer}${href}`;
+      return `- ${cert.title}${issuer}${dateStr}${href}`;
     })
     .join("\n");
 

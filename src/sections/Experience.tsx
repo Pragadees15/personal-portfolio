@@ -38,13 +38,13 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
     titleLower.includes("ai/ml student researcher") ||
     (titleLower.includes("ai/ml") && titleLower.includes("researcher"))
   ) {
-    return [{ src: "/logos/SRM.png", alt: "SRM", kind: "plate" }];
+    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
   }
   if (titleLower.includes("embedded firmware engineer")) {
     return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
   }
   if (orgLower.includes("srm")) {
-    return [{ src: "/logos/SRM.png", alt: "SRM", kind: "plate" }];
+    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
   }
   if (orgLower.includes("protechme")) {
     return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
@@ -84,55 +84,12 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
     return [
       {
         src: "https://logo.clearbit.com/altair.com",
-        alt: "ALTAIR",
+        alt: "Altair",
         kind: "plate",
       },
     ];
   }
   return [];
-}
-
-function monthYearToKey(value?: string) {
-  if (!value) return Number.NEGATIVE_INFINITY;
-  const trimmed = value.trim();
-  if (!trimmed) return Number.NEGATIVE_INFINITY;
-  if (trimmed.toLowerCase() === "present") return Number.POSITIVE_INFINITY;
-
-  const [monthRaw, yearRaw] = trimmed.split(/\s+/);
-  const year = Number(yearRaw);
-  if (!Number.isFinite(year)) return Number.NEGATIVE_INFINITY;
-
-  const monthMap: Record<string, number> = {
-    jan: 1,
-    january: 1,
-    feb: 2,
-    february: 2,
-    mar: 3,
-    march: 3,
-    apr: 4,
-    april: 4,
-    may: 5,
-    jun: 6,
-    june: 6,
-    jul: 7,
-    july: 7,
-    aug: 8,
-    august: 8,
-    sep: 9,
-    sept: 9,
-    september: 9,
-    oct: 10,
-    october: 10,
-    nov: 11,
-    november: 11,
-    dec: 12,
-    december: 12,
-  };
-
-  const month = monthMap[monthRaw?.toLowerCase() ?? ""];
-  if (!month) return Number.NEGATIVE_INFINITY;
-
-  return year * 100 + month;
 }
 
 function OrgLogo({ title, org, size = 56 }: { title: string; org: string; size?: number }) {
@@ -196,17 +153,8 @@ function OrgLogo({ title, org, size = 56 }: { title: string; org: string; size?:
 }
 
 export function Experience() {
-  const sortedExperiences = [...experiences].sort((a, b) => {
-    const aEnd = monthYearToKey(a.end);
-    const bEnd = monthYearToKey(b.end);
-    if (aEnd !== bEnd) return bEnd - aEnd;
-
-    const aStart = monthYearToKey(a.start);
-    const bStart = monthYearToKey(b.start);
-    if (aStart !== bStart) return bStart - aStart;
-
-    return a.title.localeCompare(b.title);
-  });
+  // Preserve curated editorial order so Embedded Firmware Engineer (Protechme) leads at 01
+  const orderedExperiences = experiences;
 
   return (
     <section
@@ -219,14 +167,14 @@ export function Experience() {
       </SectionHeading>
 
       <div className="border-t border-foreground/10">
-        {sortedExperiences.map((exp, i) => {
+        {orderedExperiences.map((exp, i) => {
           const isPresent = exp.end?.toLowerCase().includes("present");
           return (
             <article
               key={`${exp.title}-${i}`}
               className={cn(
                 "grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 py-10 sm:py-14",
-                i !== sortedExperiences.length - 1 && "border-b border-foreground/10",
+                i !== orderedExperiences.length - 1 && "border-b border-foreground/10",
               )}
             >
               {/* Index + meta column */}

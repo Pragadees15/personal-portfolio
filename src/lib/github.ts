@@ -35,7 +35,14 @@ export function getGithubUsernameFromUrl(gh?: string | null): string {
   return "Pragadees15";
 }
 
-// Optimized: early returns and single trim operation
+function sanitizeEditorialText(text: string): string {
+  return text
+    .replace(/\u2011/g, "-")
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function normalizeHomepage(url?: string | null): string | undefined {
   if (!url) return undefined;
   const trimmed = url.trim();
@@ -119,7 +126,7 @@ async function _fetchGithubProjects(username: string): Promise<MappedProject[]> 
     mapped.push({
       title,
       stack,
-      bullets: r.description ? [r.description] : [],
+      bullets: r.description ? [sanitizeEditorialText(r.description)] : [],
       repo: r.html_url,
       demo: normalizeHomepage(r.homepage),
       stars: r.stargazers_count,

@@ -19,20 +19,7 @@ function getInstitutionLogoCandidates(name: string): LogoCandidate[] {
   }
   if (k.includes("srm")) {
     return [
-      { src: "/logos/SRM.png", alt: "SRM Institute of Science and Technology" },
-    ];
-  }
-  if (k.includes("jeeva velu")) {
-    return [
-      { src: "/logos/jeevavelu.jpg", alt: "Jeeva Velu International School" },
-    ];
-  }
-  if (k.includes("sri siksha kendra")) {
-    return [
-      {
-        src: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfcMB4n-Bg8Q5MSPK57hROjLUsCZ35Y1LSwTnbGLgI4OisDnn-SP41GyKjRjpU0RG4jOIaKE_LnW_gLYuibzdFjEaH2QlSqUUdmZp_UdukBj-GcDz6x9L-iBBaRW2fwTPNV32OXOURTWA/w113-h113/Sri+Siksha+Kendra+International+School+logo.png",
-        alt: "Sri Siksha Kendra International School",
-      },
+      { src: "/logos/SRM.png", alt: "SRMIST" },
     ];
   }
   return [];

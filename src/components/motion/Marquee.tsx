@@ -19,7 +19,13 @@ export function Marquee({ items, durationSec = 18 }: Props) {
           transition={{ repeat: Infinity, repeatType: "loop", duration: durationSec, ease: "linear" }}
         >
           {[...items, ...items].map((t, i) => (
-            <span key={i} className="whitespace-nowrap flex items-center">{t}</span>
+            <span
+              key={i}
+              aria-hidden={i >= items.length ? "true" : undefined}
+              className="whitespace-nowrap flex items-center"
+            >
+              {t}
+            </span>
           ))}
         </motion.div>
       </div>

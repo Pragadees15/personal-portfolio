@@ -85,7 +85,7 @@ export function DualLocationJourney() {
           <div className="leading-tight">
             <span className="text-foreground font-semibold">Edinburgh, UK</span>
             <p className="text-[10px] text-muted-foreground mt-0.5 tabular-nums">
-              55.95°N, 3.19°W · GMT/BST (UTC+0)
+              55.95°N, 3.19°W · GMT/BST (UTC+0 / UTC+1)
             </p>
           </div>
         </div>

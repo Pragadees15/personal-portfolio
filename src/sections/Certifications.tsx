@@ -241,6 +241,20 @@ export function Certifications() {
                     {cert.issuer}
                   </p>
                 )}
+                {(cert.issued || cert.expires) && (
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                    {[
+                      cert.issued ? `Issued ${cert.issued}` : null,
+                      cert.expires
+                        ? cert.expires.toLowerCase() === "no expiry"
+                          ? "No expiry"
+                          : `Valid until ${cert.expires}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </div>
 
               <footer className="mt-auto flex items-center justify-between border-t border-foreground/10 pt-4">

@@ -57,7 +57,8 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       },
       {
         "@type": "EducationalOrganization",
-        name: "SRM Institute of Science and Technology",
+        name: "SRMIST",
+        alternateName: "SRM Institute of Science and Technology",
         sameAs: "https://www.srmist.edu.in/",
         address: {
           "@type": "PostalAddress",
@@ -98,7 +99,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
         name: "B.Tech Artificial Intelligence",
         recognizedBy: {
           "@type": "Organization",
-          name: "SRM Institute of Science and Technology",
+          name: "SRMIST",
         },
       },
     ],

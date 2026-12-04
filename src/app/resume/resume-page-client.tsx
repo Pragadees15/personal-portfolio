@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 const ResumeClient = dynamic(() => import("./resume-client"), {
   ssr: false,
   loading: () => (
-    <main className="min-h-[100dvh] flex flex-col items-center justify-center gap-6 px-6 text-center bg-background text-foreground">
+    <div className="min-h-[50dvh] flex flex-col items-center justify-center gap-6 px-6 text-center bg-background text-foreground">
       <div className="relative h-12 w-12">
         <div className="absolute inset-0 rounded-full border border-foreground/15" />
         <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-foreground animate-spin" />
@@ -18,7 +18,7 @@ const ResumeClient = dynamic(() => import("./resume-client"), {
           Preparing the PDF surface
         </p>
       </div>
-    </main>
+    </div>
   ),
 });
 

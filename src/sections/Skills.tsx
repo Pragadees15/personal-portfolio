@@ -109,14 +109,13 @@ function Marquee({
           direction === "left" ? "animate-scroll-left" : "animate-scroll-right",
         )}
         style={{ animationDuration: `${durationSec}s` }}
-        aria-hidden
       >
         <div className="flex gap-3 pr-3">
           {items.map((skill, idx) => (
             <SkillPill key={`${skill}-${idx}-1`} skill={skill} />
           ))}
         </div>
-        <div className="flex gap-3 pr-3">
+        <div className="flex gap-3 pr-3" aria-hidden="true">
           {items.map((skill, idx) => (
             <SkillPill key={`${skill}-${idx}-2`} skill={skill} />
           ))}

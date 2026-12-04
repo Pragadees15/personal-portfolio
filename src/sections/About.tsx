@@ -12,7 +12,7 @@ import {
   Mail,
 } from "lucide-react";
 
-import { profile, projects, education, researchInterests } from "@/data/resume";
+import { FEATURED_PROJECT_COUNT, profile, education, researchInterests } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DualLocationJourney } from "@/components/DualLocationJourney";
 
@@ -21,7 +21,7 @@ type AboutProps = {
 };
 
 export function About({ avatarUrl }: AboutProps) {
-  const projectCount = projects?.length ?? 0;
+  const projectCount = FEATURED_PROJECT_COUNT;
   const eduCgpaMatch = education?.find((e) => /CGPA/i.test(e.meta ?? ""))?.meta?.match(/CGPA\s*([0-9.]+)/i);
   const summaryCgpaMatch = profile.summary.match(/CGPA\s*([0-9.]+)/i);
   const cgpaValue = (eduCgpaMatch?.[1] || summaryCgpaMatch?.[1]) || "9.39";
@@ -99,11 +99,10 @@ export function About({ avatarUrl }: AboutProps) {
           </p>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
             Currently pursuing an MSc in Applied Data Science at Heriot-Watt
-            University, Edinburgh, and a B.Tech AI graduate from SRM Institute of
-            Science and Technology (CGPA 9.39/10). I love taking
-            research-grade ideas — diffusion models, deep reinforcement
-            learning agents, vision transformers — and pairing them with
-            thoughtful design so they feel obvious to use.
+            University, Edinburgh, and a B.Tech AI graduate from SRMIST (CGPA
+            9.39/10). I love taking research-grade ideas — diffusion models,
+            deep reinforcement learning agents, vision transformers — and
+            pairing them with thoughtful design so they feel obvious to use.
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
@@ -123,7 +122,7 @@ export function About({ avatarUrl }: AboutProps) {
               <Briefcase className="h-4 w-4 text-muted-foreground" />
             </div>
             <div className="font-display text-5xl tabular-nums leading-none">
-              {projectCount}+
+              {projectCount}
             </div>
           </div>
           <div className="card-flat hover-lift p-6 flex flex-col justify-between min-h-[160px]">

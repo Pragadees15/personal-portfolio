@@ -6,8 +6,8 @@ import ProjectsClient from "@/sections/ProjectsClient";
 
 const WANTED_PROJECTS = [
   "acadion-mobile",
-  "seat-finder",
   "edusmartbot",
+  "seat-finder",
   "self-driving-car",
 ] as const;
 const GITHUB_USERNAME = "Pragadees15";
@@ -22,35 +22,67 @@ type ProjectCard = {
   demo?: string;
   homepage?: string;
   stack?: string[];
+  bullets?: string[];
 };
+
+const CURATED_OVERRIDES: Record<
+  string,
+  { title: string; stack: string[]; description: string }
+> = {
+  "acadion-mobile": {
+    title: "Acadion Mobile",
+    stack: ["TypeScript", "React Native", "TanStack Query"],
+    description:
+      "Offline-first React Native campus companion with local state caching, encrypted token storage, and 60fps Reanimated UI across 8+ academic modules.",
+  },
+  edusmartbot: {
+    title: "EduSmartBot",
+    stack: ["Python", "Flask", "OCR"],
+    description:
+      "Flask AI study studio integrating PyTesseract + vision OCR, web scraping, and local Ollama inference across 5 interactive study modules.",
+  },
+  "seat-finder": {
+    title: "Seat Finder",
+    stack: ["TypeScript", "Next.js", "Parallel Scraping"],
+    description:
+      "Next.js exam seat locator using parallel fan-out scraping to resolve SRMIST venue, room, and seat allocations in seconds with PNG/PDF export.",
+  },
+  "self-driving-car": {
+    title: "Self-Driving Car",
+    stack: ["Python", "PyTorch", "Reinforcement Learning"],
+    description:
+      "PyTorch Deep Q-Learning autonomous driving simulation with 9 ray-cast sensors, GPU-accelerated training at 200+ episodes/min, and 60+ FPS Pygame telemetry.",
+  },
+};
+
+function enrichProjectCard(project: GithubProject): ProjectCard {
+  const key = project.repoName?.toLowerCase() ?? "";
+  const override = CURATED_OVERRIDES[key];
+  if (!override) return project;
+
+  // Keep GitHub's detected primary language first when present, followed by curated tags (max 3)
+  const primaryLang = project.stack?.[0];
+  const mergedStack = Array.from(
+    new Set([
+      ...(primaryLang ? [primaryLang] : []),
+      ...override.stack,
+    ]),
+  ).slice(0, 3);
+
+  return {
+    ...project,
+    title: override.title,
+    stack: mergedStack,
+    bullets: [override.description],
+  };
+}
 
 function selectProjects(
   ghProjects: GithubProject[],
   wanted: readonly string[],
 ): ProjectCard[] {
   if (!ghProjects.length) {
-    const normalizedWanted = wanted.map((w) =>
-      w.replaceAll("-", " ").toLowerCase(),
-    );
-    const selected: ProjectCard[] = [];
-    const seen = new Set<number>();
-
-    for (let i = 0; i < staticProjects.length && selected.length < MAX_PROJECTS; i++) {
-      const project = staticProjects[i];
-      const normalizedTitle = project.title?.toLowerCase().replaceAll("-", " ");
-      if (normalizedTitle && normalizedWanted.some((w) => normalizedTitle.includes(w))) {
-        selected.push(project);
-        seen.add(i);
-      }
-    }
-
-    for (let i = 0; i < staticProjects.length && selected.length < MAX_PROJECTS; i++) {
-      if (!seen.has(i)) {
-        selected.push(staticProjects[i]);
-      }
-    }
-
-    return selected;
+    return staticProjects.filter((p) => p.featured).slice(0, MAX_PROJECTS);
   }
 
   const byName = new Map<string, GithubProject>();
@@ -63,14 +95,14 @@ function selectProjects(
   for (const key of wanted) {
     const match = byName.get(key);
     if (match && selected.length < MAX_PROJECTS) {
-      selected.push(match);
+      selected.push(enrichProjectCard(match));
       selectedSet.add(match);
     }
   }
   for (const p of ghProjects) {
     if (selected.length >= MAX_PROJECTS) break;
     if (!selectedSet.has(p)) {
-      selected.push(p);
+      selected.push(enrichProjectCard(p));
       selectedSet.add(p);
     }
   }
