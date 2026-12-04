@@ -244,16 +244,28 @@ export function Hero({ avatarUrl }: HeroProps) {
           <div className="rule-h" />
           <div className="flex items-center gap-3 sm:gap-6 overflow-hidden mask-fade-x py-5">
             <div className="flex shrink-0 animate-scroll-left gap-3 sm:gap-6 will-change-transform" style={{ animationDuration: "44s" }}>
-              {[...ROLES, ...ROLES, ...ROLES, ...ROLES].map((role, idx) => (
-                <span
-                  key={`${role}-${idx}`}
-                  aria-hidden={idx >= ROLES.length ? "true" : undefined}
-                  className="inline-flex items-center gap-3 whitespace-nowrap font-display italic text-3xl sm:text-4xl text-muted-foreground/70"
-                >
-                  {role}
-                  <span className="h-1 w-1 rounded-full bg-foreground" />
-                </span>
-              ))}
+              <div className="flex shrink-0 gap-3 sm:gap-6">
+                {ROLES.map((role) => (
+                  <span
+                    key={role}
+                    className="inline-flex items-center gap-3 whitespace-nowrap font-display italic text-3xl sm:text-4xl text-muted-foreground/70"
+                  >
+                    {role}
+                    <span className="h-1 w-1 rounded-full bg-foreground" />
+                  </span>
+                ))}
+              </div>
+              <div className="flex shrink-0 gap-3 sm:gap-6" aria-hidden="true">
+                {[...ROLES, ...ROLES, ...ROLES].map((role, idx) => (
+                  <span
+                    key={`${role}-clone-${idx}`}
+                    className="inline-flex items-center gap-3 whitespace-nowrap font-display italic text-3xl sm:text-4xl text-muted-foreground/70"
+                  >
+                    {role}
+                    <span className="h-1 w-1 rounded-full bg-foreground" />
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
           <div className="rule-h" />

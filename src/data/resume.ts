@@ -140,7 +140,6 @@ export const certifications: CertificationItem[] = [
     title: "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
     issuer: "Oracle University",
     issued: "Jul 2024",
-    expires: "Jul 2026",
     link: "/cert-oracle-cloud-computing.pdf",
   },
   {

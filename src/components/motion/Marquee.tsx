@@ -18,15 +18,20 @@ export function Marquee({ items, durationSec = 18 }: Props) {
           animate={{ x: "-50%" }}
           transition={{ repeat: Infinity, repeatType: "loop", duration: durationSec, ease: "linear" }}
         >
-          {[...items, ...items].map((t, i) => (
-            <span
-              key={i}
-              aria-hidden={i >= items.length ? "true" : undefined}
-              className="whitespace-nowrap flex items-center"
-            >
-              {t}
-            </span>
-          ))}
+          <div className="flex gap-6">
+            {items.map((t, i) => (
+              <span key={`primary-${i}`} className="whitespace-nowrap flex items-center">
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="flex gap-6" aria-hidden="true">
+            {items.map((t, i) => (
+              <span key={`clone-${i}`} className="whitespace-nowrap flex items-center">
+                {t}
+              </span>
+            ))}
+          </div>
         </motion.div>
       </div>
     </div>
