@@ -143,6 +143,13 @@ export function PdfViewer({
   }, [containerWidth, containerHeight, fitToContainer, pdfDimensions]);
 
   const documentKey = useMemo(() => `${file}::${reloadSeed}`, [file, reloadSeed]);
+  const documentOptions = useMemo(
+    () => ({
+      standardFontDataUrl: "/pdfjs/standard_fonts/",
+      useSystemFonts: false,
+    }),
+    [],
+  );
 
   // Reset states when document changes
   const [prevDocumentKey, setPrevDocumentKey] = useState(documentKey);
@@ -285,6 +292,7 @@ export function PdfViewer({
           <pdfModule.Document
             key={documentKey}
             file={file}
+            options={documentOptions}
             loading={null}
             onLoadSuccess={handleLoadSuccess}
             onLoadError={handleLoadError}

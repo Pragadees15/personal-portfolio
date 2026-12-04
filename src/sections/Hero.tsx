@@ -138,9 +138,9 @@ export function Hero({ avatarUrl }: HeroProps) {
               </span>
             </div>
 
-            <h1 className="display-serif text-[clamp(2.5rem,9.5vw,8.5rem)] leading-[0.98] sm:leading-[0.93] tracking-[-0.035em]">
+            <h1 className="display-serif text-[clamp(2.5rem,9.5vw,8.5rem)] leading-[1.06] sm:leading-[0.95] tracking-[-0.035em]">
               <span className="block">{first}{" "}</span>
-              <span className="block italic">
+              <span className="block italic mb-1.5 sm:mb-1">
                 <span className="lime-mark">{rest.join(" ")}</span>
                 <span className="sr-only"> — </span>
               </span>
