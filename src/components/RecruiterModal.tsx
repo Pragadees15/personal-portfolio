@@ -76,12 +76,12 @@ export function RecruiterModal() {
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-foreground/10 pb-5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-lime)]/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)]">
-                <Zap className="h-3 w-3 fill-current" />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent-lime)]/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)]">
+                <Zap className="h-3 w-3 fill-current shrink-0" />
                 60-Second Executive Pitch
               </span>
-              <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
+              <span className="whitespace-nowrap font-mono text-[10px] text-muted-foreground uppercase tracking-[0.16em]">
                 For Hiring Teams
               </span>
             </div>

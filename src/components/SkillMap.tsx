@@ -127,9 +127,9 @@ export default function SkillMap() {
       for (const n of nodes) nodeById.set(n.id, n);
 
       // Physics
-      const charge = -160;
-      const linkLen = 85;
-      const linkK = 0.025;
+      const charge = -260;
+      const linkLen = 100;
+      const linkK = 0.022;
       const damping = 0.86;
 
       // Node repulsion
@@ -189,7 +189,7 @@ export default function SkillMap() {
         n.y += n.vy;
 
         // Boundaries
-        const pad = 24;
+        const pad = 32;
         n.x = Math.max(pad, Math.min(width - pad, n.x));
         n.y = Math.max(pad, Math.min(height - pad, n.y));
       }

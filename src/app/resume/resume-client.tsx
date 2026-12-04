@@ -155,8 +155,8 @@ export default function ResumeClient() {
   return (
     <div
       className={cn(
-        "min-h-[100dvh] bg-background text-foreground",
-        isMobile ? "pb-[12rem]" : "",
+        "bg-background text-foreground",
+        isMobile ? "pb-4" : "",
       )}
     >
       {/* Editorial top bar */}
@@ -224,7 +224,7 @@ export default function ResumeClient() {
           className={cn(
             "relative w-full overflow-hidden rounded-md border border-foreground/10 bg-secondary",
             isMobile
-              ? "h-[calc(100dvh-13rem)]"
+              ? "h-[64svh] min-h-[420px] max-h-[540px]"
               : "h-[calc(100dvh-5.5rem)]",
           )}
         >

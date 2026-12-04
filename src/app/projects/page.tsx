@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 import { ShareLinks } from "@/components/ShareLinks";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile, projects } from "@/data/resume";
 import { getSiteUrl } from "@/lib/site";
 import ProjectsClient from "@/sections/ProjectsClient";
@@ -96,6 +98,20 @@ export default function ProjectsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
+      <nav
+        aria-label="Projects navigation"
+        className="mb-8 flex items-center justify-between gap-4"
+      >
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+          <span>Back to portfolio</span>
+        </Link>
+        <ThemeToggle />
+      </nav>
+
       <header className="mb-12 md:mb-16">
         <div className="rule-h" />
         <div className="mt-6 flex flex-col gap-6 reveal-stagger">
@@ -125,7 +141,7 @@ export default function ProjectsPage() {
         for the structured timeline.
       </p>
 
-      <ProjectsClient projects={projects} />
+      <ProjectsClient projects={projects} columns={3} eagerAboveFold />
 
       <div className="mt-20 border-t border-foreground/10 pt-10">
         <ShareLinks

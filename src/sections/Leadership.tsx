@@ -151,12 +151,16 @@ export function Leadership() {
         {" people, not just for them."}
       </SectionHeading>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
         {leadership.map((activity, i) => {
           const Icon = getIconForActivity(i);
           const numeral = String(i + 1).padStart(2, "0");
           const span =
-            i === 0 ? "md:col-span-2" : i === 1 ? "md:col-span-1" : "md:col-span-3";
+            i === 0
+              ? "lg:col-span-2"
+              : i === 1
+                ? "lg:col-span-1"
+                : "md:col-span-2 lg:col-span-3";
 
           return (
             <article
@@ -166,15 +170,15 @@ export function Leadership() {
                 span,
               )}
             >
-              <header className="flex items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
+              <header className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-4 min-w-0 flex-1">
                   <ActivityLogo
                     title={activity.title}
                     role={activity.role}
                     org={activity.org}
                     size={56}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground tabular-nums inline-flex items-center gap-2">
                       No. {numeral}
                       <Icon className="h-3.5 w-3.5" />
@@ -223,10 +227,10 @@ export function Leadership() {
                     href={activity.link}
                     target={activity.link.startsWith("http") ? "_blank" : undefined}
                     rel={activity.link.startsWith("http") ? "noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground link-underline"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground link-underline"
                   >
                     See proof
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 )}
               </footer>

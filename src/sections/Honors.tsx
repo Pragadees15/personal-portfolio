@@ -202,7 +202,7 @@ function HonorCard({
         </div>
       )}
 
-      <footer className="mt-auto flex items-center justify-between gap-4 border-t border-foreground/10 pt-4">
+      <footer className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-foreground/10 pt-4">
         <div className="flex flex-wrap gap-1.5">
           {honor.tags?.map((tag, i) => (
             <span key={i} className="chip-mono">
@@ -215,10 +215,10 @@ function HonorCard({
             href={honor.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground link-underline"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground link-underline"
           >
             View proof
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
         )}
       </footer>

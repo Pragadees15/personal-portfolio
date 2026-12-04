@@ -110,7 +110,7 @@ export default function ResumePage() {
       <section
         id="resume-summary"
         aria-label="Static résumé summary"
-        className="site-container border-t border-foreground/10 py-12 sm:py-16 space-y-10"
+        className="site-container border-t border-foreground/10 pt-10 pb-36 sm:py-16 space-y-10"
       >
         <noscript>
           <div className="rounded-md border border-foreground/20 bg-secondary/40 p-4 text-sm">

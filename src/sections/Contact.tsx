@@ -159,9 +159,9 @@ export function Contact({ avatarUrl }: ContactProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
         {/* LEFT — profile card */}
         <aside className="lg:col-span-5 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
-          <header className="flex items-start justify-between gap-4">
+          <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 overflow-hidden rounded-full border border-foreground/15">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-foreground/15">
                 {avatarUrl ? (
                   <Image
                     src={avatarUrl}
@@ -176,7 +176,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                   </div>
                 )}
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-display italic text-2xl leading-tight">
                   {profile.name}
                 </p>
@@ -185,7 +185,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 justify-end">
+            <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
               <span className="chip-mono" title="Tamil Nadu Time (Asia/Kolkata · IST)">
                 <Clock className="h-3 w-3 text-muted-foreground" />
                 <span className="text-[10px] text-muted-foreground font-semibold">TN</span>{" "}

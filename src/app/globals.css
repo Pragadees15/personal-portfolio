@@ -421,10 +421,13 @@ html[data-hyper="1"] body::after {
   border-color: var(--line-rule-strong);
 }
 
-/* Underline reveal */
-.link-underline {
-  position: relative;
-  display: inline-block;
+/* Underline reveal — kept in @layer components so Tailwind display utilities
+   like `inline-flex` take precedence over the default `inline-block`. */
+@layer components {
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
 }
 .link-underline::after {
   content: "";

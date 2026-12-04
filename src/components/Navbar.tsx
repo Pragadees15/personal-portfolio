@@ -226,16 +226,25 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Backdrop for open navigation sheet */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-x-0 top-16 bottom-0 bg-background/80 backdrop-blur-sm"
+        />
+      )}
+
       {/* Slide-down sheet */}
       <div
         id="primary-navigation"
         ref={menuRef}
         className={cn(
-          "absolute inset-x-0 top-full overflow-hidden bg-background border-b border-foreground/10",
+          "absolute inset-x-0 top-full overflow-y-auto bg-background border-b border-foreground/10",
           "transition-[max-height,opacity] duration-400 ease-out",
           isOpen
-            ? "max-h-[80vh] opacity-100"
-            : "max-h-0 opacity-0 pointer-events-none",
+            ? "max-h-[calc(100dvh-4rem)] opacity-100"
+            : "max-h-0 opacity-0 pointer-events-none overflow-hidden",
         )}
       >
         <div className="site-container py-10">

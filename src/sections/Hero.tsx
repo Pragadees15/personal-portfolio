@@ -138,7 +138,7 @@ export function Hero({ avatarUrl }: HeroProps) {
               </span>
             </div>
 
-            <h1 className="display-serif text-[clamp(3rem,11vw,9rem)] leading-[0.92] tracking-[-0.035em]">
+            <h1 className="display-serif text-[clamp(2.5rem,9.5vw,8.5rem)] leading-[0.98] sm:leading-[0.93] tracking-[-0.035em]">
               <span className="block">{first}{" "}</span>
               <span className="block italic">
                 <span className="lime-mark">{rest.join(" ")}</span>
@@ -193,10 +193,10 @@ export function Hero({ avatarUrl }: HeroProps) {
               </a>
               <Link
                 href="#projects"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground link-underline px-2 py-2"
+                className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-foreground link-underline px-2 py-2"
               >
                 View work
-                <ArrowDownRight className="h-3.5 w-3.5" />
+                <ArrowDownRight className="h-3.5 w-3.5 shrink-0" />
               </Link>
             </div>
           </div>

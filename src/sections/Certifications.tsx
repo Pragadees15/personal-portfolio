@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   Award,
@@ -109,14 +109,19 @@ export function Certifications() {
     viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
+  useEffect(() => {
+    if (openIndex !== null) {
+      scrollToViewer();
+    }
+  }, [openIndex, scrollToViewer]);
+
   const handleCardClick = useCallback(
     (index: number, hasLink: boolean) => {
       if (!hasLink) return;
-      const isAlreadyOpen = openIndex !== null;
       setOpenIndex(index);
-      if (isAlreadyOpen) scrollToViewer();
+      scrollToViewer();
     },
-    [openIndex, scrollToViewer],
+    [scrollToViewer],
   );
 
   return (

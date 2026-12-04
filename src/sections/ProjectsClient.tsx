@@ -31,7 +31,11 @@ type AnyProject = {
   bullets?: string[];
 };
 
-type ProjectsClientProps = { projects: AnyProject[] };
+type ProjectsClientProps = {
+  projects: AnyProject[];
+  columns?: 3 | 4;
+  eagerAboveFold?: boolean;
+};
 
 function ProjectImage({
   src,
@@ -137,7 +141,11 @@ const ARCH_PIPELINES: Record<string, string[]> = {
   ],
 };
 
-export default function ProjectsClient({ projects }: ProjectsClientProps) {
+export default function ProjectsClient({
+  projects,
+  columns = 4,
+  eagerAboveFold = false,
+}: ProjectsClientProps) {
   const [query, setQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sortAsc, setSortAsc] = useState(true);
@@ -286,7 +294,12 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-10">
+      <div
+        className={cn(
+          "grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-10",
+          columns === 3 ? "lg:grid-cols-3" : "xl:grid-cols-4",
+        )}
+      >
         {filtered.map((project, i) => {
           const href = project.repo || project.homepage || project.demo;
           const CardRoot = href ? "a" : "article";
@@ -317,7 +330,7 @@ export default function ProjectsClient({ projects }: ProjectsClientProps) {
                 <ProjectImage
                   src={project.image}
                   alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
-                  loading={eagerImages && i === 0 ? "eager" : "lazy"}
+                  loading={eagerAboveFold || (eagerImages && i === 0) ? "eager" : "lazy"}
                 />
 
                 {/* Hover overlay — minimal CTA badge */}
