@@ -13,10 +13,10 @@ import { getSiteUrl } from "@/lib/site";
 
 const SKILL_GROUP_LABELS: Record<keyof typeof skillsGrouped, string> = {
   languages: "Languages",
-  aiMl: "AI/ML",
-  dataScience: "Data science",
+  aiMl: "AI / ML",
+  dataScience: "Data Science",
   web: "Web",
-  cloudDevops: "Cloud & DevOps",
+  cloudDevops: "Cloud / DevOps",
   tools: "Tools",
 };
 
@@ -46,12 +46,22 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     const period = when(item.start, item.end);
     return `- **${item.title}** — ${item.org}${period ? ` (${period})` : ""}: ${item.bullets[0] ?? ""}`;
   });
-  const projLines = projects
-    .filter((project) => project.featured)
-    .map(
-      (project) =>
-        `- **${project.title}** (${project.stack.join(", ")}): ${project.bullets[0] ?? ""}`,
-    );
+  const featuredProjects = projects.filter((project) => project.featured);
+  const archiveProjects = projects.filter((project) => !project.featured);
+  const projLines = featuredProjects.map(
+    (project) =>
+      `- **${project.title}** (${project.stack.join(", ")}): ${project.bullets[0] ?? ""}`,
+  );
+  const archiveNote = archiveProjects.length
+    ? [
+        "",
+        `### Archive (${archiveProjects.length} additional)`,
+        ...archiveProjects.map(
+          (project) =>
+            `- **${project.title}** (${project.stack.join(", ")}): ${project.bullets[0] ?? ""}`,
+        ),
+      ]
+    : [];
 
   return [
     `# ${profile.name}`,
@@ -72,8 +82,9 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     "## Experience",
     ...expLines,
     "",
-    "## Selected Projects",
+    `## Selected Projects (${featuredProjects.length} featured / ${projects.length} total)`,
     ...projLines,
+    ...archiveNote,
     "",
     "## Pages",
     link("About", `${siteUrl}/index.md`, "Profile, research interests, skills, and contact"),
@@ -104,7 +115,6 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
     `- Role: ${profile.role}`,
     `- Location: ${profile.location} (${profile.timezone})`,
     `- Email: ${profile.email}`,
-    `- Phone: ${profile.phone} (UK) / ${profile.phoneSecondary} (India)`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
     "",
@@ -141,23 +151,34 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
 }
 
 export function buildProjectsMd(siteUrl = getSiteUrl()): string {
-  const body = projects
-    .map((project) => {
-      const tags = project.tags?.length ? `\n- Tags: ${project.tags.join(", ")}` : "";
-      const featured = project.featured ? " (featured)" : "";
-      const repo = project.repo ? `\n- Repo: ${project.repo}` : "";
-      const demo = project.demo ? `\n- Demo: ${project.demo}` : "";
-      const bullets = project.bullets.map((bullet) => `- ${bullet}`).join("\n");
-      return `### ${project.title}${featured}\n\n- Stack: ${project.stack.join(", ")}${tags}${repo}${demo}\n\n${bullets}`;
-    })
-    .join("\n\n");
+  const formatProject = (project: (typeof projects)[number]) => {
+    const tags = project.tags?.length ? `\n- Tags: ${project.tags.join(", ")}` : "";
+    const status = project.featured ? " (featured)" : " (archive)";
+    const repo = project.repo ? `\n- Repo: ${project.repo}` : "";
+    const demo = project.demo ? `\n- Demo: ${project.demo}` : "";
+    const bullets = project.bullets.map((bullet) => `- ${bullet}`).join("\n");
+    return `### ${project.title}${status}\n\n- Stack: ${project.stack.join(", ")}${tags}${repo}${demo}\n\n${bullets}`;
+  };
+
+  const featuredProjects = projects.filter((project) => project.featured);
+  const archiveProjects = projects.filter((project) => !project.featured);
 
   return [
     `# Selected Work — ${profile.name}`,
     "",
-    `> Curated AI/ML and full-stack projects: computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile, and edge ML.`,
+    `> Curated AI/ML and full-stack projects (${featuredProjects.length} featured / ${projects.length} total): computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile, and edge ML.`,
     "",
-    body,
+    `## Featured Projects (${featuredProjects.length})`,
+    "",
+    featuredProjects.map(formatProject).join("\n\n"),
+    ...(archiveProjects.length
+      ? [
+          "",
+          `## Additional / Archive Projects (${archiveProjects.length})`,
+          "",
+          archiveProjects.map(formatProject).join("\n\n"),
+        ]
+      : []),
     "",
     "See also:",
     link("HTML page", `${siteUrl}/projects`),
@@ -191,9 +212,14 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
   const certs = certifications
     .map((cert) => {
       const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+      const expiryLabel = cert.expires
+        ? cert.expires.toLowerCase() === "no expiry"
+          ? "No expiry"
+          : `Valid until ${cert.expires}`
+        : "";
       const dates = [
         cert.issued ? `Issued ${cert.issued}` : "",
-        cert.expires ? `Expires ${cert.expires}` : "",
+        expiryLabel,
       ]
         .filter(Boolean)
         .join(" · ");
@@ -227,6 +253,9 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     })
     .join("\n\n");
 
+  const featuredProjects = projects.filter((project) => project.featured);
+  const archiveProjects = projects.filter((project) => !project.featured);
+
   return [
     `# Résumé — ${profile.name}`,
     "",
@@ -236,7 +265,6 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     "",
     `- Location: ${profile.location} (${profile.timezone})`,
     `- Email: ${profile.email}`,
-    `- Phone: ${profile.phone} (UK) / ${profile.phoneSecondary} (India)`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
     `- HTML résumé: ${siteUrl}/resume`,
@@ -249,14 +277,29 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     "",
     educationBlock,
     "",
-    "## Projects",
+    `## Projects (${featuredProjects.length} featured / ${projects.length} total)`,
     "",
-    projects
+    "### Featured Projects",
+    "",
+    featuredProjects
       .map((project) => {
         const bullets = project.bullets.map((bullet) => `- ${bullet}`).join("\n");
-        return `### ${project.title}\n- Stack: ${project.stack.join(", ")}\n${bullets}`;
+        return `#### ${project.title}\n- Stack: ${project.stack.join(", ")}\n${bullets}`;
       })
       .join("\n\n"),
+    ...(archiveProjects.length
+      ? [
+          "",
+          "### Additional / Archive Projects",
+          "",
+          archiveProjects
+            .map((project) => {
+              const bullets = project.bullets.map((bullet) => `- ${bullet}`).join("\n");
+              return `#### ${project.title}\n- Stack: ${project.stack.join(", ")}\n${bullets}`;
+            })
+            .join("\n\n"),
+        ]
+      : []),
     "",
     "## Certifications",
     "",

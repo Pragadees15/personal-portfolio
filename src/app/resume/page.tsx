@@ -264,12 +264,25 @@ export default function ResumePage() {
                     {h.description}
                   </li>
                 ))}
-                {certifications.map((c) => (
-                  <li key={c.title}>
-                    {c.title}
-                    {c.issued ? ` (${c.issued}${c.expires ? ` · Expires ${c.expires}` : ""})` : ""}
-                  </li>
-                ))}
+                {certifications.map((c) => {
+                  const expiryLabel = c.expires
+                    ? c.expires.toLowerCase() === "no expiry"
+                      ? "No expiry"
+                      : `Valid until ${c.expires}`
+                    : "";
+                  const dateMeta = [
+                    c.issued ? `Issued ${c.issued}` : "",
+                    expiryLabel,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+                  return (
+                    <li key={c.title}>
+                      {c.title}
+                      {dateMeta ? ` (${dateMeta})` : ""}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

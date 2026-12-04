@@ -2,7 +2,7 @@
 
 Author: Pragadeeswaran K
 Role: AI/ML Engineer — building human-centered AI
-Location: Tiruvannamalai, Tamil Nadu, India
+Location: Tamil Nadu, IN & Edinburgh, UK
 GitHub: https://github.com/Pragadees15
 LinkedIn: https://www.linkedin.com/in/pragadees15/
 Contact: pragadees1323 [at] gmail.com
@@ -19,4 +19,4 @@ Fonts: Instrument Serif, Geist, JetBrains Mono
 
 /* THANKS */
 
-Built with curiosity in Tiruvannamalai.
+Built with curiosity in Tiruvannamalai & Edinburgh.
