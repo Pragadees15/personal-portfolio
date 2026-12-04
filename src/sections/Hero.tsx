@@ -145,9 +145,9 @@ export function Hero({ avatarUrl }: HeroProps) {
                 <span className="sr-only"> — </span>
               </span>
               <span className="block text-muted-foreground/80">
-                building <span className="italic">human-</span>
+                building{" "}
                 <br className="hidden sm:block" />
-                centered AI.
+                <span className="italic">human-centered</span> AI.
               </span>
             </h1>
 
