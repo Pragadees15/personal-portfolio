@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async rewrites() {
     return [
       // Browsers request /favicon.ico by default; serve the editorial monogram
