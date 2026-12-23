@@ -19,7 +19,6 @@ export default function Footer() {
           <div className="mt-4 flex justify-center gap-5 text-sm text-zinc-600 dark:text-zinc-400">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">LinkedIn</a>
-            <a href={`mailto:${profile.email}`} className="transition hover:text-zinc-900 dark:hover:text-zinc-200">Email</a>
             <Link href="#contact" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">Contact</Link>
           </div>
           <div className="mt-5 h-px w-24 mx-auto bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-500 rounded-full" />

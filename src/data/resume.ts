@@ -74,11 +74,6 @@ export const profile = {
   role: "AI/ML Engineer",
   location: "Tamil Nadu, IN & Edinburgh, UK",
   timezone: "IST (UTC+05:30) & GMT/BST",
-  email: "pragadees1323@gmail.com",
-  phone: "+44 7344 733803",
-  phoneSecondary: "+91 99436 92130",
-  phoneUK: "+44 7344 733803",
-  phoneIN: "+91 99436 92130",
   github: "https://github.com/Pragadees15",
   sourceRepo: "https://github.com/Pragadees15/personal-portfolio",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
@@ -89,7 +84,6 @@ export const profile = {
   links: [
     { label: "GitHub", href: "https://github.com/Pragadees15" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pragadees15/" },
-    { label: "Email", href: "mailto:pragadees1323@gmail.com" },
   ] as Link[],
 };
 

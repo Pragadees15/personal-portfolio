@@ -213,8 +213,8 @@ export default function DevTerminal() {
       case "contact":
         output = (
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
-            <a href="mailto:pragadees1323@gmail.com" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
-              <Mail size={16} /> <span>Email</span>
+            <a href="#contact" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
+              <Mail size={16} /> <span>Contact form</span>
             </a>
             <a href="https://github.com/Pragadees15" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
               <Github size={16} /> <span>GitHub</span>

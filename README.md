@@ -62,7 +62,7 @@ Agent flow:      /llms.txt → /index.md + /projects.md + /resume.md + /llms-ful
 | `07` | **Credentials** | 11 certificates & hackathons (10 valid, 1 expired) with issuance/expiry metadata & inline PDF viewer | `Certifications.tsx`, `CertificationViewer.tsx` |
 | `08` | **Honors** | Top decile CGPA, 11-credential streak, and 2025 hackathon awards | `src/sections/Honors.tsx` |
 | `09` | **Leadership** | Hackathon pod leadership, open-source stewardship, and peer AI/ML mentorship | `src/sections/Leadership.tsx` |
-| `10` | **Contact & Colophon** | Dual-clock availability status, copyable email, FormSubmit form, and compact footer share | `Contact.tsx`, `ShareLinks.tsx` |
+| `10` | **Contact & Colophon** | Dual-clock availability status, FormSubmit contact form (inbox stays server-side), and compact footer share | `Contact.tsx`, `ShareLinks.tsx`, `/api/contact` |
 
 ---
 

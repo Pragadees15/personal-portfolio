@@ -88,13 +88,6 @@ export default function Home() {
                 LinkedIn profile
               </a>
               <a
-                href={`mailto:${profile.email}`}
-                aria-label={`Email ${profile.name} at ${profile.email}`}
-                className="link-underline w-fit"
-              >
-                Email {profile.name.split(" ")[0]}
-              </a>
-              <a
                 href="/resume"
                 aria-label="Read the full resume of Pragadeeswaran K"
                 className="link-underline w-fit"

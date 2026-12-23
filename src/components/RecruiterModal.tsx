@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { FEATURED_PROJECT_COUNT, profile } from "@/data/resume";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import {
   Briefcase,
-  Check,
-  Copy,
   ExternalLink,
   FileDown,
   GraduationCap,
@@ -16,7 +15,6 @@ import {
 
 export function RecruiterModal() {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   useFocusTrap(dialogRef, open);
@@ -43,12 +41,6 @@ export function RecruiterModal() {
   }, []);
 
   if (!open) return null;
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const close = () => {
     setAnimateIn(false);
@@ -174,33 +166,16 @@ export function RecruiterModal() {
               <span>View Full Résumé</span>
             </a>
 
-            <button
-              onClick={copyEmail}
+            <Link
+              href="/#contact"
+              onClick={close}
               className="inline-flex items-center gap-2 rounded-md border border-foreground/20 px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition hover:border-foreground/50"
             >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-green-500" />
-                  <span>Email Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span>Copy Email</span>
-                </>
-              )}
-            </button>
+              <span>Contact form</span>
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={`tel:${profile.phoneUK.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-              title="Call UK Phone"
-            >
-              <span>UK: {profile.phoneUK}</span>
-            </a>
-            <span className="text-muted-foreground/30">·</span>
             <a
               href={profile.linkedin}
               target="_blank"

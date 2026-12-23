@@ -5,12 +5,10 @@ import Image from "next/image";
 import {
   Check,
   Clock,
-  Copy,
   Github,
   Linkedin,
   Loader2,
   MapPin,
-  Phone,
   Send,
 } from "lucide-react";
 
@@ -29,7 +27,6 @@ export function Contact({ avatarUrl }: ContactProps) {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<StatusState>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [tnTime, setTnTime] = useState<string>("");
   const [ediTime, setEdiTime] = useState<string>("");
   const [isWorkingHours, setIsWorkingHours] = useState(false);
@@ -79,13 +76,6 @@ export function Contact({ avatarUrl }: ContactProps) {
 
   const messageLimit = 1500;
 
-  const copyEmail = () => {
-    if (!profile.email) return;
-    navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (isSubmitting) return;
@@ -103,8 +93,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
     setIsSubmitting(true);
     try {
-      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`;
-      const res = await fetch(endpoint, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -115,18 +104,13 @@ export function Contact({ avatarUrl }: ContactProps) {
           email: trimmed.email,
           message: trimmed.message,
           _honey: honeypot || undefined,
-          _captcha: "false",
         }),
       });
       const data = (await res.json().catch(() => null)) as
-        | { success?: string | boolean; message?: string }
+        | { success?: boolean; message?: string; error?: string }
         | null;
-      const success =
-        data?.success === true ||
-        data?.success === "true" ||
-        (data?.success === undefined && res.ok);
 
-      if (res.ok && success) {
+      if (res.ok && data?.success) {
         setStatus({
           tone: "success",
           text: "Message received. I'll be in touch soon.",
@@ -135,9 +119,11 @@ export function Contact({ avatarUrl }: ContactProps) {
         setTimeout(() => setStatus(null), 5000);
       } else {
         const hint =
-          res.status === 429
+          data?.message ||
+          data?.error ||
+          (res.status === 429
             ? "Too many requests. Please wait and try again."
-            : data?.message || "Something went wrong. Please try again.";
+            : "Something went wrong. Please try again.");
         setStatus({ tone: "error", text: hint });
       }
     } catch {
@@ -232,62 +218,6 @@ export function Contact({ avatarUrl }: ContactProps) {
           </div>
 
           <div className="rule-h" />
-
-          <div
-            onClick={copyEmail}
-            className="cursor-pointer flex flex-col gap-2 rounded-md border border-foreground/10 bg-background p-4 transition hover:border-foreground/30"
-          >
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Email — Click to copy
-            </span>
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-display text-lg italic truncate">
-                {profile.email}
-              </span>
-              {copied ? (
-                <Check className="h-4 w-4 text-[var(--accent-lime-ink)]" />
-              ) : (
-                <Copy className="h-4 w-4 text-muted-foreground" />
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a
-              href={`tel:${profile.phoneUK.replace(/\s+/g, "")}`}
-              className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
-              title={`Call UK Mobile (${profile.phoneUK})`}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />
-                <div className="min-w-0">
-                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                    UK Mobile
-                  </span>
-                  <span className="block font-mono text-xs font-semibold text-foreground truncate">
-                    {profile.phoneUK}
-                  </span>
-                </div>
-              </div>
-            </a>
-            <a
-              href={`tel:${profile.phoneIN.replace(/[^+\d]/g, "")}`}
-              className="group flex items-center justify-between gap-2 rounded-md border border-foreground/10 bg-background px-3.5 py-2.5 transition hover:border-foreground/30 hover:bg-secondary/40"
-              title={`Call India Direct (${profile.phoneIN})`}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0 group-hover:text-foreground transition" />
-                <div className="min-w-0">
-                  <span className="block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                    India Direct
-                  </span>
-                  <span className="block font-mono text-xs font-semibold text-foreground truncate">
-                    {profile.phoneIN}
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
 
           <div className="grid grid-cols-2 gap-3">
             <a

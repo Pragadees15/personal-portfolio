@@ -84,35 +84,7 @@ export function CommandPalette() {
       { id: "go-projects", label: "Go to Projects", keywords: "projects work", onRun: jump("projects") },
       { id: "go-experience", label: "Go to Experience", keywords: "experience timeline", onRun: jump("experience") },
       { id: "go-education", label: "Go to Education", keywords: "education school", onRun: jump("education") },
-      { id: "go-contact", label: "Go to Contact", keywords: "contact email", onRun: jump("contact") },
-      {
-        id: "copy-email",
-        label: "Copy Email Address",
-        keywords: "email clipboard contact",
-        kbd: "Enter",
-        onRun: () => {
-          navigator.clipboard.writeText(profile.email);
-          setOpen(false);
-        },
-      },
-      {
-        id: "copy-phone-uk",
-        label: `Copy UK Mobile (${profile.phoneUK})`,
-        keywords: "phone mobile uk call edinburgh telephone",
-        onRun: () => {
-          navigator.clipboard.writeText(profile.phoneUK);
-          setOpen(false);
-        },
-      },
-      {
-        id: "copy-phone-in",
-        label: `Copy India Direct (${profile.phoneIN})`,
-        keywords: "phone mobile india call tamil nadu telephone",
-        onRun: () => {
-          navigator.clipboard.writeText(profile.phoneIN);
-          setOpen(false);
-        },
-      },
+      { id: "go-contact", label: "Go to Contact", keywords: "contact message form", onRun: jump("contact") },
       {
         id: "toggle-theme",
         label: "Toggle Theme (Light/Dark)",
@@ -183,17 +155,6 @@ export function CommandPalette() {
         onRun: () => {
           setOpen(false);
           window.open(profile.linkedin, "_blank", "noopener,noreferrer");
-        },
-      },
-      {
-        id: "email-me",
-        label: "Email Me (Prefilled)",
-        keywords: "contact email",
-        onRun: () => {
-          setOpen(false);
-          const subj = encodeURIComponent("Hello Pragadeeswaran — from your portfolio");
-          const body = encodeURIComponent("Hi Pragadeeswaran,\n\nI came across your portfolio and ...\n\nRegards,\n");
-          window.location.href = `mailto:${profile.email}?subject=${subj}&body=${body}`;
         },
       },
       {

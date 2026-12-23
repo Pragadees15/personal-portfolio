@@ -135,7 +135,7 @@ export default function ResumePage() {
             {profile.summary}
           </p>
           <p className="font-mono text-xs text-muted-foreground">
-            {profile.location} · {profile.email} ·{" "}
+            {profile.location} ·{" "}
             <a href={profile.github} className="underline">
               GitHub
             </a>{" "}

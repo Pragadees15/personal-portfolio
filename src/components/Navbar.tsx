@@ -298,13 +298,6 @@ export function Navbar() {
               >
                 Open LinkedIn
               </a>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label={`Email ${profile.name}`}
-                className="link-underline"
-              >
-                Direct email
-              </a>
             </div>
             <div className="flex items-center gap-2">
               <span className="status-dot" />

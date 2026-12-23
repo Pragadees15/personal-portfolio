@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Github,
   Linkedin,
-  Mail,
 } from "lucide-react";
 
 import { FEATURED_PROJECT_COUNT, profile, education, researchInterests } from "@/data/resume";
@@ -34,7 +33,6 @@ export function About({ avatarUrl }: AboutProps) {
       "VERSION:3.0",
       `FN:${profile.name}`,
       `TITLE:${profile.role}`,
-      profile.email ? `EMAIL;TYPE=INTERNET:${profile.email}` : "",
       "END:VCARD",
     ].filter(Boolean);
     const blob = new Blob([lines.join("\n")], {
@@ -171,14 +169,6 @@ export function About({ avatarUrl }: AboutProps) {
               >
                 <Linkedin className="h-4 w-4" />
                 LinkedIn — work history
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label={`Send an email to ${profile.name}`}
-                className="link-underline inline-flex items-center gap-2 text-sm"
-              >
-                <Mail className="h-4 w-4" />
-                Email — say hi
               </a>
             </div>
           </div>

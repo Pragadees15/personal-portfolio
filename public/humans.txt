@@ -5,7 +5,7 @@ Role: AI/ML Engineer — building human-centered AI
 Location: Tamil Nadu, IN & Edinburgh, UK
 GitHub: https://github.com/Pragadees15
 LinkedIn: https://www.linkedin.com/in/pragadees15/
-Contact: pragadees1323 [at] gmail.com
+Contact: https://pragadeesportfolio.vercel.app/#contact
 
 /* SITE */
 

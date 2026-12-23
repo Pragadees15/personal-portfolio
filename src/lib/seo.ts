@@ -35,8 +35,6 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       "Pragadeeswaran K is an AI/ML engineer building human-centered AI — focused on computer vision, deep learning, reinforcement learning and efficient ML systems.",
     url: siteUrl,
     mainEntityOfPage: { "@id": `${siteUrl}#profile-page` },
-    email: profile.email,
-    telephone: profile.phone,
     image: avatarUrl,
     address: {
       "@type": "PostalAddress",
@@ -67,7 +65,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
         },
       },
     ],
-    sameAs: [profile.github, profile.linkedin, `mailto:${profile.email}`],
+    sameAs: [profile.github, profile.linkedin],
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: [
       { "@type": "Language", name: "English" },

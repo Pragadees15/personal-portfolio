@@ -106,7 +106,6 @@ export async function POST(req: NextRequest) {
       const name = Resume.profile?.name || Site.profile?.name;
       const title = Resume.profile?.role || Site.profile?.title;
       const summary = Resume.profile?.summary || Site.profile?.summary;
-      const email = Resume.profile?.email || Site.profile?.email;
       const github = Resume.profile?.github || Site.profile?.github;
       const linkedin = Resume.profile?.linkedin || Site.profile?.linkedin;
       const resumeSkills = Array.isArray(Resume.skillsGrouped?.languages)
@@ -125,7 +124,7 @@ export async function POST(req: NextRequest) {
       contextParts.push(`Name: ${name}`);
       if (title) contextParts.push(`Title: ${title}`);
       if (summary) contextParts.push(`Summary: ${summary}`);
-      contextParts.push(`Contact: email ${email}, GitHub ${github}, LinkedIn ${linkedin}`);
+      contextParts.push(`Contact: use the contact form on this site, GitHub ${github}, LinkedIn ${linkedin}`);
       if (skills?.length) contextParts.push(`Skills: ${skills.slice(0, 20).join(", ")}`);
       if (projects?.length) contextParts.push(`Projects: ${projects.join("; ")}`);
       if (expTitles?.length) contextParts.push(`Experience: ${expTitles.join("; ")}`);

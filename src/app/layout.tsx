@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Instrument_Serif, Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -238,7 +239,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://blogger.googleusercontent.com" />
         <link rel="me" href={profile.github} />
         <link rel="me" href={profile.linkedin} />
-        <link rel="me" href={`mailto:${profile.email}`} />
         <link rel="author" href={`${siteUrl}/#person`} />
         <link rel="describedby" href={`${siteUrl}/llms.txt`} />
         <link rel="alternate" type="text/plain" title="LLM Context" href={`${siteUrl}/llms.txt`} />
@@ -286,7 +286,7 @@ export default function RootLayout({
             <ul>
               <li><a href="https://github.com/Pragadees15">GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/pragadees15/">LinkedIn</a></li>
-              <li><a href="mailto:pragadees1323@gmail.com">Email</a></li>
+              <li><Link href="/#contact">Contact form</Link></li>
             </ul>
           </div>
         </noscript>

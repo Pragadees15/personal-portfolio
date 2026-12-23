@@ -21,7 +21,7 @@ const SKILL_GROUP_LABELS: Record<keyof typeof skillsGrouped, string> = {
 };
 
 function abs(siteUrl: string, path: string): string {
-  if (/^https?:\/\//i.test(path) || path.startsWith("mailto:")) return path;
+  if (/^https?:\/\//i.test(path)) return path;
   if (path.startsWith("#")) return `${siteUrl}/${path}`;
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -71,7 +71,6 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     "## Profile",
     `- Role: ${profile.role}`,
     `- Location: ${profile.location} (${profile.timezone})`,
-    `- Email: ${profile.email}`,
     link("Live site", `${siteUrl}/`, "Interactive HTML portfolio"),
     link("GitHub", profile.github, "Open-source projects and experiments"),
     link("LinkedIn", profile.linkedin),
@@ -114,7 +113,6 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
     "",
     `- Role: ${profile.role}`,
     `- Location: ${profile.location} (${profile.timezone})`,
-    `- Email: ${profile.email}`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
     "",
@@ -139,8 +137,9 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
     "",
     "## Contact",
     "",
-    `- HTML: ${siteUrl}/#contact`,
-    `- Email: ${profile.email}`,
+    `- Contact form: ${siteUrl}/#contact`,
+    `- GitHub: ${profile.github}`,
+    `- LinkedIn: ${profile.linkedin}`,
     "",
     "See also:",
     link("Selected Work (markdown)", `${siteUrl}/projects.md`),
@@ -266,7 +265,6 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     profile.summary,
     "",
     `- Location: ${profile.location} (${profile.timezone})`,
-    `- Email: ${profile.email}`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
     `- HTML résumé: ${siteUrl}/resume`,
@@ -333,7 +331,7 @@ export function buildLlmsFull(siteUrl = getSiteUrl()): string {
     "He is pursuing an M.Sc. in Applied Data Science at Heriot-Watt University (Edinburgh, UK) and holds a B.Tech in Artificial Intelligence from SRMIST with a 9.39/10 CGPA (Top Decile).",
     "",
     "### How can Pragadeeswaran K be contacted?",
-    `Email: ${profile.email} | GitHub: ${profile.github} | LinkedIn: ${profile.linkedin}`,
+    `Contact form: ${siteUrl}/#contact | GitHub: ${profile.github} | LinkedIn: ${profile.linkedin}`,
   ].join("\n");
 
   return [

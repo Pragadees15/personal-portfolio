@@ -120,7 +120,7 @@ export function buildPassages(): Passage[] {
   }
 
   // Contact/profile facts
-  items.push({ id: "contact-email", title: "Contact", text: `Email: ${resumeProfile.email}` });
+  items.push({ id: "contact-form", title: "Contact", text: "Contact form: use the contact section on this site, or connect on GitHub and LinkedIn." });
   items.push({ id: "contact-github", title: "GitHub", text: `GitHub: ${resumeProfile.github}` });
   items.push({ id: "contact-linkedin", title: "LinkedIn", text: `LinkedIn: ${resumeProfile.linkedin}` });
   items.push({ id: "location", title: "Location", text: basicProfile.location });
