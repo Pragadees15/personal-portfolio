@@ -74,7 +74,7 @@ function ActivityLogo({
   if (exhausted) {
     return (
       <div
-        className="flex items-center justify-center rounded-md border border-foreground/15 bg-background text-foreground"
+        className="flex shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background text-foreground"
         style={boxStyle}
       >
         <Users className="h-1/2 w-1/2" strokeWidth={1.5} />
@@ -86,7 +86,7 @@ function ActivityLogo({
   if (!candidate) {
     return (
       <div
-        className="flex items-center justify-center rounded-md border border-foreground/15 bg-background text-foreground"
+        className="flex shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background text-foreground"
         style={boxStyle}
       >
         <Users className="h-1/2 w-1/2" strokeWidth={1.5} />
@@ -97,7 +97,7 @@ function ActivityLogo({
   if (candidate.kind === "mask") {
     return (
       <div
-        className="flex items-center justify-center rounded-md border border-foreground/15 bg-background"
+        className="flex shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background"
         style={boxStyle}
       >
         <span
@@ -117,7 +117,7 @@ function ActivityLogo({
 
   return (
     <div
-      className="logo-plate relative flex items-center justify-center rounded-md overflow-hidden p-2"
+      className="logo-plate relative flex shrink-0 items-center justify-center rounded-md overflow-hidden p-2"
       style={boxStyle}
     >
       <img
