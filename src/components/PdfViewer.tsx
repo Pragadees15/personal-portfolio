@@ -117,28 +117,33 @@ export function PdfViewer({
     };
   }, []);
 
-  // Calculate render width - adjusted for fit-to-container mode
+  // Calculate render width - adjusted for fit-to-container mode and horizontal padding
   const renderWidth = useMemo(() => {
     if (containerWidth === null) return null;
-    
-    // Base width clamped to min/max
-    let baseWidth = Math.min(Math.max(containerWidth, MIN_CONTAINER_WIDTH), MAX_CONTAINER_WIDTH);
-    
+
+    // Subtract horizontal padding (px-3/px-6) + scrollbar allowance so 100% zoom
+    // never triggers an unwanted horizontal scrollbar inside the modal.
+    const horizontalAllowance = fitToContainer ? 24 : 64;
+    let baseWidth = Math.min(
+      Math.max(containerWidth - horizontalAllowance, MIN_CONTAINER_WIDTH),
+      MAX_CONTAINER_WIDTH,
+    );
+
     // If fitToContainer and we have PDF dimensions, calculate optimal width
     if (fitToContainer && pdfDimensions && containerHeight) {
       const pdfAspectRatio = pdfDimensions.width / pdfDimensions.height;
       // Available height with some padding for the container
       const availableHeight = containerHeight - 48; // Account for padding
       const availableWidth = containerWidth - 24; // Account for horizontal padding
-      
+
       // Calculate width based on fitting height
       const widthFromHeight = availableHeight * pdfAspectRatio;
-      
+
       // Use the smaller of the two to ensure it fits both dimensions
       baseWidth = Math.min(widthFromHeight, availableWidth, MAX_CONTAINER_WIDTH);
       baseWidth = Math.max(baseWidth, MIN_CONTAINER_WIDTH);
     }
-    
+
     return baseWidth;
   }, [containerWidth, containerHeight, fitToContainer, pdfDimensions]);
 

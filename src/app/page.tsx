@@ -146,7 +146,7 @@ export default function Home() {
             </nav>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-foreground/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="mt-12 pt-6 pr-14 sm:pr-16 border-t border-foreground/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">
             <div>
               © <time dateTime={String(year)}>{year}</time> {profile.name} · All
               rights reserved

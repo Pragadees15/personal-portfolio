@@ -130,8 +130,8 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-foreground/10"
+        scrolled || isOpen
+          ? "bg-background/95 backdrop-blur-md border-b border-foreground/10"
           : "bg-transparent border-b border-transparent",
       )}
     >
@@ -150,7 +150,6 @@ export function Navbar() {
               height={36}
               className="h-full w-full object-cover"
               unoptimized
-              priority
             />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
@@ -201,7 +200,7 @@ export function Navbar() {
             aria-label="Open command palette"
           >
             <Command className="h-3.5 w-3.5" />
-            <span>⌘K</span>
+            <span>K</span>
           </button>
           <ThemeToggle />
           <button
@@ -231,7 +230,7 @@ export function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setIsOpen(false)}
-          className="fixed inset-x-0 top-16 bottom-0 bg-background/80 backdrop-blur-sm"
+          className="fixed inset-x-0 top-16 bottom-0 bg-background/95 backdrop-blur-md"
         />
       )}
 
@@ -243,7 +242,7 @@ export function Navbar() {
           "absolute inset-x-0 top-full overflow-y-auto bg-background border-b border-foreground/10",
           "transition-[max-height,opacity] duration-400 ease-out",
           isOpen
-            ? "max-h-[calc(100dvh-4rem)] opacity-100"
+            ? "min-h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] opacity-100"
             : "max-h-0 opacity-0 pointer-events-none overflow-hidden",
         )}
       >

@@ -321,6 +321,19 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
 }
 
 export function buildLlmsFull(siteUrl = getSiteUrl()): string {
+  const faqBlock = [
+    "## Frequently Asked Questions (AEO)",
+    "",
+    "### Who is Pragadeeswaran K?",
+    "Pragadeeswaran K is an AI/ML Engineer based between Tamil Nadu, India and Edinburgh, UK, specializing in Computer Vision, Deep Reinforcement Learning, Agentic AI, and efficient ML systems.",
+    "",
+    "### What is Pragadeeswaran K's education and CGPA?",
+    "He is pursuing an M.Sc. in Applied Data Science at Heriot-Watt University (Edinburgh, UK) and holds a B.Tech in Artificial Intelligence from SRMIST with a 9.39/10 CGPA (Top Decile).",
+    "",
+    "### How can Pragadeeswaran K be contacted?",
+    `Email: ${profile.email} | GitHub: ${profile.github} | LinkedIn: ${profile.linkedin}`,
+  ].join("\n");
+
   return [
     buildIndexMd(siteUrl).trimEnd(),
     "",
@@ -331,6 +344,10 @@ export function buildLlmsFull(siteUrl = getSiteUrl()): string {
     "---",
     "",
     buildResumeMd(siteUrl).trimEnd(),
+    "",
+    "---",
+    "",
+    faqBlock,
     "",
   ].join("\n");
 }

@@ -170,35 +170,35 @@ export function Skills() {
       </div>
 
       {/* View Mode Toggle */}
-      <div className="flex items-center justify-between gap-4 mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           Presentation
         </span>
-        <div className="inline-flex rounded-lg border border-foreground/15 p-1 bg-secondary/40">
+        <div className="inline-flex max-w-full rounded-lg border border-foreground/15 p-1 bg-secondary/40">
           <button
             type="button"
             onClick={() => setViewMode("marquee")}
             className={cn(
-              "flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-[0.14em] rounded-md transition-colors",
+              "flex items-center gap-1.5 whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.14em] rounded-md transition-colors",
               viewMode === "marquee"
                 ? "bg-foreground text-background font-semibold shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Grid className="h-3.5 w-3.5" />
+            <Grid className="h-3.5 w-3.5 shrink-0" />
             <span>Tape Grid</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode("graph")}
             className={cn(
-              "flex items-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-[0.14em] rounded-md transition-colors",
+              "flex items-center gap-1.5 whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.14em] rounded-md transition-colors",
               viewMode === "graph"
                 ? "bg-foreground text-background font-semibold shadow-sm"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Network className="h-3.5 w-3.5" />
+            <Network className="h-3.5 w-3.5 shrink-0" />
             <span>Interactive Graph</span>
           </button>
         </div>

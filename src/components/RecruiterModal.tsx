@@ -53,10 +53,10 @@ export function RecruiterModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop */}
       <div
-        className={`absolute inset-0 bg-foreground/50 backdrop-blur-md transition-opacity duration-200 ${
+        className={`absolute inset-0 bg-black/65 backdrop-blur-md transition-opacity duration-200 ${
           animateIn ? "opacity-100" : "opacity-0"
         }`}
         onClick={close}
@@ -67,7 +67,7 @@ export function RecruiterModal() {
         role="dialog"
         aria-modal="true"
         aria-label="Recruiter 60-second summary"
-        className={`relative z-[81] w-full max-w-2xl rounded-xl border border-foreground/20 bg-background p-6 sm:p-8 shadow-2xl transition-all duration-200 max-h-[90vh] overflow-y-auto ${
+        className={`relative z-[81] flex w-full max-w-2xl flex-col rounded-xl border border-foreground/20 bg-background p-5 sm:p-8 shadow-2xl transition-all duration-200 max-h-[88dvh] ${
           animateIn
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-3"
@@ -103,7 +103,7 @@ export function RecruiterModal() {
         </div>
 
         {/* Core Pillars */}
-        <div className="mt-6 space-y-4">
+        <div className="mt-5 space-y-4 overflow-y-auto pr-1 flex-1 min-h-0">
           {/* Academic Foundation */}
           <div className="rounded-lg border border-foreground/10 bg-secondary/30 p-4">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-foreground font-semibold">
@@ -152,14 +152,14 @@ export function RecruiterModal() {
               <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground">IN / UK Timezone</p>
             </div>
             <div className="rounded border border-foreground/10 p-2.5 text-center">
-              <span className="font-mono text-lg font-bold tabular-nums text-[var(--accent-lime)]">Ready</span>
+              <span className="font-mono text-lg font-bold tabular-nums text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)]">Ready</span>
               <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-muted-foreground">Immediate Hire</p>
             </div>
           </div>
         </div>
 
         {/* Action Row */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-5">
+        <div className="mt-5 shrink-0 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-4 sm:pt-5">
           <div className="flex flex-wrap items-center gap-2">
             <a
               href="/resume"

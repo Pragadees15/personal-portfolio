@@ -57,9 +57,11 @@ const itemListSchema = {
       "@type": "ListItem",
       position: idx + 1,
       item: {
-        "@type": "CreativeWork",
+        "@type": ["SoftwareSourceCode", "CreativeWork"],
         name: project.title,
         url: project.repo ?? project.demo ?? `${siteUrl}/projects`,
+        ...(project.repo ? { codeRepository: project.repo } : {}),
+        ...(project.stack?.length ? { programmingLanguage: project.stack } : {}),
         description: project.bullets?.[0] ?? undefined,
         keywords: (project.stack ?? []).join(", "),
         author: {

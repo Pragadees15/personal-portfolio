@@ -134,7 +134,7 @@ export function getWebsiteSchema(siteUrl: string) {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/?q={search_term_string}`,
+        urlTemplate: `${siteUrl}/projects?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -194,6 +194,56 @@ export function getBreadcrumbSchema(siteUrl: string) {
         position: 3,
         name: "Résumé",
         item: `${siteUrl}/resume`,
+      },
+    ],
+  };
+}
+
+export function getFaqSchema(siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteUrl}#faq`,
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Who is Pragadeeswaran K?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Pragadeeswaran K is an AI/ML Engineer based between Tamil Nadu, India and Edinburgh, UK. He specializes in Computer Vision, Deep Reinforcement Learning, Agentic AI, and efficient machine learning systems.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is Pragadeeswaran K's educational background and CGPA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Pragadeeswaran K is pursuing an M.Sc. in Applied Data Science at Heriot-Watt University in Edinburgh, UK, and holds a B.Tech in Artificial Intelligence from SRMIST with a 9.39/10 CGPA (Top Decile).",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What AI and software projects has Pragadeeswaran K built?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "His featured projects include Acadion Mobile (React Native academic portal with offline state engine), EduSmartBot (OCR + Ollama LLM adaptive quiz generator), Seat Finder (parallel exam venue parser), Self-Driving Car (PyTorch DQN with 9 ray-cast sensors), and a GPU-Accelerated Fake News Detection System using NVIDIA RAPIDS cuDF and cuML.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What technologies and frameworks does Pragadeeswaran K use?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "His core stack includes Python, TypeScript, PyTorch, TensorFlow, Keras, OpenCV, Scikit-learn, NVIDIA RAPIDS, Hugging Face, Next.js, React, Flask, Docker, AWS, and Oracle Cloud.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I contact or hire Pragadeeswaran K?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `You can reach Pragadeeswaran K via email at ${profile.email}, connect on LinkedIn (${profile.linkedin}), or view his open-source work on GitHub (${profile.github}). He is available for AI/ML engineering and data science roles.`,
+        },
       },
     ],
   };

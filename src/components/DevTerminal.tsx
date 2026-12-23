@@ -371,7 +371,7 @@ export default function DevTerminal() {
               }, 300);
             }}
             className="min-h-11 min-w-0 flex-1 bg-transparent border-none outline-none text-base md:text-sm text-zinc-100 placeholder-zinc-700 caret-emerald-500"
-            placeholder="Ask anything…"
+            placeholder="Type a command (help) or ask anything…"
             disabled={isThinking}
             autoComplete="off"
             autoCorrect="off"

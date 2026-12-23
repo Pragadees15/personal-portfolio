@@ -74,9 +74,10 @@ function ProjectImage({
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         className={cn(
-          "object-cover transition-opacity duration-500",
+          "object-contain transition-opacity duration-500",
           loaded ? "opacity-100" : "opacity-0",
           "grayscale-[0.15] group-hover:grayscale-0",
+          isGithubOg && "dark:brightness-[0.94] dark:contrast-[1.03]",
         )}
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
@@ -155,8 +156,15 @@ export default function ProjectsClient({
   useEffect(() => {
     const update = () => setEagerImages(window.location.hash === "#projects");
     update();
+    const raf = requestAnimationFrame(() => {
+      const qParam = new URLSearchParams(window.location.search).get("q");
+      if (qParam) setQuery(qParam);
+    });
     window.addEventListener("hashchange", update);
-    return () => window.removeEventListener("hashchange", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", update);
+    };
   }, []);
 
   const normalizedProjects = useMemo(
@@ -326,11 +334,11 @@ export default function ProjectsClient({
               {...cardProps}
             >
               {/* Image */}
-              <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-foreground/10 bg-secondary">
+              <div className="relative aspect-[2/1] overflow-hidden rounded-md border border-foreground/10 bg-white dark:bg-zinc-900">
                 <ProjectImage
                   src={project.image}
                   alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
-                  loading={eagerAboveFold || (eagerImages && i === 0) ? "eager" : "lazy"}
+                  loading={eagerAboveFold || eagerImages || i < 4 ? "eager" : "lazy"}
                 />
 
                 {/* Hover overlay — minimal CTA badge */}
@@ -392,11 +400,11 @@ export default function ProjectsClient({
 
                   {project.title && ARCH_PIPELINES[project.title] && (
                     <div
-                      className="mt-3.5 pt-2 border-t border-foreground/10 flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground"
+                      className="mt-3.5 pt-2 border-t border-foreground/10 flex items-start gap-1.5 text-[10px] font-mono text-muted-foreground leading-relaxed"
                       title={`ML Pipeline: ${ARCH_PIPELINES[project.title].join(" ➔ ")}`}
                     >
-                      <Cpu className="h-3 w-3 text-[var(--accent-lime)] shrink-0" />
-                      <span className="truncate">
+                      <Cpu className="h-3 w-3 text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)] shrink-0 mt-0.5" />
+                      <span>
                         {ARCH_PIPELINES[project.title].join(" ➔ ")}
                       </span>
                     </div>

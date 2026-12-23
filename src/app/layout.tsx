@@ -12,6 +12,7 @@ import { getGithubUsernameFromUrl } from "@/lib/github";
 import { getSiteUrl } from "@/lib/site";
 import {
   getBreadcrumbSchema,
+  getFaqSchema,
   getPersonSchema,
   getProfilePageSchema,
   getWebsiteSchema,
@@ -242,6 +243,8 @@ export default function RootLayout({
         <link rel="me" href={`mailto:${profile.email}`} />
         <link rel="author" href={`${siteUrl}/#person`} />
         <link rel="describedby" href={`${siteUrl}/llms.txt`} />
+        <link rel="alternate" type="text/plain" title="LLM Context" href={`${siteUrl}/llms.txt`} />
+        <link rel="alternate" type="text/plain" title="LLM Full Context" href={`${siteUrl}/llms-full.txt`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -264,6 +267,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(getBreadcrumbSchema(siteUrl)),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getFaqSchema(siteUrl)),
           }}
         />
       </head>

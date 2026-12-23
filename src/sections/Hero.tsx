@@ -79,11 +79,11 @@ export function Hero({ avatarUrl }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-32 lg:pt-36"
+      className="relative min-h-[100svh] flex flex-col justify-end pb-10 sm:pb-14 lg:pb-16 pt-22 sm:pt-26 lg:pt-28"
     >
       <div className="site-container relative w-full">
         {/* TOP META — masthead */}
-        <div className="grid grid-cols-2 sm:grid-cols-12 gap-y-4 gap-x-6 mb-12 sm:mb-16 reveal-stagger">
+        <div className="grid grid-cols-2 sm:grid-cols-12 gap-y-4 gap-x-6 mb-8 sm:mb-10 reveal-stagger">
           <div className="col-span-1 sm:col-span-3 flex flex-col gap-1">
             <span className="section-label">
               Vol. 26 / Edition I<span className="sr-only"> · </span>
@@ -107,12 +107,12 @@ export function Hero({ avatarUrl }: HeroProps) {
             >
               <span className="inline-flex items-center gap-1">
                 <span className="text-foreground font-medium">TN</span> {tnTime || "—"}
-                <span className="text-[9px] opacity-60">IST</span>
+                <span className="text-[10px] text-foreground/75">IST</span>
               </span>
               <span className="opacity-30">/</span>
               <span className="inline-flex items-center gap-1">
                 <span className="text-foreground font-medium">EDI</span> {ediTime || "—"}
-                <span className="text-[9px] opacity-60">UK</span>
+                <span className="text-[10px] text-foreground/75">UK</span>
               </span>
             </div>
             <span className="font-mono text-xs text-foreground inline-flex items-center gap-2 sm:justify-end">
@@ -125,9 +125,9 @@ export function Hero({ avatarUrl }: HeroProps) {
         <div className="rule-h" />
 
         {/* MAIN GRID — editorial 12-col */}
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-end">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-end">
           {/* Eyebrow + headline column */}
-          <div className="lg:col-span-8 flex flex-col gap-8 reveal-stagger">
+          <div className="lg:col-span-8 flex flex-col gap-6 reveal-stagger">
             <div className="flex items-center gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                 §  Hello
@@ -138,7 +138,7 @@ export function Hero({ avatarUrl }: HeroProps) {
               </span>
             </div>
 
-            <h1 className="display-serif text-[clamp(2.5rem,9.5vw,8.5rem)] leading-[1.06] sm:leading-[0.95] tracking-[-0.035em]">
+            <h1 className="display-serif text-[clamp(2.25rem,6.2vw,5.75rem)] leading-[1.02] sm:leading-[0.95] tracking-[-0.035em]">
               <span className="block">{first}{" "}</span>
               <span className="block italic mb-1.5 sm:mb-1">
                 <span className="lime-mark">{rest.join(" ")}</span>

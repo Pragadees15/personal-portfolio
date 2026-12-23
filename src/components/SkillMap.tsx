@@ -75,8 +75,8 @@ const GROUP_COLORS: Record<string, string> = {
   aiMl: "#10b981",
   dataScience: "#06b6d4",
   web: "#3b82f6",
-  cloud: "#8b5cf6",
-  developerTools: "#ec4899",
+  cloudDevops: "#8b5cf6",
+  tools: "#ec4899",
 };
 
 export default function SkillMap() {
@@ -127,12 +127,14 @@ export default function SkillMap() {
       for (const n of nodes) nodeById.set(n.id, n);
 
       // Physics
-      const charge = -260;
-      const linkLen = 100;
-      const linkK = 0.022;
-      const damping = 0.86;
+      const isCompact = width < 520;
+      const charge = isCompact ? -320 : -520;
+      const linkLen = isCompact ? 85 : 120;
+      const linkK = 0.018;
+      const damping = 0.85;
+      const minSep = isCompact ? 34 : 46;
 
-      // Node repulsion
+      // Node repulsion + collision separation
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
@@ -140,10 +142,19 @@ export default function SkillMap() {
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist2 = dx * dx + dy * dy + 1;
+          const dist = Math.sqrt(dist2);
           const force = charge / dist2;
-          const invDist = 1 / Math.sqrt(dist2);
-          const fx = force * dx * invDist;
-          const fy = force * dy * invDist;
+          const invDist = 1 / dist;
+          let fx = force * dx * invDist;
+          let fy = force * dy * invDist;
+
+          // Hard-ish collision push so labels don't stack on top of each other
+          if (dist < minSep) {
+            const push = (minSep - dist) * 0.14;
+            fx -= (dx * invDist) * push;
+            fy -= (dy * invDist) * push;
+          }
+
           if (a !== draggedNodeRef.current) {
             a.vx += -fx;
             a.vy += -fy;
@@ -188,10 +199,11 @@ export default function SkillMap() {
         n.x += n.vx;
         n.y += n.vy;
 
-        // Boundaries
-        const pad = 32;
-        n.x = Math.max(pad, Math.min(width - pad, n.x));
-        n.y = Math.max(pad, Math.min(height - pad, n.y));
+        // Boundaries (leave room for label below node)
+        const padX = isCompact ? 38 : 48;
+        const padY = 26;
+        n.x = Math.max(padX, Math.min(width - padX, n.x));
+        n.y = Math.max(padY, Math.min(height - padY - 12, n.y));
       }
 
       // Draw
@@ -233,38 +245,42 @@ export default function SkillMap() {
         ctx.save();
         ctx.globalAlpha = isDimmed ? 0.25 : 1;
 
+        const nodeRadius = isCompact ? 9 : 12;
+
         // Outer glow on hover
         if (isHovered) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, nodeRadius + 6, 0, Math.PI * 2);
           ctx.fillStyle = "rgba(204, 255, 0, 0.2)";
           ctx.fill();
         }
 
         // Node circle
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, nodeRadius, 0, Math.PI * 2);
         ctx.fillStyle = isDark ? "#18181b" : "#f4f4f5";
         ctx.fill();
 
-        ctx.lineWidth = isHovered ? 2 : 1;
+        ctx.lineWidth = isHovered ? 2 : 1.5;
         ctx.strokeStyle = isHovered
           ? "#ccff00"
           : (GROUP_COLORS[n.group] || (isDark ? "#3f3f46" : "#e4e4e7"));
         ctx.stroke();
 
-        // Node label
+        // Node label placed cleanly below node
         ctx.font = isHovered
-          ? "600 11px var(--font-jetbrains-mono, monospace)"
-          : "400 10px var(--font-jetbrains-mono, monospace)";
+          ? "600 10px var(--font-jetbrains-mono, monospace)"
+          : isCompact
+            ? "400 8.5px var(--font-jetbrains-mono, monospace)"
+            : "400 9.5px var(--font-jetbrains-mono, monospace)";
         ctx.fillStyle = isDark ? "#f4f4f5" : "#18181b";
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.textBaseline = "top";
 
-        // Truncate long labels for display if needed
+        const maxChars = isHovered ? 32 : isCompact ? 14 : 18;
         const displayLabel =
-          n.label.length > 12 ? n.label.slice(0, 10) + "…" : n.label;
-        ctx.fillText(displayLabel, n.x, n.y);
+          n.label.length > maxChars ? n.label.slice(0, maxChars - 1) + "…" : n.label;
+        ctx.fillText(displayLabel, n.x, n.y + nodeRadius + 4);
 
         ctx.restore();
       }
@@ -368,8 +384,8 @@ export default function SkillMap() {
     { key: "aiMl", label: "AI / ML" },
     { key: "dataScience", label: "Data Science" },
     { key: "web", label: "Web / Product" },
-    { key: "cloud", label: "Cloud & Ops" },
-    { key: "developerTools", label: "Dev Tools" },
+    { key: "cloudDevops", label: "Cloud & Ops" },
+    { key: "tools", label: "Dev Tools" },
   ];
 
   return (

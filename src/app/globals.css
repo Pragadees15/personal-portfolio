@@ -342,10 +342,10 @@ html[data-hyper="1"] body::after {
    the whole glyph. */
 .dark .lime-mark {
   background: linear-gradient(180deg,
-    transparent 60%,
-    color-mix(in oklab, var(--accent-lime) 90%, transparent) 60%,
-    color-mix(in oklab, var(--accent-lime) 90%, transparent) 92%,
-    transparent 92%);
+    transparent 78%,
+    color-mix(in oklab, var(--accent-lime) 75%, transparent) 78%,
+    color-mix(in oklab, var(--accent-lime) 75%, transparent) 95%,
+    transparent 95%);
   color: inherit;
 }
 
