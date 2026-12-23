@@ -1,29 +1,43 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest } from "next/server";
 import * as Resume from "@/data/resume";
 import * as Site from "@/data/profile";
-import { asRetryAfterHeaders, isAllowedOrigin, noStoreJsonHeaders, rateLimit, requireJson } from "@/lib/apiSecurity";
+import {
+  asRetryAfterHeaders,
+  isAllowedOrigin,
+  isSameOriginBrowserFetch,
+  noStoreJsonHeaders,
+  rateLimit,
+  requireJson,
+} from "@/lib/apiSecurity";
+
+function matchesSecret(provided: string, secret: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(secret);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 function isAuthorized(req: NextRequest): boolean {
   const secret = process.env.TERMINAL_API_KEY;
-  const origin = req.headers.get("origin");
 
   // In development, allow calls without a secret to make local testing easy.
   if (process.env.NODE_ENV !== "production" && !secret) {
     return true;
   }
 
-  // For browser calls from an allowed origin, rely on the origin gate + rate limit.
-  // Do NOT require a shared secret from client-side code (it would be public).
-  if (origin) {
-    return true;
+  // Scripts and server-to-server callers must present the shared secret.
+  if (secret) {
+    const provided = req.headers.get("x-terminal-api-key");
+    if (provided && matchesSecret(provided, secret)) {
+      return true;
+    }
   }
 
-  if (!secret) {
-    return false;
-  }
-
-  const provided = req.headers.get("x-terminal-api-key");
-  return provided === secret;
+  // Browser calls from the site need no shared secret (client-side code would
+  // make it public), but they must carry the Fetch Metadata headers that
+  // browsers attach to the site's own fetch() calls. Page scripts cannot set
+  // Sec-Fetch-* headers, so an Origin header alone is not accepted.
+  return isSameOriginBrowserFetch(req);
 }
 
 export async function POST(req: NextRequest) {

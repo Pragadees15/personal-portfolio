@@ -403,7 +403,7 @@ export const leadership: LeadershipItem[] = [
     ],
     impact: [
       { label: "Featured builds", value: "4 shipped" },
-      { label: "Clones/Forks", value: "35+" },
+      { label: "Public repos", value: "28" },
     ],
     tags: ["Open Source", "Documentation", "Developer Experience"],
     link: "https://github.com/Pragadees15",

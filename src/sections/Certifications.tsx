@@ -15,6 +15,8 @@ import {
 import { certifications } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CertificationViewer } from "@/components/CertificationViewer";
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 
 type Category = "All" | "AWS" | "Oracle" | "NPTEL" | "Hackathon" | "Other";
@@ -45,12 +47,12 @@ export function Certifications() {
       case "AWS":
         return {
           kind: "mask",
-          src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amazonaws.svg",
+          src: simpleIcon("amazonaws"),
         };
       case "Oracle":
         return {
           kind: "mask",
-          src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg",
+          src: simpleIcon("oracle"),
         };
       case "NPTEL":
         return { kind: "plate", src: "/logos/nptel.jpeg" };
@@ -190,16 +192,12 @@ export function Certifications() {
                   </div>
                 ) : logoInfo.kind === "mask" ? (
                   <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden">
-                    <span
-                      aria-label={cert.category}
-                      role="img"
-                      className="icon-mask block text-foreground"
-                      style={{
-                        width: 22,
-                        height: 22,
-                        maskImage: `url(${logoInfo.src})`,
-                        WebkitMaskImage: `url(${logoInfo.src})`,
-                      }}
+                    <SimpleIcon
+                      src={logoInfo.src}
+                      label={cert.category}
+                      fallback={Award}
+                      className="text-foreground"
+                      style={{ width: 22, height: 22 }}
                     />
                   </div>
                 ) : (

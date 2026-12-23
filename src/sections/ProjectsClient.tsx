@@ -346,7 +346,7 @@ export default function ProjectsClient({
                 <ProjectImage
                   src={project.image}
                   alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
-                  loading={eagerAboveFold || eagerImages || i < 4 ? "eager" : "lazy"}
+                  loading={eagerAboveFold || eagerImages ? "eager" : "lazy"}
                 />
 
                 {/* Hover overlay — minimal CTA badge */}

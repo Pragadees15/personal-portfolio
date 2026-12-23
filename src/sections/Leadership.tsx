@@ -5,6 +5,8 @@ import { ArrowUpRight, Code, Share2, Trophy, Users } from "lucide-react";
 
 import { leadership } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 /* eslint-disable @next/next/no-img-element */
 
@@ -28,7 +30,7 @@ function getActivityLogoCandidates(...parts: Array<string | undefined>): LogoCan
   if (k.includes("open-source") || k.includes("open source") || k.includes("oss")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+        src: simpleIcon("github"),
         alt: "GitHub",
         kind: "mask",
       },
@@ -37,7 +39,7 @@ function getActivityLogoCandidates(...parts: Array<string | undefined>): LogoCan
   if (k.includes("mentor") || k.includes("mentoring") || k.includes("community")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/discord.svg",
+        src: simpleIcon("discord"),
         alt: "Community",
         kind: "mask",
       },
@@ -46,7 +48,7 @@ function getActivityLogoCandidates(...parts: Array<string | undefined>): LogoCan
   if (k.includes("python")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/python.svg",
+        src: simpleIcon("python"),
         alt: "Python",
         kind: "mask",
       },
@@ -100,15 +102,15 @@ function ActivityLogo({
         className="flex shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background"
         style={boxStyle}
       >
-        <span
-          aria-label={candidate.alt}
-          role="img"
-          className="icon-mask block text-foreground"
-          style={{
-            width: size * 0.55,
-            height: size * 0.55,
-            maskImage: `url(${candidate.src})`,
-            WebkitMaskImage: `url(${candidate.src})`,
+        <SimpleIcon
+          src={candidate.src}
+          label={candidate.alt}
+          fallback={Users}
+          className="text-foreground"
+          style={{ width: size * 0.55, height: size * 0.55 }}
+          onError={() => {
+            if (index + 1 < candidates.length) setIndex(index + 1);
+            else setExhausted(true);
           }}
         />
       </div>

@@ -6,6 +6,8 @@ import { Briefcase, Calendar, MapPin } from "lucide-react";
 
 import { experiences } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 
 type LogoCandidate = {
@@ -28,7 +30,7 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
   ) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amazonaws.svg",
+        src: simpleIcon("amazonaws"),
         alt: "AWS",
         kind: "mask",
       },
@@ -56,7 +58,7 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
   ) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+        src: simpleIcon("github"),
         alt: "GitHub",
         kind: "mask",
       },
@@ -116,15 +118,15 @@ function OrgLogo({ title, org, size = 56 }: { title: string; org: string; size?:
         className="flex items-center justify-center rounded-md border border-foreground/15 bg-background"
         style={boxStyle}
       >
-        <span
-          aria-label={candidate.alt}
-          role="img"
-          className="icon-mask block text-foreground"
-          style={{
-            width: size * 0.55,
-            height: size * 0.55,
-            maskImage: `url(${candidate.src})`,
-            WebkitMaskImage: `url(${candidate.src})`,
+        <SimpleIcon
+          src={candidate.src}
+          label={candidate.alt}
+          fallback={Briefcase}
+          className="text-foreground"
+          style={{ width: size * 0.55, height: size * 0.55 }}
+          onError={() => {
+            if (index + 1 < candidates.length) setIndex(index + 1);
+            else setExhausted(true);
           }}
         />
       </div>

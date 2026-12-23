@@ -5,6 +5,8 @@ import { ArrowUpRight, Award, Calendar, Trophy } from "lucide-react";
 
 import { honors } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 /* eslint-disable @next/next/no-img-element */
 
@@ -29,7 +31,7 @@ function getHonorLogoCandidates(...parts: Array<string | undefined>): LogoCandid
   if (k.includes("aws")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amazonaws.svg",
+        src: simpleIcon("amazonaws"),
         alt: "AWS",
         kind: "mask",
       },
@@ -38,7 +40,7 @@ function getHonorLogoCandidates(...parts: Array<string | undefined>): LogoCandid
   if (k.includes("oracle")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg",
+        src: simpleIcon("oracle"),
         alt: "Oracle",
         kind: "mask",
       },
@@ -60,7 +62,7 @@ function getHonorLogoCandidates(...parts: Array<string | undefined>): LogoCandid
   if (k.includes("experience kits") || k.includes("github")) {
     return [
       {
-        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+        src: simpleIcon("github"),
         alt: "GitHub",
         kind: "mask",
       },
@@ -112,15 +114,15 @@ function HonorLogo({
         className="flex items-center justify-center rounded-md border border-foreground/15 bg-background shrink-0"
         style={boxStyle}
       >
-        <span
-          aria-label={candidate.alt}
-          role="img"
-          className="icon-mask block text-foreground"
-          style={{
-            width: size * 0.55,
-            height: size * 0.55,
-            maskImage: `url(${candidate.src})`,
-            WebkitMaskImage: `url(${candidate.src})`,
+        <SimpleIcon
+          src={candidate.src}
+          label={candidate.alt}
+          fallback={Trophy}
+          className="text-foreground"
+          style={{ width: size * 0.55, height: size * 0.55 }}
+          onError={() => {
+            if (index + 1 < candidates.length) setIndex(index + 1);
+            else setExhausted(true);
           }}
         />
       </div>

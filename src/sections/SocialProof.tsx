@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Globe } from "lucide-react";
+
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 /* eslint-disable @next/next/no-img-element */
 
@@ -16,12 +20,12 @@ const logos: Logo[] = [
   {
     kind: "mask",
     alt: "AWS",
-    src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amazonaws.svg",
+    src: simpleIcon("amazonaws"),
   },
   {
     kind: "mask",
     alt: "Oracle",
-    src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg",
+    src: simpleIcon("oracle"),
   },
   { kind: "plate", alt: "Heriot-Watt University", src: "/logos/heriot-watt.svg" },
   { kind: "plate", alt: "NPTEL", src: "/logos/nptel.jpeg" },
@@ -29,33 +33,19 @@ const logos: Logo[] = [
   {
     kind: "mask",
     alt: "Vercel",
-    src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/vercel.svg",
+    src: simpleIcon("vercel"),
   },
   {
     kind: "mask",
     alt: "GitHub",
-    src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+    src: simpleIcon("github"),
   },
   {
     kind: "mask",
     alt: "Google",
-    src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/google.svg",
+    src: simpleIcon("google"),
   },
 ];
-
-function MaskLogo({ src, alt }: { src: string; alt: string }) {
-  return (
-    <span
-      role="img"
-      aria-label={alt}
-      className="icon-mask block h-9 w-9 sm:h-10 sm:w-10 text-foreground/65 transition-colors duration-300 group-hover:text-foreground"
-      style={{
-        maskImage: `url(${src})`,
-        WebkitMaskImage: `url(${src})`,
-      }}
-    />
-  );
-}
 
 function PlateLogo({ src, alt }: { src: string | string[]; alt: string }) {
   const sources = Array.isArray(src) ? src : [src];
@@ -114,7 +104,12 @@ export default function SocialProof() {
                   title={logo.alt}
                 >
                   {logo.kind === "mask" ? (
-                    <MaskLogo src={logo.src as string} alt={logo.alt} />
+                    <SimpleIcon
+                      src={logo.src as string}
+                      label={logo.alt}
+                      fallback={Globe}
+                      className="h-9 w-9 sm:h-10 sm:w-10 text-foreground/65 transition-colors duration-300 group-hover:text-foreground"
+                    />
                   ) : (
                     <PlateLogo src={logo.src} alt={logo.alt} />
                   )}

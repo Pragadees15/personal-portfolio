@@ -32,6 +32,21 @@ export function isAllowedOrigin(req: NextRequest): boolean {
   }
 }
 
+/**
+ * True only for same-origin fetch() calls made by the site's own pages.
+ * Browsers attach Sec-Fetch-* headers themselves and page scripts cannot set
+ * or change them, so a bare (spoofable) Origin header is not enough.
+ */
+export function isSameOriginBrowserFetch(req: NextRequest): boolean {
+  const site = (req.headers.get("sec-fetch-site") || "").toLowerCase();
+  const mode = (req.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const dest = (req.headers.get("sec-fetch-dest") || "").toLowerCase();
+  if (site !== "same-origin") return false;
+  if (mode !== "cors" && mode !== "same-origin") return false;
+  if (dest && dest !== "empty") return false;
+  return true;
+}
+
 export function requireJson(req: NextRequest): boolean {
   const ct = req.headers.get("content-type") || "";
   return ct.toLowerCase().includes("application/json");
@@ -135,13 +150,18 @@ export async function rateLimit(req: NextRequest, opts: { name: string; limit: n
   const windowSeconds = Math.max(1, Math.round(opts.windowMs / 1000));
   const limiter = getUpstashLimiter(opts.name, opts.limit, windowSeconds);
   if (limiter) {
-    const r = await limiter.limit(key);
-    const resetMs = typeof r.reset === "number" ? r.reset : nowMs() + opts.windowMs;
-    if (r.success) {
-      return { ok: true, limit: opts.limit, remaining: r.remaining, reset: resetMs };
+    try {
+      const r = await limiter.limit(key);
+      const resetMs = typeof r.reset === "number" ? r.reset : nowMs() + opts.windowMs;
+      if (r.success) {
+        return { ok: true, limit: opts.limit, remaining: r.remaining, reset: resetMs };
+      }
+      const retryAfterSeconds = Math.max(1, Math.ceil((resetMs - nowMs()) / 1000));
+      return { ok: false, limit: opts.limit, remaining: r.remaining, reset: resetMs, retryAfterSeconds };
+    } catch (err) {
+      // Never let a Redis outage remove the limit: fall back to this instance's memory window.
+      console.error("[rateLimit] Upstash unavailable, using in-memory limit", err);
     }
-    const retryAfterSeconds = Math.max(1, Math.ceil((resetMs - nowMs()) / 1000));
-    return { ok: false, limit: opts.limit, remaining: r.remaining, reset: resetMs, retryAfterSeconds };
   }
 
   return memoryRateLimit(key, opts.limit, opts.windowMs);

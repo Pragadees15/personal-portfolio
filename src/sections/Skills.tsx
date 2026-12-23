@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Grid, Network } from "lucide-react";
+import { Code, Grid, Network } from "lucide-react";
 import { skillsGrouped } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SimpleIcon } from "@/components/SimpleIcon";
+import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 
 const SkillMap = dynamic(() => import("@/components/SkillMap"), {
@@ -21,62 +23,56 @@ const SkillMap = dynamic(() => import("@/components/SkillMap"), {
  */
 function getSkillIconUrl(skill: string): string {
   const k = skill.toLowerCase();
-  const base = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons";
 
-  if (k === "python") return `${base}/python.svg`;
-  if (k === "typescript") return `${base}/typescript.svg`;
-  if (k === "javascript") return `${base}/javascript.svg`;
-  if (k === "sql") return `${base}/postgresql.svg`;
-  if (k === "java") return `${base}/openjdk.svg`;
-  if (k === "dart") return `${base}/dart.svg`;
-  if (k.includes("html")) return `${base}/html5.svg`;
-  if (k.includes("css")) return `${base}/css3.svg`;
-  if (k.includes("tensorflow")) return `${base}/tensorflow.svg`;
-  if (k.includes("pytorch")) return `${base}/pytorch.svg`;
-  if (k.includes("keras")) return `${base}/keras.svg`;
-  if (k.includes("scikit") || k.includes("sklearn")) return `${base}/scikitlearn.svg`;
-  if (k.includes("opencv")) return `${base}/opencv.svg`;
-  if (k.includes("rapids") || k.includes("cudf") || k.includes("cuml")) return `${base}/nvidia.svg`;
-  if (k.includes("hugging face") || k.includes("huggingface")) return `${base}/huggingface.svg`;
-  if (k.includes("pandas")) return `${base}/pandas.svg`;
-  if (k.includes("numpy")) return `${base}/numpy.svg`;
-  if (k.includes("spss")) return `${base}/ibm.svg`;
-  if (k.includes("jupyter")) return `${base}/jupyter.svg`;
-  if (k.includes("react")) return `${base}/react.svg`;
-  if (k.includes("next")) return `${base}/nextdotjs.svg`;
-  if (k.includes("tailwind")) return `${base}/tailwindcss.svg`;
-  if (k.includes("rest")) return `${base}/openapiinitiative.svg`;
-  if (k.includes("flask")) return `${base}/flask.svg`;
-  if (k.includes("node")) return `${base}/nodedotjs.svg`;
-  if (k.includes("aws")) return `${base}/amazonaws.svg`;
-  if (k.includes("oracle")) return `${base}/oracle.svg`;
-  if (k.includes("vercel")) return `${base}/vercel.svg`;
-  if (k.includes("github") || k === "git") return `${base}/github.svg`;
-  if (k.includes("ci/cd")) return `${base}/githubactions.svg`;
-  if (k.includes("serverless")) return `${base}/serverless.svg`;
-  if (k.includes("docker")) return `${base}/docker.svg`;
-  if (k.includes("streamlit")) return `${base}/streamlit.svg`;
-  if (k.includes("vs code") || k.includes("vscode")) return `${base}/visualstudiocode.svg`;
-  if (k.includes("matplotlib")) return `${base}/python.svg`;
+  if (k === "python") return simpleIcon("python");
+  if (k === "typescript") return simpleIcon("typescript");
+  if (k === "javascript") return simpleIcon("javascript");
+  if (k === "sql") return simpleIcon("postgresql");
+  if (k === "java") return simpleIcon("openjdk");
+  if (k === "dart") return simpleIcon("dart");
+  if (k.includes("html")) return simpleIcon("html5");
+  if (k.includes("css")) return simpleIcon("css");
+  if (k.includes("tensorflow")) return simpleIcon("tensorflow");
+  if (k.includes("pytorch")) return simpleIcon("pytorch");
+  if (k.includes("keras")) return simpleIcon("keras");
+  if (k.includes("scikit") || k.includes("sklearn")) return simpleIcon("scikitlearn");
+  if (k.includes("opencv")) return simpleIcon("opencv");
+  if (k.includes("rapids") || k.includes("cudf") || k.includes("cuml")) return simpleIcon("nvidia");
+  if (k.includes("hugging face") || k.includes("huggingface")) return simpleIcon("huggingface");
+  if (k.includes("pandas")) return simpleIcon("pandas");
+  if (k.includes("numpy")) return simpleIcon("numpy");
+  if (k.includes("spss")) return simpleIcon("ibm");
+  if (k.includes("jupyter")) return simpleIcon("jupyter");
+  if (k.includes("react")) return simpleIcon("react");
+  if (k.includes("next")) return simpleIcon("nextdotjs");
+  if (k.includes("tailwind")) return simpleIcon("tailwindcss");
+  if (k.includes("rest")) return simpleIcon("openapiinitiative");
+  if (k.includes("flask")) return simpleIcon("flask");
+  if (k.includes("node")) return simpleIcon("nodedotjs");
+  if (k.includes("aws")) return simpleIcon("amazonaws");
+  if (k.includes("oracle")) return simpleIcon("oracle");
+  if (k.includes("vercel")) return simpleIcon("vercel");
+  if (k.includes("github") || k === "git") return simpleIcon("github");
+  if (k.includes("ci/cd")) return simpleIcon("githubactions");
+  if (k.includes("serverless")) return simpleIcon("serverless");
+  if (k.includes("docker")) return simpleIcon("docker");
+  if (k.includes("streamlit")) return simpleIcon("streamlit");
+  if (k.includes("vs code") || k.includes("vscode")) return simpleIcon("visualstudiocode");
+  if (k.includes("matplotlib")) return simpleIcon("python");
   if (k.includes("seaborn") || k.includes("nltk") || k.includes("beautiful") || k.includes("pygame") || k.includes("pytesseract")) {
-    return `${base}/python.svg`;
+    return simpleIcon("python");
   }
-  if (k.includes("hypothesis") || k.includes("stats")) return `${base}/wolfram.svg`;
-  return `${base}/codecrafters.svg`;
+  if (k.includes("hypothesis") || k.includes("stats")) return simpleIcon("wolfram");
+  return simpleIcon("codecrafters");
 }
 
 function SkillIcon({ skill, size = 14 }: { skill: string; size?: number }) {
-  const url = getSkillIconUrl(skill);
   return (
-    <span
-      aria-hidden
-      className="icon-mask shrink-0 text-foreground/85 group-hover:text-foreground transition-colors"
-      style={{
-        width: size,
-        height: size,
-        maskImage: `url(${url})`,
-        WebkitMaskImage: `url(${url})`,
-      }}
+    <SimpleIcon
+      src={getSkillIconUrl(skill)}
+      fallback={Code}
+      className="text-foreground/85 group-hover:text-foreground transition-colors"
+      style={{ width: size, height: size }}
     />
   );
 }
