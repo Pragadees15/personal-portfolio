@@ -26,7 +26,7 @@ export function Terminal() {
       </SectionHeading>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-start">
-        <aside className="lg:col-span-4 order-2 lg:order-1 space-y-6">
+        <div className="lg:col-span-4 order-2 lg:order-1 space-y-6">
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             A small, on-page terminal — built because nothing communicates
             engineer-energy quite like a blinking caret. Try{" "}
@@ -56,7 +56,7 @@ export function Terminal() {
               </div>
             ))}
           </div>
-        </aside>
+        </div>
 
         <div className="lg:col-span-8 order-1 lg:order-2">
           <DevTerminal />

@@ -158,7 +158,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
         {/* LEFT — profile card */}
-        <aside className="lg:col-span-5 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
+        <div className="lg:col-span-5 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
           <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-foreground/15">
@@ -311,7 +311,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               LinkedIn page
             </a>
           </div>
-        </aside>
+        </div>
 
         {/* RIGHT — form */}
         <div className="lg:col-span-7 card-flat hover-lift p-7 sm:p-10">

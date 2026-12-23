@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 type ModalProps = {
   open: boolean;
@@ -19,6 +20,9 @@ export function Modal({
   children,
   className,
 }: ModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
@@ -40,7 +44,9 @@ export function Modal({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[100]"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-[100] outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={title || "Dialog"}

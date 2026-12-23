@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FEATURED_PROJECT_COUNT, profile } from "@/data/resume";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import {
   Briefcase,
   Check,
@@ -17,6 +18,8 @@ export function RecruiterModal() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     function onOpen() {
@@ -64,10 +67,12 @@ export function RecruiterModal() {
 
       {/* Modal Dialog */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Recruiter 60-second summary"
-        className={`relative z-[81] flex w-full max-w-2xl flex-col rounded-xl border border-foreground/20 bg-background p-5 sm:p-8 shadow-2xl transition-all duration-200 max-h-[88dvh] ${
+        className={`relative z-[81] flex w-full max-w-2xl flex-col rounded-xl border border-foreground/20 bg-background p-5 sm:p-8 shadow-2xl transition-all duration-200 max-h-[88dvh] outline-none ${
           animateIn
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-3"

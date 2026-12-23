@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from "react";
 import { profile } from "@/data/resume";
 import { Sparkles, ArrowUpRight } from "lucide-react";
 import { buildPassages, scoreQueryAgainstPassage } from "@/components/AskMeAnything";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type Action = {
   id: string;
@@ -35,10 +38,13 @@ export function CommandPalette() {
   const [animateIn, setAnimateIn] = useState(false);
   const listRef = useRef<HTMLUListElement | null>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   // External open trigger (e.g. from the navbar's ⌘K button).
   useEffect(() => {
     function onOpen() {
+      restoreFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
       setQuery("");
     }
@@ -246,6 +252,10 @@ export function CommandPalette() {
       const meta = isMac ? e.metaKey : e.ctrlKey;
       if ((meta && e.key.toLowerCase() === "k") || e.key === "/") {
         e.preventDefault();
+        if (!open) {
+          restoreFocusRef.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }
         setOpen((v) => !v);
         setIndex(0);
         return;
@@ -255,11 +265,17 @@ export function CommandPalette() {
         return;
       }
       if (!open) return;
-      if (e.key === "ArrowDown" || e.key === "Tab") {
+      if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
         e.preventDefault();
+        if (e.key === "Tab") {
+          document.getElementById("command-palette-search")?.focus({ preventScroll: true });
+        }
         setIndex((prev) => Math.min(prev + 1, filtered.length - 1));
-      } else if (e.key === "ArrowUp") {
+      } else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
         e.preventDefault();
+        if (e.key === "Tab") {
+          document.getElementById("command-palette-search")?.focus({ preventScroll: true });
+        }
         setIndex((prev) => Math.max(prev - 1, 0));
       } else if (e.key === "Enter") {
         e.preventDefault();
@@ -271,6 +287,19 @@ export function CommandPalette() {
   );
 
   useKey(handleKey);
+
+  // Return focus to the element that opened the palette once it closes.
+  useIsomorphicLayoutEffect(() => {
+    if (open) return;
+    const target = restoreFocusRef.current;
+    restoreFocusRef.current = null;
+    if (!target || target === document.body || !document.contains(target)) return;
+    const active = document.activeElement;
+    if (active instanceof Element && active.closest('[role="dialog"][aria-modal="true"]')) {
+      return;
+    }
+    target.focus({ preventScroll: true });
+  }, [open]);
 
   // ensure active option stays in view
   useEffect(() => {
@@ -295,8 +324,9 @@ export function CommandPalette() {
       />
       <div className="site-container mt-8 sm:mt-16 md:mt-24 relative z-[71] px-2 sm:px-4">
         <div
+          tabIndex={-1}
           className={
-            "rounded-md border border-foreground/15 bg-background p-3 sm:p-4 shadow-2xl transition-all duration-150 " +
+            "rounded-md border border-foreground/15 bg-background p-3 sm:p-4 shadow-2xl transition-all duration-150 outline-none " +
             (animateIn
               ? "opacity-100 translate-y-0 scale-100"
               : "opacity-0 translate-y-1 scale-[0.99]")

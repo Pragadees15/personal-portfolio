@@ -115,7 +115,7 @@ export function About({ avatarUrl }: AboutProps) {
         </article>
 
         {/* STATS */}
-        <aside className="lg:col-span-5 grid grid-cols-2 gap-6">
+        <div className="lg:col-span-5 grid grid-cols-2 gap-6">
           <div className="card-flat hover-lift p-6 flex flex-col justify-between min-h-[160px]">
             <div className="flex items-center justify-between">
               <span className="section-label">Projects</span>
@@ -137,7 +137,7 @@ export function About({ avatarUrl }: AboutProps) {
 
           {/* DUAL LOCATION JOURNEY */}
           <DualLocationJourney />
-        </aside>
+        </div>
 
         {/* CONNECT */}
         <article className="lg:col-span-12 card-flat hover-lift p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-y-6 gap-x-8 items-center">
