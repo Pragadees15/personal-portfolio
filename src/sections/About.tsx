@@ -61,8 +61,8 @@ export function About({ avatarUrl }: AboutProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-6">
         {/* PROFILE — large card */}
         <article className="lg:col-span-7 lg:row-span-2 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
-          <header className="flex items-start justify-between gap-6">
-            <div className="flex items-center gap-4">
+          <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+            <div className="flex min-w-0 items-center gap-4">
               <div className="relative h-16 w-16 overflow-hidden rounded-full border border-foreground/15">
                 <Image
                   src={avatarUrl}
@@ -73,7 +73,7 @@ export function About({ avatarUrl }: AboutProps) {
                   className="object-cover"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-display italic text-2xl leading-tight">
                   {profile.name}
                 </p>

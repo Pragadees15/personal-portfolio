@@ -57,10 +57,10 @@ Agent flow:      /llms.txt → /index.md + /projects.md + /resume.md + /llms-ful
 | `02` | **Research Interests** | Core ML domains (Vision, RL, Agentic AI, Generative Models, Efficient ML) | `src/sections/Interests.tsx` |
 | `03` | **Technical Stack** | Accessible dual-track marquee (`aria-hidden="true"` clones) + interactive force-directed graph | `Skills.tsx`, `SkillMap.tsx` |
 | `04` | **Education** | M.Sc. Applied Data Science (Heriot-Watt) & B.Tech AI (SRMIST, 9.39 CGPA) | `src/sections/Education.tsx` |
-| `05` | **Experience** | Curated timeline led by Embedded Firmware Engineer (Protechme) & AI/ML Research | `src/sections/Experience.tsx` |
+| `05` | **Experience** | Timeline ordered newest first: active Technical Projects & Open Source, then AI/ML Student Researcher, Embedded Firmware Engineer (Protechme) & virtual internships | `src/sections/Experience.tsx` |
 | `06` | **Selected Work** | 4 featured GitHub-synced cards with language/tag filters, metrics, and pipeline maps | `Projects.tsx`, `ProjectsClient.tsx`, `/projects` |
-| `07` | **Credentials** | 11 verified certificates & hackathons with issuance/expiry metadata & inline PDF viewer | `Certifications.tsx`, `CertificationViewer.tsx` |
-| `08` | **Honors** | Top decile CGPA, 11-credential streak, and 2024 hackathon awards | `src/sections/Honors.tsx` |
+| `07` | **Credentials** | 11 certificates & hackathons (10 valid, 1 expired) with issuance/expiry metadata & inline PDF viewer | `Certifications.tsx`, `CertificationViewer.tsx` |
+| `08` | **Honors** | Top decile CGPA, 11-credential streak, and 2025 hackathon awards | `src/sections/Honors.tsx` |
 | `09` | **Leadership** | Hackathon pod leadership, open-source stewardship, and peer AI/ML mentorship | `src/sections/Leadership.tsx` |
 | `10` | **Contact & Colophon** | Dual-clock availability status, copyable email, FormSubmit form, and compact footer share | `Contact.tsx`, `ShareLinks.tsx` |
 
@@ -98,7 +98,7 @@ Playful ◀────────────●─────── Editoria
 public/
 ├─ humans.txt                  // Author, stack & dual-location credits
 ├─ resume.pdf                  // Static downloadable CV
-├─ cert-*.pdf                  // 11 verified certificates & hackathon proofs
+├─ cert-*.pdf                  // 11 certificates & hackathon proofs (10 valid, 1 expired)
 └─ logos/                      // Institution & organization marks
 
 src/

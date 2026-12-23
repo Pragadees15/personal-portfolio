@@ -182,7 +182,7 @@ export function Hero({ avatarUrl }: HeroProps) {
                 <span>60s Pitch</span>
               </button>
               <a
-                href={profile.github}
+                href={profile.sourceRepo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost-mono"

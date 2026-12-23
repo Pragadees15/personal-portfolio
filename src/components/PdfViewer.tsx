@@ -254,7 +254,16 @@ export function PdfViewer({
   const currentPage = Math.min(pageNumber, numPages);
 
   return (
-    <div ref={containerRef} className={cn("relative w-full h-full overflow-auto bg-secondary", className)}>
+    <div
+      ref={containerRef}
+      tabIndex={0}
+      role="region"
+      aria-label="Document viewer"
+      className={cn(
+        "relative w-full h-full overflow-auto bg-secondary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-foreground/40",
+        className,
+      )}
+    >
       {isLoading && !isErrored && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-secondary">
           <Loader2 className="h-6 w-6 animate-spin text-foreground" />

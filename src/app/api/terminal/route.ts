@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
     {
       const apiKey = process.env.GROQ_API_KEY as string;
       const systemPrompt =
-        "You are the terminal assistant for Pragadeeswaran's portfolio site. Answer ONLY questions about this portfolio (skills, projects, experience, education, contact). If the user asks unrelated questions, briefly say you only answer about the portfolio and invite a related question. Keep answers concise (1–4 sentences). Use the provided context faithfully.";
+        "You are the terminal assistant for Pragadeeswaran's portfolio site. Answer ONLY questions about this portfolio (skills, projects, experience, education, contact). If the user asks unrelated questions, briefly say you only answer about the portfolio and invite a related question. Keep answers concise (1–4 sentences). Use the provided context faithfully. Reply in plain text only; do not use Markdown symbols such as ** or backticks.";
       type ChatMessage = { role: "system" | "user"; content: string };
       const messages = (
         [

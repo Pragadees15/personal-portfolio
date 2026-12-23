@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  AlertCircle,
   Award,
   CheckCircle2,
   ExternalLink,
@@ -18,14 +19,6 @@ import { cn } from "@/lib/utils";
 
 type Category = "All" | "AWS" | "Oracle" | "NPTEL" | "Hackathon" | "Other";
 const CATEGORIES: Category[] = ["All", "AWS", "Oracle", "NPTEL", "Hackathon", "Other"];
-
-const stableId = (seed: string) => {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = seed.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return Math.abs(hash).toString(36).substring(0, 6).toUpperCase().padEnd(6, "0");
-};
 
 export function Certifications() {
   const [activeCategory, setActiveCategory] = useState<Category>("All");
@@ -179,7 +172,6 @@ export function Certifications() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredCertifications.map((cert, i) => {
           const logoInfo = getLogo(cert.category);
-          const id = stableId(cert.title);
           const hasLink = !!cert.link;
 
           return (
@@ -225,10 +217,17 @@ export function Certifications() {
                   </div>
                 )}
                 {hasLink ? (
-                  <span className="chip-mono">
-                    <CheckCircle2 className="h-3 w-3" />
-                    Verified
-                  </span>
+                  cert.expired ? (
+                    <span className="chip-mono">
+                      <AlertCircle className="h-3 w-3" />
+                      Expired
+                    </span>
+                  ) : (
+                    <span className="chip-mono">
+                      <CheckCircle2 className="h-3 w-3" />
+                      Verified
+                    </span>
+                  )
                 ) : (
                   <span className="chip-mono opacity-60">
                     <FileText className="h-3 w-3" />
@@ -253,7 +252,9 @@ export function Certifications() {
                       cert.expires
                         ? cert.expires.toLowerCase() === "no expiry"
                           ? "No expiry"
-                          : `Valid until ${cert.expires}`
+                          : cert.expired
+                            ? `Expired ${cert.expires}`
+                            : `Valid until ${cert.expires}`
                         : null,
                     ]
                       .filter(Boolean)
@@ -262,9 +263,11 @@ export function Certifications() {
                 )}
               </div>
 
-              <footer className="mt-auto flex items-center justify-between border-t border-foreground/10 pt-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  ID — {id}
+              <footer className="mt-auto flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
+                <span className="min-w-0 break-all font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
+                  {cert.credentialId
+                    ? `${cert.credentialVia ?? "ID"} — ${cert.credentialId}`
+                    : null}
                 </span>
                 {hasLink ? (
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
@@ -275,6 +278,21 @@ export function Certifications() {
             </article>
           );
         })}
+        {filteredCertifications.length === 0 && (
+          <div className="col-span-full py-16 text-center">
+            <p className="text-muted-foreground">No certifications found.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveCategory("All");
+              }}
+              className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.14em]"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Inline viewer */}

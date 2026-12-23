@@ -95,7 +95,7 @@ const breadcrumbSchema = {
 
 export default function ResumePage() {
   return (
-    <main className="min-h-[100dvh] bg-background text-foreground">
+    <main id="main-content" tabIndex={-1} className="min-h-[100dvh] bg-background text-foreground focus:outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeSchema) }}
@@ -268,7 +268,9 @@ export default function ResumePage() {
                   const expiryLabel = c.expires
                     ? c.expires.toLowerCase() === "no expiry"
                       ? "No expiry"
-                      : `Valid until ${c.expires}`
+                      : c.expired
+                        ? `Expired ${c.expires}`
+                        : `Valid until ${c.expires}`
                     : "";
                   const dateMeta = [
                     c.issued ? `Issued ${c.issued}` : "",

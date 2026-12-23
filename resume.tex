@@ -1,4 +1,5 @@
 % Pragadeeswaran K -- ModernCV layout
+\PassOptionsToPackage{hidelinks}{hyperref}
 \documentclass[10pt,a4paper]{moderncv}
 
 \moderncvstyle{banking}
@@ -10,10 +11,6 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{silence}
-\WarningFilter{hyperref}{Option `pdfpagelabels' is turned off because \thepage is undefined}
-\WarningFilter{latex}{Command \showhyphens has changed.}
-\usepackage[hidelinks,pdfpagelabels=false]{hyperref}
 
 \setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=0.8pt, parsep=0pt, partopsep=0pt}
 
@@ -43,12 +40,12 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
 \cvitem{Languages}{Python, TypeScript, JavaScript, SQL, Java, Dart, HTML5/CSS3, C++}
 \cvitem{AI / ML \& DL}{TensorFlow, PyTorch, Keras, Scikit-learn, RAPIDS (cuDF/cuML), OpenCV, Hugging Face, NLTK}
 \cvitem{Data Science}{Pandas, NumPy, Matplotlib, Seaborn, SPSS, Statistical Modelling, Hypothesis Testing}
-\cvitem{Web \& Backend}{React, Next.js 14, Node.js, Flask, REST APIs, Tailwind CSS}
+\cvitem{Web \& Backend}{React, Next.js 16, Node.js, Flask, REST APIs, Tailwind CSS}
 \cvitem{Cloud \& DevOps}{AWS (SageMaker, S3, Lambda), Oracle Cloud, Vercel, Docker, Git/GitHub, CI/CD pipelines}
 \cvitem{Tools \& Systems}{Jupyter, VS Code, Streamlit, Linux, Beautiful Soup, PyTesseract, Pygame}
 
 \section{Professional Experience \& Research}
-\cventry{Feb 2025 -- Feb 2026}{Embedded Firmware \& IoT Engineer}{Linucare / Protechme}{Remote (Denmark)}{}{
+\cventry{Feb 2025 -- Feb 2026}{Embedded Firmware Engineer}{Linucare / Protechme \textperiodcentered\ SRMIST}{Remote (Denmark)}{Part-time, alongside B.Tech}{
 \begin{itemize}
   \item Engineered ESP32 firmware modules covering peripheral drivers, device communications, and OTA readiness.
   \item Reduced active power budgets by 28\% via smart task scheduling, deep sleep profiling, and hardware-state tuning.
@@ -62,11 +59,11 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
   \item Mentored 40+ junior peers on ML fundamentals, PyTorch workflows, and reproducible scientific tooling.
 \end{itemize}}
 
-\cventry{Jan 2024 -- May 2026}{Open Source Lead \& Full-Stack Developer}{Independent}{Remote}{}{
+\cventry{Jan 2024 -- Present}{Technical Projects \& Open Source}{Independent}{Remote}{}{
 \begin{itemize}
   \item Built Acadion Mobile (React Native + TypeScript) with offline-first local synchronization and encrypted storage.
-  \item Developed and shipped personal portfolio on Next.js 14 with sub-second Core Web Vitals and dynamic OG generation.
-  \item Contributed features and documentation to open-source developer tooling and edge computer vision repositories.
+  \item Built and shipped personal portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.
+  \item Contributed to open-source repositories including Seat Finder, Acadion Mobile, and Raspberry Pi Security Camera.
 \end{itemize}}
 
 \newpage
@@ -74,12 +71,12 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
 \section{Selected Projects}
 \cventry{}{GPU-Accelerated Fake News Detection System}{RAPIDS, cuDF, cuML, Python}{}{}{
 \begin{itemize}
-  \item Built end-to-end GPU NLP classification pipeline; achieved 8.5x faster preprocessing and training versus CPU baselines.
+  \item Built text classification with GPU-accelerated preprocessing and training, achieving 95\%+ accuracy and 15x faster processing than CPU baselines.
 \end{itemize}}
 
-\cventry{}{Autonomous Driving Simulation (Deep Q-Learning)}{PyTorch, Pygame, RL}{}{}{
+\cventry{}{Self-Driving Car (Deep Q-Learning Simulation)}{PyTorch, Pygame, RL}{}{}{
 \begin{itemize}
-  \item Implemented Deep Q-Network with replay buffers, target networks, and adaptive epsilon exploration schedules.
+  \item PyTorch Deep Q-Learning autonomous driving simulation with 9 ray-cast sensors, GPU-accelerated training at 200+ episodes/min, and 60+ FPS Pygame telemetry.
 \end{itemize}}
 
 \cventry{}{Diabetes Health Indicators Analysis}{Python, SPSS, Scikit-learn}{}{}{
@@ -87,14 +84,14 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
   \item Evaluated public health metrics using chi-square tests, correlation matrices, and predictive regression models.
 \end{itemize}}
 
-\cventry{}{Acadion Mobile (Campus Companion App)}{React Native, TypeScript, SQLite}{}{}{
+\cventry{}{Acadion Mobile}{TypeScript, React Native, TanStack Query}{}{}{
 \begin{itemize}
-  \item Created cross-platform companion app with offline-first state, secure credential storage, and 60fps responsive UI.
+  \item Offline-first React Native campus companion with local state caching, encrypted token storage, and 60fps Reanimated UI across 8+ academic modules.
 \end{itemize}}
 
-\cventry{}{EduSmartBot (AI Educational Assistant)}{NLP, OCR, Flask, Python}{}{}{
+\cventry{}{EduSmartBot}{Python, Flask, OCR}{}{}{
 \begin{itemize}
-  \item Integrated scraping, PyTesseract OCR, and NLP summarization to generate interactive quizzes from study material.
+  \item Flask AI study studio integrating PyTesseract + vision OCR, web scraping, and local Ollama inference across 5 interactive study modules.
 \end{itemize}}
 
 \cventry{}{Stock Price Prediction Multi-Model Ensemble}{LSTM, RNN, HMM, Python}{}{}{
@@ -108,13 +105,14 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
 \cvitem{Altair Data Science}{Mastering Data Analytics, Exploratory Data Visualization, and Applied Statistical Modeling}
 
 \section{Certifications}
-\cvitem{Cloud \& AI}{Oracle Cloud Infrastructure 2024 GenAI Professional; Oracle Cloud Foundations; AWS Academy ML Foundations}
-\cvitem{Data \& Engineering}{AWS Academy Data Engineering; AWS Cloud Foundations; NPTEL Database Management Systems}
-\cvitem{Computer Science}{NPTEL Programming in Java; NPTEL Computer Architecture; CINTEL Digithon \& Hackstreet 3.0 Hackathons}
+\cvitem{Cloud \& AI}{Oracle Cloud Infrastructure 2024 Generative AI Certified Professional (expired Jul 2026); Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate (valid until Feb 2027); AWS Academy Machine Learning Foundations}
+\cvitem{Data \& Engineering}{AWS Academy Data Engineering; AWS Academy Cloud Foundations; NPTEL Database Management Systems}
+\cvitem{Computer Science}{NPTEL Programming in Java; NPTEL Computer Architecture}
+\cvitem{Hackathons}{CINTEL Digithon 2.0 (Feb 2025); Hackstreet 3.0 \& Webathon 2.0 --- First Prize, Pentathon 2.0 (Mar 2025)}
 
 \section{Honours \& Leadership}
 \cvitem{Academic Distinction}{Graduated in top academic decile (CGPA 9.39/10.0) in B.Tech Artificial Intelligence at SRMIST.}
-\cvitem{Mentorship \& Community}{Peer mentor in Python and ML algorithms; hackathon team lead delivering high-impact prototypes.}
+\cvitem{Mentorship \& Community}{Peer mentor in Python and ML algorithms; hackathon pod lead --- First Prize at Pentathon 2.0 (Hackstreet 3.0 \& Webathon 2.0, 2025).}
 
 \section{Languages \& Core Competencies}
 \cvitem{Languages}{English (Fluent / Professional Working Proficiency), Tamil (Native)}

@@ -215,7 +215,9 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
       const expiryLabel = cert.expires
         ? cert.expires.toLowerCase() === "no expiry"
           ? "No expiry"
-          : `Valid until ${cert.expires}`
+          : cert.expired
+            ? `Expired ${cert.expires}`
+            : `Valid until ${cert.expires}`
         : "";
       const dates = [
         cert.issued ? `Issued ${cert.issued}` : "",

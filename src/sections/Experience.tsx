@@ -153,7 +153,7 @@ function OrgLogo({ title, org, size = 56 }: { title: string; org: string; size?:
 }
 
 export function Experience() {
-  // Preserve curated editorial order so Embedded Firmware Engineer (Protechme) leads at 01
+  // Experiences are ordered newest first: the active role leads, undated programs sit last.
   const orderedExperiences = experiences;
 
   return (

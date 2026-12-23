@@ -408,7 +408,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                     className={cn(
                       "text-sm font-mono uppercase tracking-[0.14em] inline-flex items-center gap-2 animate-fade-in",
                       status.tone === "error"
-                        ? "text-rose-500"
+                        ? "text-rose-700 dark:text-rose-400"
                         : "text-foreground",
                     )}
                   >

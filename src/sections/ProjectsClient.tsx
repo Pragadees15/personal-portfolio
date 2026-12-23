@@ -246,7 +246,7 @@ export default function ProjectsClient({
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter projects (e.g. python, vision, mobile)"
+              placeholder="Filter projects (e.g. python, react native, pytorch)"
               id="projects-search"
               name="projects-search"
               className="flex-1 bg-transparent text-base sm:text-sm outline-none text-foreground placeholder-muted-foreground/60"

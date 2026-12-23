@@ -67,6 +67,61 @@ const BootSequence = ({ onComplete }: { onComplete: () => void }) => {
   );
 };
 
+function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
+  const tokens = text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g).filter(Boolean);
+  return tokens.map((token, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+      return (
+        <strong key={key} className="font-semibold text-zinc-100">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
+      return (
+        <code key={key} className="rounded bg-white/10 px-1 py-0.5 text-emerald-300">
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={key}>{token}</span>;
+  });
+}
+
+/** Render the small set of Markdown the model emits so ** and ` never show raw. */
+function TerminalReply({ text }: { text: string }) {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  return (
+    <span className="block whitespace-pre-wrap text-zinc-200">
+      {lines.map((rawLine, lineIndex) => {
+        const heading = rawLine.match(/^\s{0,3}#{1,6}\s+(.*)$/);
+        const bullet = rawLine.match(/^\s*[-*+]\s+(.*)$/);
+        const line = heading ? heading[1] : bullet ? bullet[1] : rawLine;
+        if (!line.trim()) {
+          return (
+            <span key={lineIndex} className="block">
+              {"\u00A0"}
+            </span>
+          );
+        }
+        return (
+          <span key={lineIndex} className="block">
+            {bullet ? <span className="text-emerald-400">• </span> : null}
+            {heading ? (
+              <strong className="font-semibold text-zinc-100">
+                {renderInlineMarkdown(line, `l${lineIndex}`)}
+              </strong>
+            ) : (
+              renderInlineMarkdown(line, `l${lineIndex}`)
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export default function DevTerminal() {
   const [history, setHistory] = useState<Entry[]>([]);
   const [input, setInput] = useState("");
@@ -214,7 +269,7 @@ export default function DevTerminal() {
           setHistory((prev) =>
             prev.map((e) =>
               e.id === placeholderId
-                ? { ...e, content: <span className="text-zinc-200 whitespace-pre-wrap">{safe}</span> }
+                ? { ...e, content: <TerminalReply text={safe} /> }
                 : e
             )
           );

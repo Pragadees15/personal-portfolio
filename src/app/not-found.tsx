@@ -14,8 +14,9 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main
-      id="hero"
-      className="min-h-[100dvh] bg-background text-foreground flex items-center"
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-[100dvh] bg-background text-foreground flex items-center focus:outline-none"
     >
       <div className="site-container py-24 sm:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-12 items-end">

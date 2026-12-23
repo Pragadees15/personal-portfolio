@@ -505,6 +505,12 @@ html[data-hyper="1"] body::after {
   color: var(--muted-foreground);
 }
 
+/* Selected chips invert the fill; keep the label readable on top of it.
+   .chip-mono sets its own color above, so override it for active chips. */
+.chip-mono.bg-foreground {
+  color: var(--background);
+}
+
 /* Status dot — used in nav, contact card, etc. */
 .status-dot {
   display: inline-block;

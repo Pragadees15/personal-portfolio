@@ -13,6 +13,12 @@ export type CertificationItem = {
   issuer?: string;
   issued?: string;
   expires?: string;
+  /** True when the expiry date has already passed. */
+  expired?: boolean;
+  /** Real verification ID from the certificate (roll no, Credly code, etc.). */
+  credentialId?: string;
+  /** Optional prefix for the ID; defaults to "ID". */
+  credentialVia?: string;
   link?: string;
 };
 
@@ -74,6 +80,7 @@ export const profile = {
   phoneUK: "+44 7344 733803",
   phoneIN: "+91 99436 92130",
   github: "https://github.com/Pragadees15",
+  sourceRepo: "https://github.com/Pragadees15/personal-portfolio",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
   // Short tagline for hero
   tagline: "Designing human-centered AI: quick to launch, effortless to trust.",
@@ -120,6 +127,7 @@ export const certifications: CertificationItem[] = [
     issuer: "NPTEL",
     issued: "Oct 2023",
     expires: "No expiry",
+    credentialId: "NPTEL23CS74S93356101",
     link: "/cert-nptel-java.pdf",
   },
   {
@@ -127,6 +135,7 @@ export const certifications: CertificationItem[] = [
     issuer: "NPTEL",
     issued: "Sep 2024",
     expires: "No expiry",
+    credentialId: "NPTEL24CS75S133105294",
     link: "/cert-nptel-dbms.pdf",
   },
   {
@@ -134,12 +143,16 @@ export const certifications: CertificationItem[] = [
     issuer: "NPTEL",
     issued: "Oct 2023",
     expires: "No expiry",
+    credentialId: "NPTEL23CS67S103356193",
     link: "/cert-nptel-computer-architecture.pdf",
   },
   {
     title: "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
     issuer: "Oracle University",
     issued: "Jul 2024",
+    expires: "Jul 2026",
+    expired: true,
+    credentialId: "100742430OCI2024GAIOCP",
     link: "/cert-oracle-cloud-computing.pdf",
   },
   {
@@ -147,6 +160,7 @@ export const certifications: CertificationItem[] = [
     issuer: "Oracle University",
     issued: "Feb 2025",
     expires: "Feb 2027",
+    credentialId: "100742430OCI24AICFA",
     link: "/cert-oracle-cloud-infrastructure.pdf",
   },
   {
@@ -154,6 +168,8 @@ export const certifications: CertificationItem[] = [
     issuer: "AWS Academy",
     issued: "Jun 2023",
     expires: "No expiry",
+    credentialVia: "Credly",
+    credentialId: "bdcti8sF",
     link: "/cert-aws-machine-learning.pdf",
   },
   {
@@ -161,6 +177,8 @@ export const certifications: CertificationItem[] = [
     issuer: "AWS Academy",
     issued: "Sep 2023",
     expires: "No expiry",
+    credentialVia: "Credly",
+    credentialId: "1rPYymwl",
     link: "/cert-aws-data-engineering.pdf",
   },
   {
@@ -168,24 +186,26 @@ export const certifications: CertificationItem[] = [
     issuer: "AWS Academy",
     issued: "Jun 2023",
     expires: "No expiry",
+    credentialVia: "Credly",
+    credentialId: "RzmF6iUO",
     link: "/cert-aws-cloud-foundations.pdf",
   },
   {
     title: "Hackathon: CINTEL Digithon",
     issuer: "SRMIST",
-    issued: "2024",
+    issued: "Feb 2025",
     link: "/cert-cintel-digithon.pdf",
   },
   {
     title: "Hackathon: Hackstreet 3.0",
     issuer: "SRMIST",
-    issued: "2024",
+    issued: "Mar 2025",
     link: "/cert-hackstreet-3.pdf",
   },
   {
     title: "Hackathon: Webathon 2.0",
     issuer: "SRMIST",
-    issued: "2024",
+    issued: "Mar 2025",
     link: "/cert-webathon.pdf",
   },
 ];
@@ -264,18 +284,17 @@ export const projects: ProjectItem[] = [
 
 export const FEATURED_PROJECT_COUNT = projects.filter((p) => p.featured).length;
 
+// Newest first: the active role leads, then dated roles by end date, then undated programs.
 export const experiences: ExperienceItem[] = [
   {
-    title: "Embedded Firmware Engineer",
-    org: "Linucare / Protechme · SRMIST (Part-time, Remote alongside B.Tech)",
-    location: "Denmark (Remote)",
-    start: "Feb 2025",
-    end: "Feb 2026",
+    title: "Technical Projects & Open Source",
+    org: "Independent Work",
+    location: "Remote",
+    start: "Jan 2024",
+    end: "Present",
     bullets: [
-      "Developed ESP32 firmware modules for communication logic, peripheral control, and device telemetry.",
-      "Optimized power budgets through task scheduling, sleep-state strategies, and hardware-level tuning.",
-      "Improved signal acquisition, data handling, and system responsiveness for low-power connected devices.",
-      "Drove power profiling efforts and contributed to core firmware documentation and architecture decisions.",
+      "Built Acadion Mobile and portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.",
+      "Contributed to open-source repositories including Seat Finder, Acadion Mobile, and Raspberry Pi Security Camera.",
     ],
   },
   {
@@ -291,14 +310,16 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    title: "Technical Projects & Open Source",
-    org: "Independent Work",
-    location: "Remote",
-    start: "Jan 2024",
-    end: "Present",
+    title: "Embedded Firmware Engineer",
+    org: "Linucare / Protechme · SRMIST (Part-time, Remote alongside B.Tech)",
+    location: "Denmark (Remote)",
+    start: "Feb 2025",
+    end: "Feb 2026",
     bullets: [
-      "Built Acadion Mobile and portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.",
-      "Contributed to open-source repositories including Seat Finder, Acadion Mobile, and Raspberry Pi Security Camera.",
+      "Developed ESP32 firmware modules for communication logic, peripheral control, and device telemetry.",
+      "Optimized power budgets through task scheduling, sleep-state strategies, and hardware-level tuning.",
+      "Improved signal acquisition, data handling, and system responsiveness for low-power connected devices.",
+      "Drove power profiling efforts and contributed to core firmware documentation and architecture decisions.",
     ],
   },
   {
@@ -329,7 +350,7 @@ export const honors: HonorItem[] = [
     title: "Multi-cloud & NPTEL Certification Streak",
     issuer: "Oracle • AWS Academy • NPTEL • SRMIST",
     date: "2023 — 2025",
-    description: "Earned 11 verified credentials (8 certifications + 3 hackathons) spanning Oracle Cloud, AWS cloud/data/ML, NPTEL core CS courses, and SRMIST hackathons.",
+    description: "Earned 11 credentials (8 certifications + 3 hackathons), 10 of them currently valid, spanning Oracle Cloud, AWS cloud/data/ML, NPTEL core CS courses, and SRMIST hackathons. The Oracle GenAI Professional certification expired in Jul 2026.",
     highlights: [
       { label: "Credentials", value: "11 total" },
       { label: "Breakdown", value: "8 certs · 3 hackathons" },
@@ -340,11 +361,11 @@ export const honors: HonorItem[] = [
   {
     title: "First Prize — Pentathon 2.0 & CINTEL Digithon",
     issuer: "CINTEL Digithon • Hackstreet 3.0 • Webathon 2.0",
-    date: "2024",
+    date: "2025",
     description: "Awarded first prize in Pentathon 2.0 (Hackstreet 3.0 & Webathon 2.0) and delivered a working prototype at CINTEL Digithon within 24-36 hour sprints.",
     highlights: [
       { label: "Events", value: "3 hackathons" },
-      { label: "Outcome", value: "First Prize (2024)" },
+      { label: "Outcome", value: "First Prize (2025)" },
     ],
     tags: ["Hackathons", "Awards"],
     link: "/cert-hackstreet-3.pdf",
@@ -356,7 +377,7 @@ export const leadership: LeadershipItem[] = [
     title: "Hackathon Pod Lead",
     role: "Product & Tech Lead",
     org: "CINTEL Digithon • Hackstreet 3.0 • Webathon 2.0",
-    timeframe: "2024",
+    timeframe: "2025",
     location: "Chennai, India & Remote",
     description: "Formed cross-functional student pods and guided AI + UX MVPs from problem scoping to live judge demos under 24-36 hour timelines.",
     bullets: [
