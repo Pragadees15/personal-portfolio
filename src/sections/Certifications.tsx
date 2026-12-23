@@ -14,6 +14,7 @@ import {
 
 import { certifications } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ShowMore } from "@/components/ShowMore";
 import { CertificationViewer } from "@/components/CertificationViewer";
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { simpleIcon } from "@/lib/simpleIcons";
@@ -77,6 +78,9 @@ export function Certifications() {
         return matchesCategory && matchesSearch;
       });
   }, [activeCategory, searchQuery]);
+
+  // Fold only the default "All" view: an active search or filter shows every match.
+  const isFiltering = activeCategory !== "All" || searchQuery.trim() !== "";
 
   const navigableIndices = useMemo(
     () =>
@@ -172,110 +176,115 @@ export function Certifications() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredCertifications.map((cert, i) => {
-          const logoInfo = getLogo(cert.category);
-          const hasLink = !!cert.link;
+        <ShowMore
+          initial={isFiltering ? filteredCertifications.length : 3}
+          noun="certifications"
+        >
+          {filteredCertifications.map((cert, i) => {
+            const logoInfo = getLogo(cert.category);
+            const hasLink = !!cert.link;
 
-          return (
-            <article
-              key={cert.title}
-              onClick={() => handleCardClick(i, hasLink)}
-              className={cn(
-                "card-flat hover-lift p-6 flex flex-col gap-5 group min-h-[200px]",
-                hasLink ? "cursor-pointer" : "cursor-default",
-              )}
-            >
-              <header className="flex items-start justify-between gap-4">
-                {logoInfo.kind === "icon" ? (
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden p-2">
-                    <logoInfo.icon className="h-5 w-5 text-foreground" />
-                  </div>
-                ) : logoInfo.kind === "mask" ? (
-                  <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden">
-                    <SimpleIcon
-                      src={logoInfo.src}
-                      label={cert.category}
-                      fallback={Award}
-                      className="text-foreground"
-                      style={{ width: 22, height: 22 }}
-                    />
-                  </div>
-                ) : (
-                  <div className="logo-plate flex h-11 w-11 items-center justify-center rounded-md overflow-hidden p-1.5">
-                    <div className="relative h-full w-full">
-                      <Image
+            return (
+              <article
+                key={cert.title}
+                onClick={() => handleCardClick(i, hasLink)}
+                className={cn(
+                  "card-flat hover-lift p-6 flex flex-col gap-5 group min-h-[200px]",
+                  hasLink ? "cursor-pointer" : "cursor-default",
+                )}
+              >
+                <header className="flex items-start justify-between gap-4">
+                  {logoInfo.kind === "icon" ? (
+                    <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden p-2">
+                      <logoInfo.icon className="h-5 w-5 text-foreground" />
+                    </div>
+                  ) : logoInfo.kind === "mask" ? (
+                    <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden">
+                      <SimpleIcon
                         src={logoInfo.src}
-                        alt={cert.category}
-                        fill
-                        sizes="44px"
-                        className="object-contain"
-                        unoptimized
+                        label={cert.category}
+                        fallback={Award}
+                        className="text-foreground"
+                        style={{ width: 22, height: 22 }}
                       />
                     </div>
-                  </div>
-                )}
-                {hasLink ? (
-                  cert.expired ? (
-                    <span className="chip-mono">
-                      <AlertCircle className="h-3 w-3" />
-                      Expired
-                    </span>
                   ) : (
-                    <span className="chip-mono">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Verified
+                    <div className="logo-plate flex h-11 w-11 items-center justify-center rounded-md overflow-hidden p-1.5">
+                      <div className="relative h-full w-full">
+                        <Image
+                          src={logoInfo.src}
+                          alt={cert.category}
+                          fill
+                          sizes="44px"
+                          className="object-contain"
+                          unoptimized
+                        />
+                      </div>
+                    </div>
+                  )}
+                  {hasLink ? (
+                    cert.expired ? (
+                      <span className="chip-mono">
+                        <AlertCircle className="h-3 w-3" />
+                        Expired
+                      </span>
+                    ) : (
+                      <span className="chip-mono">
+                        <CheckCircle2 className="h-3 w-3" />
+                        Verified
+                      </span>
+                    )
+                  ) : (
+                    <span className="chip-mono opacity-60">
+                      <FileText className="h-3 w-3" />
+                      No PDF
                     </span>
-                  )
-                ) : (
-                  <span className="chip-mono opacity-60">
-                    <FileText className="h-3 w-3" />
-                    No PDF
-                  </span>
-                )}
-              </header>
+                  )}
+                </header>
 
-              <div className="flex-1">
-                <p className="font-display text-xl leading-tight">
-                  <span className="italic">{cert.title}</span>
-                </p>
-                {cert.issuer && (
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {cert.issuer}
+                <div className="flex-1">
+                  <p className="font-display text-xl leading-tight">
+                    <span className="italic">{cert.title}</span>
                   </p>
-                )}
-                {(cert.issued || cert.expires) && (
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                    {[
-                      cert.issued ? `Issued ${cert.issued}` : null,
-                      cert.expires
-                        ? cert.expires.toLowerCase() === "no expiry"
-                          ? "No expiry"
-                          : cert.expired
-                            ? `Expired ${cert.expires}`
-                            : `Valid until ${cert.expires}`
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                )}
-              </div>
+                  {cert.issuer && (
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {cert.issuer}
+                    </p>
+                  )}
+                  {(cert.issued || cert.expires) && (
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                      {[
+                        cert.issued ? `Issued ${cert.issued}` : null,
+                        cert.expires
+                          ? cert.expires.toLowerCase() === "no expiry"
+                            ? "No expiry"
+                            : cert.expired
+                              ? `Expired ${cert.expires}`
+                              : `Valid until ${cert.expires}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
+                </div>
 
-              <footer className="mt-auto flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
-                <span className="min-w-0 break-all font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
-                  {cert.credentialId
-                    ? `${cert.credentialVia ?? "ID"} — ${cert.credentialId}`
-                    : null}
-                </span>
-                {hasLink ? (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
-                    View <ExternalLink className="h-3 w-3" />
+                <footer className="mt-auto flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
+                  <span className="min-w-0 break-all font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
+                    {cert.credentialId
+                      ? `${cert.credentialVia ?? "ID"} — ${cert.credentialId}`
+                      : null}
                   </span>
-                ) : null}
-              </footer>
-            </article>
-          );
-        })}
+                  {hasLink ? (
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
+                      View <ExternalLink className="h-3 w-3" />
+                    </span>
+                  ) : null}
+                </footer>
+              </article>
+            );
+          })}
+        </ShowMore>
         {filteredCertifications.length === 0 && (
           <div className="col-span-full py-16 text-center">
             <p className="text-muted-foreground">No certifications found.</p>

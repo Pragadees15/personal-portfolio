@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Briefcase, Calendar, ChevronDown, MapPin } from "lucide-react";
 
 import { experiences } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -154,6 +154,50 @@ function OrgLogo({ title, org, size = 56 }: { title: string; org: string; size?:
   );
 }
 
+function HighlightList({ bullets }: { bullets: readonly string[] }) {
+  return (
+    <ul className="mt-6 space-y-3 max-w-2xl">
+      {bullets.map((b, idx) => (
+        <li
+          key={idx}
+          className="grid grid-cols-[auto_1fr] gap-3 text-sm sm:text-base leading-relaxed text-foreground/85"
+        >
+          <span className="font-mono text-muted-foreground tabular-nums pt-[3px] text-xs">
+            {String(idx + 1).padStart(2, "0")}
+          </span>
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Older roles keep their highlights behind a toggle to shorten the timeline. */
+function RoleHighlights({ bullets }: { bullets: readonly string[] }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="mt-5">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="chip-mono transition-colors hover:border-foreground/40"
+      >
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            "h-3.5 w-3.5 transition-transform",
+            open && "rotate-180",
+          )}
+        />
+        {open ? "Hide highlights" : `Show ${bullets.length} highlights`}
+      </button>
+      {open && <HighlightList bullets={bullets} />}
+    </div>
+  );
+}
+
 export function Experience() {
   // Experiences are ordered newest first: the active role leads, undated programs sit last.
   const orderedExperiences = experiences;
@@ -175,7 +219,7 @@ export function Experience() {
             <article
               key={`${exp.title}-${i}`}
               className={cn(
-                "grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 py-10 sm:py-14",
+                "grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 py-8 sm:py-14",
                 i !== orderedExperiences.length - 1 && "border-b border-foreground/10",
               )}
             >
@@ -217,21 +261,12 @@ export function Experience() {
                     {exp.org}
                   </p>
 
-                  {exp.bullets && (
-                    <ul className="mt-6 space-y-3 max-w-2xl">
-                      {exp.bullets.map((b, idx) => (
-                        <li
-                          key={idx}
-                          className="grid grid-cols-[auto_1fr] gap-3 text-sm sm:text-base leading-relaxed text-foreground/85"
-                        >
-                          <span className="font-mono text-muted-foreground tabular-nums pt-[3px] text-xs">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  {exp.bullets && exp.bullets.length > 0 &&
+                    (i === 0 ? (
+                      <HighlightList bullets={exp.bullets} />
+                    ) : (
+                      <RoleHighlights bullets={exp.bullets} />
+                    ))}
                 </div>
               </div>
             </article>

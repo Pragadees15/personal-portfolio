@@ -5,6 +5,7 @@ import { ArrowUpRight, Award, Calendar, Trophy } from "lucide-react";
 
 import { honors } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ShowMore } from "@/components/ShowMore";
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
@@ -240,9 +241,11 @@ export function Honors() {
       </SectionHeading>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
-        {honors.map((honor, index) => (
-          <HonorCard key={honor.title} honor={honor} index={index} />
-        ))}
+        <ShowMore initial={2} noun="honors">
+          {honors.map((honor, index) => (
+            <HonorCard key={honor.title} honor={honor} index={index} />
+          ))}
+        </ShowMore>
       </div>
     </section>
   );

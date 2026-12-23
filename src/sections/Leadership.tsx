@@ -5,6 +5,7 @@ import { ArrowUpRight, Code, Share2, Trophy, Users } from "lucide-react";
 
 import { leadership } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ShowMore } from "@/components/ShowMore";
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
@@ -153,8 +154,9 @@ export function Leadership() {
         {" people, not just for them."}
       </SectionHeading>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
-        {leadership.map((activity, i) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <ShowMore initial={2} noun="leadership roles">
+          {leadership.map((activity, i) => {
           const Icon = getIconForActivity(i);
           const numeral = String(i + 1).padStart(2, "0");
           const span =
@@ -238,7 +240,8 @@ export function Leadership() {
               </footer>
             </article>
           );
-        })}
+          })}
+        </ShowMore>
       </div>
     </section>
   );

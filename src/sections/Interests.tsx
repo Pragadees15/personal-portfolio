@@ -15,6 +15,7 @@ import {
 
 import { researchInterests } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ShowMore } from "@/components/ShowMore";
 import { cn } from "@/lib/utils";
 
 type InterestDetails = {
@@ -158,9 +159,11 @@ export function Interests() {
       </SectionHeading>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-        {researchInterests.map((interest, idx) => (
-          <InterestCard key={interest} interest={interest} index={idx} />
-        ))}
+        <ShowMore initial={3} noun="research areas">
+          {researchInterests.map((interest, idx) => (
+            <InterestCard key={interest} interest={interest} index={idx} />
+          ))}
+        </ShowMore>
       </div>
     </section>
   );
