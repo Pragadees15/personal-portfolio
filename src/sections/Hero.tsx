@@ -16,6 +16,7 @@ import { profile } from "@/data/resume";
 import Modal from "@/components/Modal";
 import { ResumeViewer } from "@/components/ResumeViewer";
 import { isMobileDevice } from "@/lib/utils";
+import { trackProjectLinkClick } from "@/lib/analytics";
 
 type HeroProps = {
   avatarUrl: string;
@@ -185,6 +186,14 @@ export function Hero({ avatarUrl }: HeroProps) {
                 href={profile.sourceRepo}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackProjectLinkClick({
+                    projectName: "Personal Portfolio",
+                    linkType: "source_code",
+                    url: profile.sourceRepo,
+                    location: "hero",
+                  })
+                }
                 className="btn-ghost-mono"
               >
                 <Github className="h-3.5 w-3.5" />

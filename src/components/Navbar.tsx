@@ -10,6 +10,7 @@ import { useAvatarUrl } from "@/hooks/useAvatarUrl";
 import { getGithubUsernameFromUrl } from "@/lib/github";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { trackSocialLinkClick } from "@/lib/analytics";
 
 type Item = { id: string; label: string; index: string };
 
@@ -284,6 +285,13 @@ export function Navbar() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer me"
+                onClick={() =>
+                  trackSocialLinkClick({
+                    network: "github",
+                    url: profile.github,
+                    location: "navigation_menu",
+                  })
+                }
                 aria-label={`${profile.name} on GitHub (opens in new tab)`}
                 className="link-underline"
               >
@@ -293,6 +301,13 @@ export function Navbar() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer me"
+                onClick={() =>
+                  trackSocialLinkClick({
+                    network: "linkedin",
+                    url: profile.linkedin,
+                    location: "navigation_menu",
+                  })
+                }
                 aria-label={`${profile.name} on LinkedIn (opens in new tab)`}
                 className="link-underline"
               >

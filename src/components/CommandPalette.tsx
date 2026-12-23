@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } fr
 import { profile } from "@/data/resume";
 import { Sparkles, ArrowUpRight } from "lucide-react";
 import { buildPassages, scoreQueryAgainstPassage } from "@/components/AskMeAnything";
+import { trackProjectLinkClick, trackSocialLinkClick } from "@/lib/analytics";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -145,6 +146,11 @@ export function CommandPalette() {
         keywords: "github profile",
         onRun: () => {
           setOpen(false);
+          trackSocialLinkClick({
+            network: "github",
+            url: profile.github,
+            location: "command_palette",
+          });
           window.open(profile.github, "_blank", "noopener,noreferrer");
         },
       },
@@ -154,6 +160,11 @@ export function CommandPalette() {
         keywords: "linkedin profile",
         onRun: () => {
           setOpen(false);
+          trackSocialLinkClick({
+            network: "linkedin",
+            url: profile.linkedin,
+            location: "command_palette",
+          });
           window.open(profile.linkedin, "_blank", "noopener,noreferrer");
         },
       },
@@ -326,6 +337,13 @@ export function CommandPalette() {
                     onClick={() => {
                       setOpen(false);
                       if (passage.href && passage.href.startsWith("http")) {
+                        if (passage.tracking) {
+                          trackProjectLinkClick({
+                            ...passage.tracking,
+                            url: passage.href,
+                            location: "command_palette_ai",
+                          });
+                        }
                         window.open(passage.href, "_blank", "noopener,noreferrer");
                       } else {
                         const sectionMap: Record<string, string> = {

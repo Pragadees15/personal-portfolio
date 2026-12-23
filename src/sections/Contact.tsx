@@ -15,6 +15,7 @@ import {
 import { profile } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { cn } from "@/lib/utils";
+import { trackContactFormSubmit, trackSocialLinkClick } from "@/lib/analytics";
 
 type ContactProps = {
   avatarUrl?: string;
@@ -116,6 +117,9 @@ export function Contact({ avatarUrl }: ContactProps) {
           text: "Message received. I'll be in touch soon.",
         });
         setForm({ name: "", email: "", message: "" });
+        if (!honeypot) {
+          trackContactFormSubmit();
+        }
         setTimeout(() => setStatus(null), 5000);
       } else {
         const hint =
@@ -224,6 +228,13 @@ export function Contact({ avatarUrl }: ContactProps) {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer me"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "github",
+                  url: profile.github,
+                  location: "contact_section",
+                })
+              }
               className="btn-ghost-mono justify-center"
               aria-label={`Open ${profile.name}'s GitHub profile in a new tab`}
             >
@@ -234,6 +245,13 @@ export function Contact({ avatarUrl }: ContactProps) {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer me"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "linkedin",
+                  url: profile.linkedin,
+                  location: "contact_section",
+                })
+              }
               className="btn-ghost-mono justify-center"
               aria-label={`Open ${profile.name}'s LinkedIn profile in a new tab`}
             >

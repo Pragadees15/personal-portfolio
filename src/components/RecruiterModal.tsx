@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FEATURED_PROJECT_COUNT, profile } from "@/data/resume";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { trackSocialLinkClick } from "@/lib/analytics";
 import {
   Briefcase,
   ExternalLink,
@@ -180,6 +181,13 @@ export function RecruiterModal() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "linkedin",
+                  url: profile.linkedin,
+                  location: "recruiter_modal",
+                })
+              }
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             >
               <span>LinkedIn</span>
@@ -190,6 +198,13 @@ export function RecruiterModal() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "github",
+                  url: profile.github,
+                  location: "recruiter_modal",
+                })
+              }
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             >
               <span>GitHub</span>

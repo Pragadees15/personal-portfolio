@@ -8,6 +8,10 @@ import {
   skillsGrouped,
 } from "@/data/resume";
 import { getSiteUrl } from "@/lib/site";
+import {
+  TrackedResumeDownloadLink,
+  TrackedSocialLink,
+} from "@/components/TrackedLinks";
 import ResumePageClient from "./resume-page-client";
 
 export const dynamic = "force-static";
@@ -136,17 +140,31 @@ export default function ResumePage() {
           </p>
           <p className="font-mono text-xs text-muted-foreground">
             {profile.location} ·{" "}
-            <a href={profile.github} className="underline">
+            <TrackedSocialLink
+              href={profile.github}
+              network="github"
+              location="resume_summary"
+              className="underline"
+            >
               GitHub
-            </a>{" "}
+            </TrackedSocialLink>{" "}
             ·{" "}
-            <a href={profile.linkedin} className="underline">
+            <TrackedSocialLink
+              href={profile.linkedin}
+              network="linkedin"
+              location="resume_summary"
+              className="underline"
+            >
               LinkedIn
-            </a>{" "}
+            </TrackedSocialLink>{" "}
             ·{" "}
-            <a href="/resume.pdf" className="underline">
+            <TrackedResumeDownloadLink
+              href="/resume.pdf"
+              location="resume_summary"
+              className="underline"
+            >
               Download PDF
-            </a>
+            </TrackedResumeDownloadLink>
           </p>
         </header>
 

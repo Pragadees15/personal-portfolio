@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { PdfViewer } from "@/components/PdfViewer";
 import { cn } from "@/lib/utils";
+import { trackResumeDownload } from "@/lib/analytics";
 
 const TOOLBAR_BTN =
   "shrink-0 inline-flex items-center justify-center gap-2 rounded-md border border-foreground/15 bg-background px-2.5 py-1.5 text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
@@ -138,6 +139,7 @@ export default function ResumeClient() {
         <a
           href={pdfUrl}
           download
+          onClick={() => trackResumeDownload("resume_page_mobile")}
           className={cn(TOOLBAR_BTN, "px-3 py-2.5")}
         >
           <FileDown className="h-3.5 w-3.5" />
@@ -196,7 +198,12 @@ export default function ResumeClient() {
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Open</span>
               </a>
-              <a href={pdfUrl} download className={TOOLBAR_BTN}>
+              <a
+                href={pdfUrl}
+                download
+                onClick={() => trackResumeDownload("resume_page_toolbar")}
+                className={TOOLBAR_BTN}
+              >
                 <FileDown className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Download</span>
               </a>

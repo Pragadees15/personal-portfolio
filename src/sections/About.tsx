@@ -14,6 +14,7 @@ import {
 import { FEATURED_PROJECT_COUNT, profile, education, researchInterests } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DualLocationJourney } from "@/components/DualLocationJourney";
+import { trackSocialLinkClick } from "@/lib/analytics";
 
 type AboutProps = {
   avatarUrl: string;
@@ -154,6 +155,13 @@ export function About({ avatarUrl }: AboutProps) {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer me"
+                onClick={() =>
+                  trackSocialLinkClick({
+                    network: "github",
+                    url: profile.github,
+                    location: "about_connect",
+                  })
+                }
                 aria-label={`Visit ${profile.name}'s GitHub profile`}
                 className="link-underline inline-flex items-center gap-2 text-sm"
               >
@@ -164,6 +172,13 @@ export function About({ avatarUrl }: AboutProps) {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer me"
+                onClick={() =>
+                  trackSocialLinkClick({
+                    network: "linkedin",
+                    url: profile.linkedin,
+                    location: "about_connect",
+                  })
+                }
                 aria-label={`Visit ${profile.name}'s LinkedIn profile`}
                 className="link-underline inline-flex items-center gap-2 text-sm"
               >

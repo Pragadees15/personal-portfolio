@@ -181,6 +181,7 @@ Local → Lint-clean → Type-check → Production build → Deploy
 | Variable | Purpose | Sample |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap & OG images | `https://pragadeesportfolio.vercel.app` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional — Google Analytics 4 Measurement ID; analytics loads only when set | `G-XXXXXXXXXX` |
 | `GITHUB_TOKEN` | Optional token for higher GitHub API rate limits | `ghp_example` |
 | `GROQ_API_KEY` | Optional API key enabling AI answers in the dev terminal | `gsk_example` |
 | `REVALIDATE_SECRET` | Secret for `/api/revalidate` on-demand ISR endpoint | `your-random-secret` |
@@ -192,6 +193,7 @@ Create `.env.local`:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 GITHUB_TOKEN=ghp_example
 GROQ_API_KEY=gsk_example
 REVALIDATE_SECRET=your-random-secret
@@ -202,6 +204,27 @@ YANDEX_VERIFICATION=
 ```
 
 > Already ignored via `.gitignore`. Keep secrets local.
+
+### Google Analytics
+
+1. Create a Google Analytics 4 property and a Web data stream at [analytics.google.com](https://analytics.google.com/) for `https://pragadeesportfolio.vercel.app`.
+2. Keep **Enhanced measurement** on so page views and client-side navigation are tracked.
+3. Copy the **Measurement ID** (starts with `G-`) from **Admin → Data streams → your web stream**.
+4. Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.local` and in Vercel → Project Settings → Environment Variables.
+5. Redeploy, open the live site, and check **Reports → Realtime** in Google Analytics.
+
+Without the variable, the analytics script is not loaded.
+
+**Analytics events**
+
+| Event | Fires when | Parameters |
+| --- | --- | --- |
+| `resume_download` | A résumé download link is clicked | `file_name`, `link_location` |
+| `contact_form_submit` | The contact form sends successfully | `form_name`, `form_location` |
+| `project_link_click` | A project card or project source link is clicked | `project_name`, `link_type`, `link_url`, `link_location` |
+| `social_link_click` | A GitHub or LinkedIn profile link is clicked | `network`, `link_url`, `link_location` |
+
+Register the parameters you want to use in reports as custom dimensions in Google Analytics (**Admin → Custom definitions**).
 
 ---
 

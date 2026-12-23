@@ -14,6 +14,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { PdfViewer } from "@/components/PdfViewer";
+import { trackResumeDownload } from "@/lib/analytics";
 
 type ResumeViewerProps = {
   pdfUrl: string;
@@ -193,6 +194,7 @@ export function ResumeViewer({
             download
             className={buttonClass}
             aria-label="Download PDF"
+            onClick={() => trackResumeDownload("resume_modal_toolbar")}
           >
             <Download className="h-4 w-4" />
           </a>
@@ -238,6 +240,7 @@ export function ResumeViewer({
               href={pdfUrl}
               download
               className="btn-ghost-mono flex-1 justify-center"
+              onClick={() => trackResumeDownload("resume_modal_mobile")}
             >
               <Download className="h-4 w-4" />
               Download

@@ -3,12 +3,17 @@
 import { useMemo, useState } from "react";
 import { profile as resumeProfile, researchInterests, education, certifications, skillsGrouped, projects, experiences, honors, leadership } from "@/data/resume";
 import { profile as basicProfile } from "@/data/profile";
+import { trackProjectLinkClick, type ProjectLinkType } from "@/lib/analytics";
 
 export type Passage = {
   id: string;
   title: string;
   text: string;
   href?: string;
+  tracking?: {
+    projectName: string;
+    linkType: ProjectLinkType;
+  };
 };
 
 function normalize(text: string): string {
@@ -82,11 +87,15 @@ export function buildPassages(): Passage[] {
   }
 
   for (const proj of projects) {
+    const href = proj.repo ?? proj.demo;
     items.push({
       id: `proj-${proj.title}`,
       title: `Project: ${proj.title}`,
       text: `${proj.title}. Stack: ${proj.stack.join(", ")}. ${proj.bullets.join(" ")}`,
-      href: proj.repo ?? proj.demo,
+      href,
+      tracking: href
+        ? { projectName: proj.title, linkType: proj.repo ? "github" : "demo" }
+        : undefined,
     });
   }
 
@@ -201,6 +210,14 @@ export function AskMeAnything() {
                         href={r.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => {
+                          if (!r.href || !r.tracking) return;
+                          trackProjectLinkClick({
+                            ...r.tracking,
+                            url: r.href,
+                            location: "ask_me_anything",
+                          });
+                        }}
                         className="mt-1 inline-block text-xs text-indigo-600 underline underline-offset-2 hover:text-indigo-500 dark:text-indigo-300"
                       >
                         View

@@ -19,6 +19,7 @@ import {
 } from "react";
 
 import { cn } from "@/lib/utils";
+import { trackProjectLinkClick } from "@/lib/analytics";
 
 type AnyProject = {
   title?: string;
@@ -318,6 +319,13 @@ export default function ProjectsClient({
       >
         {filtered.map((project, i) => {
           const href = project.repo || project.homepage || project.demo;
+          const projectName = project.title ?? project.repoName ?? href ?? "Untitled project";
+          const linkType =
+            project.repo && href === project.repo
+              ? "github"
+              : project.homepage && href === project.homepage
+                ? "homepage"
+                : "demo";
           const CardRoot = href ? "a" : "article";
           const cardProps = href
             ? {
@@ -328,6 +336,16 @@ export default function ProjectsClient({
                   (project.title ?? project.repoName)
                     ? `Open project ${project.title ?? project.repoName}`
                     : "Open project",
+                onClick: () =>
+                  trackProjectLinkClick({
+                    projectName,
+                    linkType,
+                    url: href,
+                    location:
+                      window.location.pathname === "/projects"
+                        ? "projects_page"
+                        : "projects_home",
+                  }),
               }
             : {};
           const numeral = String(i + 1).padStart(2, "0");

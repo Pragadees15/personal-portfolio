@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ShareLinks } from "@/components/ShareLinks";
+import { TrackedSocialLink } from "@/components/TrackedLinks";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
 import { Skills } from "@/sections/Skills";
@@ -69,24 +70,28 @@ export default function Home() {
               className="sm:col-span-3 lg:col-span-3 flex flex-col gap-3 text-sm"
             >
               <span className="section-label">/ Elsewhere</span>
-              <a
+              <TrackedSocialLink
                 href={profile.github}
+                network="github"
+                location="site_footer"
                 target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={`${profile.name} on GitHub — open profile in new tab`}
                 className="link-underline w-fit"
               >
                 GitHub profile
-              </a>
-              <a
+              </TrackedSocialLink>
+              <TrackedSocialLink
                 href={profile.linkedin}
+                network="linkedin"
+                location="site_footer"
                 target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={`${profile.name} on LinkedIn — open profile in new tab`}
                 className="link-underline w-fit"
               >
                 LinkedIn profile
-              </a>
+              </TrackedSocialLink>
               <a
                 href="/resume"
                 aria-label="Read the full resume of Pragadeeswaran K"

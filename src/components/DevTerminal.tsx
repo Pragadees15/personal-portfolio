@@ -16,6 +16,7 @@ import {
   Send,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackSocialLinkClick } from "@/lib/analytics";
 
 const COMMANDS = {
   help: { desc: "List available commands", icon: <Command size={14} /> },
@@ -216,10 +217,34 @@ export default function DevTerminal() {
             <a href="#contact" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
               <Mail size={16} /> <span>Contact form</span>
             </a>
-            <a href="https://github.com/Pragadees15" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
+            <a
+              href="https://github.com/Pragadees15"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "github",
+                  url: "https://github.com/Pragadees15",
+                  location: "terminal_contact",
+                })
+              }
+              className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+            >
               <Github size={16} /> <span>GitHub</span>
             </a>
-            <a href="https://linkedin.com/in/pragadees15/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
+            <a
+              href="https://linkedin.com/in/pragadees15/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "linkedin",
+                  url: "https://linkedin.com/in/pragadees15/",
+                  location: "terminal_contact",
+                })
+              }
+              className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+            >
               <Linkedin size={16} /> <span>LinkedIn</span>
             </a>
           </div>

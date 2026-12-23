@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { profile } from "@/data/resume";
+import { trackSocialLinkClick } from "@/lib/analytics";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -17,8 +18,36 @@ export default function Footer() {
             )}
           </div>
           <div className="mt-4 flex justify-center gap-5 text-sm text-zinc-600 dark:text-zinc-400">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">LinkedIn</a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "github",
+                  url: profile.github,
+                  location: "footer",
+                })
+              }
+              className="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackSocialLinkClick({
+                  network: "linkedin",
+                  url: profile.linkedin,
+                  location: "footer",
+                })
+              }
+              className="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
+              LinkedIn
+            </a>
             <Link href="#contact" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">Contact</Link>
           </div>
           <div className="mt-5 h-px w-24 mx-auto bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-500 rounded-full" />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Instrument_Serif, Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -51,6 +52,7 @@ const jetbrainsMono = JetBrains_Mono({
 const githubUsername = getGithubUsernameFromUrl(profile.github);
 const avatarUrl = `https://avatars.githubusercontent.com/${githubUsername}?size=400&v=4`;
 const siteUrl = getSiteUrl();
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -300,6 +302,7 @@ export default function RootLayout({
           </ThemeProvider>
         </SmoothScroll>
       </body>
+      {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>
   );
 }
