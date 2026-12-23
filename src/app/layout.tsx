@@ -11,8 +11,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { getGithubUsernameFromUrl } from "@/lib/github";
 import { getSiteUrl } from "@/lib/site";
 import {
-  getBreadcrumbSchema,
-  getFaqSchema,
   getPersonSchema,
   getProfilePageSchema,
   getWebsiteSchema,
@@ -261,18 +259,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(getProfilePageSchema(siteUrl, avatarUrl)),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getBreadcrumbSchema(siteUrl)),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getFaqSchema(siteUrl)),
           }}
         />
       </head>

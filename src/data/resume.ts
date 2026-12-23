@@ -256,7 +256,6 @@ export const projects: ProjectItem[] = [
       "Next.js exam seat locator using parallel fan-out scraping to resolve SRMIST venue, room, and seat allocations in seconds with PNG/PDF export.",
     ],
     repo: "https://github.com/Pragadees15/seat-finder",
-    demo: "https://seat-finder-react.vercel.app",
     tags: ["TypeScript", "Full-Stack", "Scraping"],
     featured: true,
   },

@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   title: "Page not found · 404",
   description:
     "The page you were looking for doesn't exist on Pragadeeswaran K's portfolio. Browse selected work, the résumé, or jump back to the homepage.",
-  robots: { index: false, follow: true },
+  // Next.js adds <meta name="robots" content="noindex"> to 404 responses itself.
+  // Set null so the layout's index/follow robots tag is not inherited here.
+  robots: null,
   alternates: { canonical: "/404" },
 };
 

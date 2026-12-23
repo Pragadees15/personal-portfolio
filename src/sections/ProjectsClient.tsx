@@ -193,9 +193,17 @@ export default function ProjectsClient({
     const selectedTagsLower = selectedTags.map((t) => t.toLowerCase());
     return normalizedProjects
       .filter((p) => {
-        const name = (p.repoName ?? p.title ?? "").toLowerCase();
+        const name = [p.repoName, p.title]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
         const tags = (p.stack ?? []).map((t) => t.toLowerCase());
-        const qMatch = !q || name.includes(q) || tags.some((t) => t.includes(q));
+        const descriptions = (p.bullets ?? []).map((b) => b.toLowerCase());
+        const qMatch =
+          !q ||
+          name.includes(q) ||
+          tags.some((t) => t.includes(q)) ||
+          descriptions.some((d) => d.includes(q));
         const tMatch =
           !selectedTagsLower.length ||
           selectedTagsLower.every((t) => tags.includes(t));
@@ -273,7 +281,7 @@ export default function ProjectsClient({
 
         {allTags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            {allTags.slice(0, 10).map((tag) => {
+            {allTags.map((tag) => {
               const active = selectedTags.includes(tag);
               return (
                 <button
