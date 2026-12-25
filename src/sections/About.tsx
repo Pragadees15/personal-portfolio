@@ -34,6 +34,8 @@ export function About({ avatarUrl }: AboutProps) {
       "VERSION:3.0",
       `FN:${profile.name}`,
       `TITLE:${profile.role}`,
+      `EMAIL:${profile.email}`,
+      ...profile.phones.map((p) => `TEL;TYPE=CELL:${p.href.replace("tel:", "")}`),
       "END:VCARD",
     ].filter(Boolean);
     const blob = new Blob([lines.join("\n")], {

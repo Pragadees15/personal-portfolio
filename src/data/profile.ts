@@ -2,6 +2,8 @@ export const profile = {
   name: "Pragadeeswaran K",
   title: "AI/ML Engineer",
   location: "Edinburgh, UK & Tiruvannamalai, IN",
+  email: "pragadees1323@gmail.com",
+  phones: ["+44 7344733803", "+91 9943692130"],
   github: "https://github.com/Pragadees15",
   linkedin: "https://www.linkedin.com/in/pragadees15/",
   summary:

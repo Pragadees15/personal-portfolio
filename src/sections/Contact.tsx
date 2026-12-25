@@ -8,7 +8,9 @@ import {
   Github,
   Linkedin,
   Loader2,
+  Mail,
   MapPin,
+  Phone,
   Send,
 } from "lucide-react";
 
@@ -219,6 +221,31 @@ export function Contact({ avatarUrl }: ContactProps) {
               <MapPin className="h-3.5 w-3.5 text-foreground/80 shrink-0" />
               Edinburgh, UK
             </span>
+          </div>
+
+          <div className="flex flex-col gap-2 text-xs sm:text-sm font-mono">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 text-foreground/85 hover:text-foreground transition-colors break-all"
+            >
+              <Mail className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              <span>{profile.email}</span>
+            </a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              {profile.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="inline-flex items-center gap-1.5 text-foreground/85 hover:text-foreground transition-colors tabular-nums"
+                >
+                  <Phone className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                  <span className="text-[10px] text-muted-foreground font-semibold">
+                    {phone.label}
+                  </span>
+                  <span>{phone.number}</span>
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="rule-h" />

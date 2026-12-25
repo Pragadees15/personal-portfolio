@@ -48,7 +48,30 @@ export default function Footer() {
             >
               LinkedIn
             </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
+              Email
+            </a>
             <Link href="#contact" className="transition hover:text-zinc-900 dark:hover:text-zinc-200">Contact</Link>
+          </div>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <a
+              href={`mailto:${profile.email}`}
+              className="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
+              {profile.email}
+            </a>
+            {profile.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="transition hover:text-zinc-900 dark:hover:text-zinc-200 tabular-nums"
+              >
+                {phone.label}: {phone.number}
+              </a>
+            ))}
           </div>
           <div className="mt-5 h-px w-24 mx-auto bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-500 rounded-full" />
           <div className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">© {year} {profile.name}. All rights reserved.</div>

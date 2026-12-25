@@ -74,6 +74,11 @@ export const profile = {
   role: "AI/ML Engineer",
   location: "Tamil Nadu, IN & Edinburgh, UK",
   timezone: "IST (UTC+05:30) & GMT/BST",
+  email: "pragadees1323@gmail.com",
+  phones: [
+    { label: "UK", number: "+44 7344733803", href: "tel:+447344733803" },
+    { label: "IN", number: "+91 9943692130", href: "tel:+919943692130" },
+  ],
   github: "https://github.com/Pragadees15",
   sourceRepo: "https://github.com/Pragadees15/personal-portfolio",
   linkedin: "https://www.linkedin.com/in/pragadees15/",

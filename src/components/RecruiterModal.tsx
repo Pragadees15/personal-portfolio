@@ -10,6 +10,8 @@ import {
   ExternalLink,
   FileDown,
   GraduationCap,
+  Mail,
+  Phone,
   X,
   Zap,
 } from "lucide-react";
@@ -133,6 +135,28 @@ export function RecruiterModal() {
               <strong className="text-foreground">Agentic Systems</strong>, and{" "}
               <strong className="text-foreground">Efficient ML Deployment</strong> (PyTorch, TensorFlow, OpenCV, RAPIDS, Next.js).
             </p>
+          </div>
+
+          {/* Direct Contact */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-foreground/10 bg-secondary/20 px-4 py-3 text-xs font-mono">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-1.5 text-foreground/90 hover:text-foreground transition-colors break-all"
+            >
+              <Mail className="h-3.5 w-3.5 text-[var(--accent-lime)] shrink-0" />
+              <span>{profile.email}</span>
+            </a>
+            {profile.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="inline-flex items-center gap-1.5 text-foreground/90 hover:text-foreground transition-colors tabular-nums"
+              >
+                <Phone className="h-3.5 w-3.5 text-[var(--accent-lime)] shrink-0" />
+                <span className="text-[10px] text-muted-foreground font-semibold">{phone.label}</span>
+                <span>{phone.number}</span>
+              </a>
+            ))}
           </div>
 
           {/* Quick Stats Grid */}
