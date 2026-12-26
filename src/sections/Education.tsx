@@ -198,11 +198,7 @@ function EducationDiploma({
   const bigLabel = grade ? grade.label : "Graduation";
 
   return (
-    <article
-      data-reveal
-      style={{ "--index": index % 3 } as React.CSSProperties}
-      className="relative border border-border p-7 sm:p-9"
-    >
+    <article className="relative border border-border p-7 sm:p-9">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-2 border border-border opacity-60"
@@ -305,7 +301,10 @@ export function Education() {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div
+        data-reveal="stagger"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+      >
         {education.map((item, index) => (
           <EducationDiploma key={item.degree} item={item} index={index} />
         ))}

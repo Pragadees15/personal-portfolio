@@ -99,7 +99,7 @@ export function Terminal() {
 
         {/* CRT console */}
         <div
-          data-reveal
+          data-reveal="crt"
           style={{ "--index": 1 } as React.CSSProperties}
           className="order-1 lg:order-2 lg:col-span-8"
         >

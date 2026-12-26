@@ -57,14 +57,21 @@ export default function NotFound() {
 
         <div className="mb-10 max-w-3xl">
           <span className="section-label">Service notice — 404</span>
-          <h1 className="display-serif mt-4 text-balance text-[clamp(2.5rem,7.5vw,5.5rem)] leading-[0.98] tracking-[-0.02em]">
+          <h1
+            data-reveal="mask"
+            className="display-serif mt-4 text-balance text-[clamp(2.5rem,7.5vw,5.5rem)] leading-[0.98] tracking-[-0.02em]"
+          >
             End of the{" "}
             <em className="italic">
               <span className="accent-mark">line</span>
             </em>
             .
           </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p
+            data-reveal
+            style={{ "--index": 1 } as React.CSSProperties}
+            className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+          >
             The page you&apos;re looking for isn&apos;t on Line 26. Maybe the
             URL was mistyped, or the link is stale. Hop back on at any station
             below — or head back to the homepage to keep exploring AI/ML
@@ -73,7 +80,10 @@ export default function NotFound() {
         </div>
 
         {/* Transit map */}
-        <div className="rounded-[4px] border border-border bg-card p-6 shadow-[0_24px_48px_-32px_rgba(0,0,0,0.25)] sm:p-8">
+        <div
+          data-reveal="wipe"
+          className="rounded-[4px] border border-border bg-card p-6 shadow-[0_24px_48px_-32px_rgba(0,0,0,0.25)] sm:p-8"
+        >
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <span className="section-label">Line 26 — Portfolio line</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">

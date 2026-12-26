@@ -409,7 +409,7 @@ export default function ProjectsClient({
               )}
             >
               <CardRoot
-                data-reveal
+                data-reveal="wipe"
                 style={{ "--index": i % 2 } as CSSProperties}
                 onMouseMove={handleCardMouseMove}
                 className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-[4px]"

@@ -23,7 +23,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <header className={cn("relative mb-12 md:mb-16", className)}>
-      <div className="rule-h" />
+      <div data-reveal="rule" className="rule-h" />
 
       <div
         className={cn(
@@ -45,7 +45,7 @@ export function SectionHeading({
         </div>
 
         <h2
-          data-reveal
+          data-reveal="mask"
           style={{ "--index": 1 } as React.CSSProperties}
           className={cn(
             "display-serif text-balance",

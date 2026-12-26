@@ -130,7 +130,7 @@ function HonorShelf({
 
   return (
     <article
-      data-reveal
+      data-reveal="drop"
       style={{ "--index": index % 3 } as React.CSSProperties}
       className="group flex flex-col"
     >

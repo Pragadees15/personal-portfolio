@@ -117,18 +117,28 @@ export default function ProjectsPage() {
       </nav>
 
       <header className="mb-12 md:mb-16">
-        <div className="rule-h" />
+        <div data-reveal="rule" className="rule-h" />
         <div className="mt-6 flex flex-col gap-5">
-          <div className="flex w-full items-baseline justify-between gap-4">
+          <div
+            data-reveal
+            className="flex w-full items-baseline justify-between gap-4"
+          >
             <span className="section-label">Case studies &amp; builds</span>
           </div>
-          <h1 className="display-serif text-balance text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.02]">
+          <h1
+            data-reveal="mask"
+            style={{ "--index": 1 } as React.CSSProperties}
+            className="display-serif text-balance text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.02]"
+          >
             Selected <em className="italic">work</em> by Pragadeeswaran K.
           </h1>
         </div>
       </header>
 
-      <p className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      <p
+        data-reveal
+        className="mb-12 max-w-2xl text-sm leading-relaxed text-muted-foreground"
+      >
         Use the filter bar below to narrow by language or framework, sort
         alphabetically, or jump straight to the GitHub repository. Looking
         for the high-level story? Read the
@@ -145,7 +155,7 @@ export default function ProjectsPage() {
       <h2 className="sr-only">All projects</h2>
       <ProjectsClient projects={projects} eagerAboveFold />
 
-      <div className="mt-20 border-t border-border pt-10">
+      <div data-reveal className="mt-20 border-t border-border pt-10">
         <ShareLinks
           title="Selected Work — Pragadeeswaran K"
           description="Curated AI/ML and full-stack projects by Pragadeeswaran K."

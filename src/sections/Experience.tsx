@@ -489,7 +489,10 @@ export function Experience() {
       </div>
 
       {/* The long version */}
-      <div className="mb-2 mt-14 flex items-center justify-between gap-4">
+      <div
+        data-reveal
+        className="mb-2 mt-14 flex items-center justify-between gap-4"
+      >
         <span className="section-label">The long version</span>
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
           {String(experiences.length).padStart(2, "0")} roles

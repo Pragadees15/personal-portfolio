@@ -133,10 +133,12 @@ export function Footer() {
         </div>
 
         {/* Navigation + share */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-12">
+        <div
+          data-reveal="stagger"
+          className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-12"
+        >
           <nav
             aria-label="Elsewhere on the web"
-            data-reveal
             className="flex flex-col gap-3 text-sm sm:col-span-4"
           >
             <span className="section-label">Elsewhere</span>
@@ -180,8 +182,6 @@ export function Footer() {
 
           <nav
             aria-label="Page index"
-            data-reveal
-            style={{ "--index": 1 } as React.CSSProperties}
             className="flex flex-col gap-3 text-sm sm:col-span-4"
           >
             <span className="section-label">Index</span>
@@ -222,18 +222,14 @@ export function Footer() {
             </a>
           </nav>
 
-          <div
-            data-reveal
-            style={{ "--index": 2 } as React.CSSProperties}
-            className="sm:col-span-4"
-          >
+          <div className="sm:col-span-4">
             <ShareLinks />
           </div>
         </div>
 
         {/* Wordmark */}
         <div
-          data-reveal
+          data-reveal="mask"
           aria-hidden="true"
           className="mt-14 select-none overflow-x-clip [container-type:inline-size] sm:mt-20"
         >
@@ -243,7 +239,10 @@ export function Footer() {
         </div>
 
         {/* Legal bar */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-border pr-14 pt-6 text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:pr-16">
+        <div
+          data-reveal
+          className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-border pr-14 pt-6 text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:pr-16"
+        >
           <div>
             © <CurrentYear fallback={buildYear} /> {profile.name} · All rights
             reserved

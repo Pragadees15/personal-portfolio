@@ -179,7 +179,7 @@ export function Interests() {
 
       <div className="grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
+          <div data-reveal className="lg:sticky lg:top-28">
             <div className="hidden lg:block">
               <div className="flex items-baseline justify-between gap-4">
                 <span className="section-label">Index</span>

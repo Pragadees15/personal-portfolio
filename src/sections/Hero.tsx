@@ -178,14 +178,17 @@ export function Hero({ avatarUrl }: HeroProps) {
         </div>
 
         {/* Titleplate */}
-        <div
-          className="mt-6 sm:mt-8 animate-fade-in-up"
-          style={{ animationDelay: "100ms" }}
-        >
-          <div className="rule-h" />
+        <div className="mt-6 sm:mt-8">
+          <div
+            className="rule-h animate-rule-x"
+            style={{ animationDelay: "80ms" }}
+          />
           <h1 className="py-6 sm:py-7">
             <span className="block overflow-x-clip [container-type:inline-size]">
-              <span className="block whitespace-nowrap font-display text-[clamp(2.5rem,16cqw,11.2rem)] leading-[0.82] tracking-[-0.02em]">
+              <span
+                className="block whitespace-nowrap font-display text-[clamp(2.5rem,16cqw,11.2rem)] leading-[0.82] tracking-[-0.02em] animate-mask-up"
+                style={{ animationDelay: "120ms" }}
+              >
                 {first}{" "}
                 <em className="italic text-[var(--pastel-green-fg)]">
                   {rest.join(" ")}
@@ -196,7 +199,10 @@ export function Hero({ avatarUrl }: HeroProps) {
               — AI/ML engineer building human-centered AI
             </span>
           </h1>
-          <div className="rule-h" />
+          <div
+            className="rule-h animate-rule-x"
+            style={{ animationDelay: "260ms" }}
+          />
         </div>
 
         {/* Cover grid */}
@@ -217,7 +223,7 @@ export function Hero({ avatarUrl }: HeroProps) {
             </div>
 
             <p
-              className="mt-5 font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.02] animate-fade-in-up"
+              className="mt-5 font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.02] animate-mask-up"
               style={{ animationDelay: "200ms" }}
             >
               building <span className="italic">human-centered</span> AI.
@@ -287,23 +293,23 @@ export function Hero({ avatarUrl }: HeroProps) {
             </div>
 
             {/* Cover lines */}
-            <nav
-              aria-label="In this issue"
-              className="mt-10 animate-fade-in-up"
-              style={{ animationDelay: "320ms" }}
-            >
-              <div className="flex items-baseline justify-between gap-4">
+            <nav aria-label="In this issue" className="mt-10">
+              <div
+                className="flex items-baseline justify-between gap-4 animate-fade-in-up"
+                style={{ animationDelay: "320ms" }}
+              >
                 <span className="section-label">In this issue</span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
                   {String(COVER_LINES.length).padStart(2, "0")} sections
                 </span>
               </div>
               <div className="mt-3 border-t border-border">
-                {COVER_LINES.map((line) => (
+                {COVER_LINES.map((line, i) => (
                   <Link
                     key={line.href}
                     href={line.href}
-                    className="group flex items-baseline gap-3 border-b border-border py-2.5"
+                    className="group flex items-baseline gap-3 border-b border-border py-2.5 animate-fade-in-up"
+                    style={{ animationDelay: `${340 + i * 45}ms` }}
                   >
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
                       {line.number}
@@ -326,7 +332,7 @@ export function Hero({ avatarUrl }: HeroProps) {
 
           {/* Portrait */}
           <div
-            className="lg:col-span-4 animate-fade-in-up"
+            className="lg:col-span-4 animate-wipe-in"
             style={{ animationDelay: "220ms" }}
           >
             <figure className="w-full max-w-sm lg:ml-auto">

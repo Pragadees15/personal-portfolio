@@ -168,19 +168,19 @@ export function About({ avatarUrl }: AboutProps) {
           </div>
         </div>
 
-        <div
-          data-reveal
-          style={{ "--index": 1 } as React.CSSProperties}
-          className="lg:col-span-5"
-        >
+        <div className="lg:col-span-5">
           <div className="border-t border-border pt-4">
-            <div className="flex items-baseline justify-between gap-4">
+            <div
+              data-reveal
+              style={{ "--index": 1 } as React.CSSProperties}
+              className="flex items-baseline justify-between gap-4"
+            >
               <span className="section-label">Fact file</span>
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
                 {String(facts.length).padStart(2, "0")} entries
               </span>
             </div>
-            <dl className="mt-4">
+            <dl data-reveal="stagger" className="mt-4">
               {facts.map((fact) => (
                 <div
                   key={fact.label}
