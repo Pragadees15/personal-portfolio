@@ -59,7 +59,7 @@ export function CertLogo({
         <div className="relative h-full w-full">
           <Image
             src="/logos/nptel.jpeg"
-            alt=""
+            alt="NPTEL"
             fill
             sizes={`${size}px`}
             className="object-contain"

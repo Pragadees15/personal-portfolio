@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
       { source: "/favicon.ico", destination: "/icon" },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.pragadeesportfolio.vercel.app" }],
+        destination: "https://pragadeesportfolio.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const buildDate = new Date().toUTCString();
     return [

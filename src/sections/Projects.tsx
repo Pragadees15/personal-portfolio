@@ -1,4 +1,6 @@
 import { unstable_cache } from "next/cache";
+import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { projects as staticProjects } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { fetchGithubProjects } from "@/lib/github";
@@ -133,6 +135,15 @@ export default async function Projects() {
         {" of things I've made."}
       </SectionHeading>
       <ProjectsClient projects={projects} />
+      <div data-reveal className="mt-10 flex justify-end">
+        <Link
+          href="/projects"
+          className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
+        >
+          View all projects
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }

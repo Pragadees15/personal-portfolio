@@ -227,6 +227,42 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Machine-readable */}
+        <div
+          data-reveal
+          className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
+        >
+          <span className="section-label">Machine-readable</span>
+          <a
+            href="/llms-full.txt"
+            className="link-underline"
+            aria-label="Full LLM-readable version of this site"
+          >
+            llms-full.txt
+          </a>
+          <a
+            href="/index.md"
+            className="link-underline"
+            aria-label="Markdown index of this site"
+          >
+            index.md
+          </a>
+          <a
+            href="/resume.md"
+            className="link-underline"
+            aria-label="Résumé in Markdown"
+          >
+            resume.md
+          </a>
+          <a
+            href="/projects.md"
+            className="link-underline"
+            aria-label="Projects in Markdown"
+          >
+            projects.md
+          </a>
+        </div>
+
         {/* Wordmark */}
         <div
           data-reveal="mask"

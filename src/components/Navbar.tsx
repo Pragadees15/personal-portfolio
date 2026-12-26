@@ -150,7 +150,7 @@ export function Navbar() {
           <span className="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-border">
             <Image
               src={avatarUrl}
-              alt=""
+              alt="Pragadeeswaran K"
               width={32}
               height={32}
               className="h-full w-full object-cover"
