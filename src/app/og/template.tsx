@@ -59,13 +59,14 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
   }
 
   // Brand tokens (mirror globals.css editorial palette)
-  const ink = "#0B0B0A";
-  const paper = "#FAFAF7";
-  const muted = "rgba(11, 11, 10, 0.55)";
-  const hairline = "rgba(11, 11, 10, 0.14)";
-  const lime = "#C5FF3D";
+  const ink = "#111111";
+  const paper = "#FBFBFA";
+  const muted = "rgba(17, 17, 17, 0.55)";
+  const hairline = "rgba(17, 17, 17, 0.12)";
+  const accent = "#EDF3EC";
+  const accentInk = "#346538";
 
-  // Split title so we can italicize + lime-highlight one word.
+  // Split title so we can italicize + pastel-highlight one word.
   const titleParts = (() => {
     if (!italicWord) return [{ text: title, italic: false }];
     const idx = title.lastIndexOf(italicWord);
@@ -96,15 +97,15 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
         }}
         aria-label={alt}
       >
-        {/* Subtle dot grid background — keep faint to evoke the site's paper feel */}
+        {/* Hairline grid background — mirrors the site's paper feel */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "radial-gradient(rgba(11,11,10,0.06) 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-            opacity: 0.5,
+              "linear-gradient(rgba(17,17,17,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.05) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            opacity: 0.7,
           }}
         />
 
@@ -183,7 +184,7 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
               <span>{subtitle}</span>
             </div>
 
-            {/* Display name with italic + lime accent on last word */}
+            {/* Display name with italic + pastel accent on last word */}
             <div
               style={{
                 display: "flex",
@@ -203,7 +204,7 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
                     style={{
                       display: "flex",
                       fontStyle: "italic",
-                      backgroundImage: `linear-gradient(180deg, transparent 62%, ${lime} 62%, ${lime} 92%, transparent 92%)`,
+                      backgroundImage: `linear-gradient(180deg, transparent 62%, ${accent} 62%, ${accent} 92%, transparent 92%)`,
                       paddingLeft: 6,
                       paddingRight: 6,
                       marginLeft: 6,
@@ -248,10 +249,10 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
                 display: "flex",
                 width: 168,
                 height: 168,
-                borderRadius: 14,
+                borderRadius: 12,
                 overflow: "hidden",
                 border: `1px solid ${hairline}`,
-                background: "rgba(11,11,10,0.04)",
+                background: "rgba(17,17,17,0.04)",
               }}
             >
               <img
@@ -312,7 +313,7 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
                 width: 8,
                 height: 8,
                 borderRadius: 999,
-                background: lime,
+                background: accentInk,
               }}
             />
             <span>Available for AI/ML roles</span>

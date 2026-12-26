@@ -2,12 +2,19 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from "react";
 import { profile } from "@/data/resume";
-import { Sparkles, ArrowUpRight } from "lucide-react";
-import { buildPassages, scoreQueryAgainstPassage } from "@/components/AskMeAnything";
+import { ArrowUpRight, Sparkle } from "@phosphor-icons/react";
+import { buildPassages, scoreQueryAgainstPassage } from "@/lib/knowledge";
 import { trackProjectLinkClick, trackSocialLinkClick } from "@/lib/analytics";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
 
 type Action = {
   id: string;
@@ -41,7 +48,6 @@ export function CommandPalette() {
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
-  // External open trigger (e.g. from the navbar's ⌘K button).
   useEffect(() => {
     function onOpen() {
       restoreFocusRef.current =
@@ -54,19 +60,24 @@ export function CommandPalette() {
       window.removeEventListener("open-command-palette", onOpen as EventListener);
   }, []);
 
-  // Whenever the palette opens/closes, kick the entry transition on the
-  // next frame. rAF avoids React 19's "setState in effect" lint and lets the
-  // browser commit the initial styles before applying the transition.
   useEffect(() => {
     const id = requestAnimationFrame(() => setAnimateIn(open));
     return () => cancelAnimationFrame(id);
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
   const actions: Action[] = useMemo(() => {
     const jump = (id: string) => () => {
       setOpen(false);
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToSection(id);
     };
     return [
       {
@@ -127,7 +138,6 @@ export function CommandPalette() {
           const root = document.documentElement;
           const isOn = root.dataset.rm === "1";
           root.dataset.rm = isOn ? "0" : "1";
-          // notify listeners (optional)
           window.dispatchEvent(new Event("motion-preview:toggle"));
         },
       },
@@ -222,7 +232,14 @@ export function CommandPalette() {
     (e: KeyboardEvent) => {
       const isMac = navigator.platform.toLowerCase().includes("mac");
       const meta = isMac ? e.metaKey : e.ctrlKey;
-      if ((meta && e.key.toLowerCase() === "k") || e.key === "/") {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        !!target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if ((meta && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
         e.preventDefault();
         if (!open) {
           restoreFocusRef.current =
@@ -260,7 +277,6 @@ export function CommandPalette() {
 
   useKey(handleKey);
 
-  // Return focus to the element that opened the palette once it closes.
   useIsomorphicLayoutEffect(() => {
     if (open) return;
     const target = restoreFocusRef.current;
@@ -273,7 +289,6 @@ export function CommandPalette() {
     target.focus({ preventScroll: true });
   }, [open]);
 
-  // ensure active option stays in view
   useEffect(() => {
     if (!open) return;
     const el = itemRefs.current[index];
@@ -284,21 +299,21 @@ export function CommandPalette() {
 
   function closePalette() {
     setAnimateIn(false);
-    // allow transition to play
     setTimeout(() => setOpen(false), 120);
   }
 
   return (
     <div className="fixed inset-0 z-[70]">
       <div
-        className="absolute inset-0 bg-foreground/40 backdrop-blur-sm transition-opacity"
+        aria-hidden="true"
+        className="absolute inset-0 bg-foreground/30 backdrop-blur-sm transition-opacity duration-150"
         onClick={closePalette}
       />
       <div className="site-container mt-8 sm:mt-16 md:mt-24 relative z-[71] px-2 sm:px-4">
         <div
           tabIndex={-1}
           className={
-            "rounded-md border border-foreground/15 bg-background p-3 sm:p-4 shadow-2xl transition-all duration-150 outline-none " +
+            "rounded-xl border border-border bg-popover p-3 sm:p-4 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] outline-none " +
             (animateIn
               ? "opacity-100 translate-y-0 scale-100"
               : "opacity-0 translate-y-1 scale-[0.99]")
@@ -311,29 +326,46 @@ export function CommandPalette() {
             autoFocus
             id="command-palette-search"
             name="command-palette-search"
+            role="combobox"
+            aria-label="Search commands"
+            aria-expanded="true"
+            aria-controls="command-palette-list"
+            aria-autocomplete="list"
+            aria-activedescendant={
+              filtered[index] ? `cp-opt-${filtered[index].id}` : undefined
+            }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search actions…"
-            className="w-full bg-transparent border-b border-foreground/15 px-1 py-3 text-base sm:text-lg font-display italic text-foreground outline-none placeholder-muted-foreground/50 focus:border-foreground transition"
+            className="w-full bg-transparent border-b border-input px-1 py-3 text-base sm:text-lg font-display italic text-foreground placeholder:text-muted-foreground focus:border-foreground focus-visible:outline-none focus-visible:shadow-[inset_0_-2px_0_var(--foreground)] transition-colors"
           />
-          <div className="mt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 px-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-muted-foreground tabular-nums">
-            <span>
+          <div className="mt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-0 px-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
+            <span aria-live="polite">
               {String(filtered.length).padStart(2, "0")} result{filtered.length === 1 ? "" : "s"}
             </span>
-            <span className="hidden sm:inline">↑/↓ navigate · ⏎ run · esc close</span>
+            <span className="hidden sm:inline-flex items-center gap-1.5">
+              <kbd className="kbd">↑</kbd>
+              <kbd className="kbd">↓</kbd>
+              navigate
+              <kbd className="kbd">⏎</kbd>
+              run
+              <kbd className="kbd">esc</kbd>
+              close
+            </span>
             <span className="sm:hidden text-[10px]">Tap to select</span>
           </div>
 
           {aiResults.length > 0 && (
-            <div className="mt-3 mb-2 rounded-lg border border-[var(--accent-lime)]/30 bg-[var(--accent-lime)]/5 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)] font-semibold mb-2">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>AI Knowledge Match</span>
+            <div className="mt-3 mb-2 rounded-lg border border-border bg-secondary/50 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--pastel-green-fg)] font-semibold mb-2">
+                <Sparkle className="h-3.5 w-3.5" />
+                <span>Knowledge Match</span>
               </div>
               <div className="space-y-2">
                 {aiResults.map(({ passage }) => (
-                  <div
+                  <button
                     key={passage.id}
+                    type="button"
                     onClick={() => {
                       setOpen(false);
                       if (passage.href && passage.href.startsWith("http")) {
@@ -360,11 +392,10 @@ export function CommandPalette() {
                         };
                         const prefix = passage.id.split("-")[0];
                         const sectionId = sectionMap[prefix] || "about";
-                        const el = document.getElementById(sectionId);
-                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        scrollToSection(sectionId);
                       }
                     }}
-                    className="group cursor-pointer rounded-md p-2 transition hover:bg-secondary/80 border border-foreground/5 bg-background/50"
+                    className="group block w-full cursor-pointer rounded-lg p-2.5 text-left transition-colors duration-150 hover:bg-card border border-border bg-card/60"
                   >
                     <div className="flex items-center justify-between text-xs font-semibold text-foreground">
                       <span>{passage.title}</span>
@@ -373,7 +404,7 @@ export function CommandPalette() {
                     <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                       {passage.text}
                     </p>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -381,41 +412,48 @@ export function CommandPalette() {
 
           <ul
             ref={listRef}
+            id="command-palette-list"
             className="mt-3 max-h-[50vh] sm:max-h-72 overflow-y-auto overscroll-contain"
             role="listbox"
             aria-label="Commands"
           >
             {filtered.map((a, i) => (
-              <li key={a.id} role="option" aria-selected={i === index}>
+              <li
+                key={a.id}
+                id={`cp-opt-${a.id}`}
+                role="option"
+                aria-selected={i === index}
+              >
                 <button
                   ref={(el) => {
                     itemRefs.current[i] = el;
                   }}
+                  tabIndex={-1}
                   onClick={a.onRun}
                   className={
-                    "flex w-full items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-left text-sm text-foreground transition outline-none touch-manipulation border border-transparent " +
+                    "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-foreground transition-colors duration-100 outline-none touch-manipulation border border-transparent " +
                     (i === index
-                      ? "bg-secondary border-foreground/15"
+                      ? "bg-secondary border-border"
                       : "hover:bg-secondary/60")
                   }
                 >
                   <span className="flex items-center gap-3 flex-1 min-w-0">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground tabular-nums w-5 shrink-0">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums w-5 shrink-0">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="truncate">{a.label}</span>
                   </span>
                   {a.kbd && (
-                    <span className="hidden sm:inline-flex font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground border border-foreground/15 px-1.5 py-0.5 rounded-sm">
-                      {a.kbd}
-                    </span>
+                    <kbd className="kbd hidden sm:inline-flex">{a.kbd}</kbd>
                   )}
                 </button>
               </li>
             ))}
             {filtered.length === 0 && (
               <li className="px-3 py-6 text-center text-sm text-muted-foreground">
-                No results found
+                {aiResults.length > 0
+                  ? "No matching commands — try a knowledge match above."
+                  : "No results found"}
               </li>
             )}
           </ul>
@@ -426,5 +464,3 @@ export function CommandPalette() {
 }
 
 export default CommandPalette;
-
-

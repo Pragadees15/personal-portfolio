@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { skillsGrouped, projects as staticProjects } from "@/data/resume";
-import { Search, Sparkles } from "lucide-react";
+import { Graph, MagnifyingGlass } from "@phosphor-icons/react";
 
 type Node = {
   id: string;
@@ -70,13 +70,22 @@ function buildGraph() {
   return { nodes, links };
 }
 
-const GROUP_COLORS: Record<string, string> = {
-  languages: "#84cc16",
-  aiMl: "#10b981",
-  dataScience: "#06b6d4",
-  web: "#3b82f6",
-  cloudDevops: "#8b5cf6",
-  tools: "#ec4899",
+const GROUP_COLORS_LIGHT: Record<string, string> = {
+  languages: "#346538",
+  aiMl: "#1f6c9f",
+  dataScience: "#956400",
+  web: "#9f2f2d",
+  cloudDevops: "#5f5a7a",
+  tools: "#787774",
+};
+
+const GROUP_COLORS_DARK: Record<string, string> = {
+  languages: "#a7d3a8",
+  aiMl: "#9cc7ea",
+  dataScience: "#e8c97a",
+  web: "#f0a3a3",
+  cloudDevops: "#b3aed0",
+  tools: "#9a9893",
 };
 
 export default function SkillMap() {
@@ -134,7 +143,6 @@ export default function SkillMap() {
       const damping = 0.85;
       const minSep = isCompact ? 34 : 46;
 
-      // Node repulsion + collision separation
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
@@ -148,11 +156,10 @@ export default function SkillMap() {
           let fx = force * dx * invDist;
           let fy = force * dy * invDist;
 
-          // Hard-ish collision push so labels don't stack on top of each other
           if (dist < minSep) {
             const push = (minSep - dist) * 0.14;
-            fx -= (dx * invDist) * push;
-            fy -= (dy * invDist) * push;
+            fx -= dx * invDist * push;
+            fy -= dy * invDist * push;
           }
 
           if (a !== draggedNodeRef.current) {
@@ -199,7 +206,6 @@ export default function SkillMap() {
         n.x += n.vx;
         n.y += n.vy;
 
-        // Boundaries (leave room for label below node)
         const padX = isCompact ? 38 : 48;
         const padY = 26;
         n.x = Math.max(padX, Math.min(width - padX, n.x));
@@ -210,10 +216,16 @@ export default function SkillMap() {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
+      const groupColors = isDark ? GROUP_COLORS_DARK : GROUP_COLORS_LIGHT;
       const defaultLineColor = isDark
-        ? "rgba(255, 255, 255, 0.12)"
-        : "rgba(0, 0, 0, 0.09)";
-      const activeLineColor = "#ccff00";
+        ? "rgba(242, 241, 238, 0.12)"
+        : "rgba(17, 17, 17, 0.09)";
+      const activeLineColor = isDark ? "#f2f1ee" : "#111111";
+      const nodeFill = isDark ? "#151514" : "#ffffff";
+      const labelColor = isDark ? "#f2f1ee" : "#111111";
+      const hoverRing = isDark
+        ? "rgba(167, 211, 168, 0.22)"
+        : "rgba(52, 101, 56, 0.16)";
 
       // Draw links
       for (const l of links) {
@@ -221,11 +233,10 @@ export default function SkillMap() {
         const b = nodeById.get(l.target);
         if (!a || !b) continue;
 
-        const isHighlighted =
-          hoveredNode === a.id || hoveredNode === b.id;
+        const isHighlighted = hoveredNode === a.id || hoveredNode === b.id;
 
         ctx.strokeStyle = isHighlighted ? activeLineColor : defaultLineColor;
-        ctx.lineWidth = isHighlighted ? 2 : Math.max(1, l.weight * 0.6);
+        ctx.lineWidth = isHighlighted ? 1.5 : Math.max(1, l.weight * 0.6);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -236,50 +247,48 @@ export default function SkillMap() {
       for (const n of nodes) {
         const isHovered = hoveredNode === n.id;
         const matchesSearch =
-          !search ||
-          n.label.toLowerCase().includes(search.toLowerCase());
+          !search || n.label.toLowerCase().includes(search.toLowerCase());
         const matchesGroup =
           selectedGroup === "all" || n.group === selectedGroup;
         const isDimmed = !matchesSearch || !matchesGroup;
 
         ctx.save();
-        ctx.globalAlpha = isDimmed ? 0.25 : 1;
+        ctx.globalAlpha = isDimmed ? 0.22 : 1;
 
         const nodeRadius = isCompact ? 9 : 12;
 
-        // Outer glow on hover
         if (isHovered) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, nodeRadius + 6, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(204, 255, 0, 0.2)";
+          ctx.fillStyle = hoverRing;
           ctx.fill();
         }
 
-        // Node circle
         ctx.beginPath();
         ctx.arc(n.x, n.y, nodeRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isDark ? "#18181b" : "#f4f4f5";
+        ctx.fillStyle = nodeFill;
         ctx.fill();
 
         ctx.lineWidth = isHovered ? 2 : 1.5;
         ctx.strokeStyle = isHovered
-          ? "#ccff00"
-          : (GROUP_COLORS[n.group] || (isDark ? "#3f3f46" : "#e4e4e7"));
+          ? activeLineColor
+          : groupColors[n.group] || (isDark ? "#9a9893" : "#787774");
         ctx.stroke();
 
-        // Node label placed cleanly below node
         ctx.font = isHovered
           ? "600 10px var(--font-jetbrains-mono, monospace)"
           : isCompact
             ? "400 8.5px var(--font-jetbrains-mono, monospace)"
             : "400 9.5px var(--font-jetbrains-mono, monospace)";
-        ctx.fillStyle = isDark ? "#f4f4f5" : "#18181b";
+        ctx.fillStyle = labelColor;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
 
         const maxChars = isHovered ? 32 : isCompact ? 14 : 18;
         const displayLabel =
-          n.label.length > maxChars ? n.label.slice(0, maxChars - 1) + "…" : n.label;
+          n.label.length > maxChars
+            ? n.label.slice(0, maxChars - 1) + "…"
+            : n.label;
         ctx.fillText(displayLabel, n.x, n.y + nodeRadius + 4);
 
         ctx.restore();
@@ -355,7 +364,6 @@ export default function SkillMap() {
         // no-op
       }
 
-      // If clicked without dragging much, filter project list
       const rect = canvasRef.current?.getBoundingClientRect();
       if (rect) {
         const x = e.clientX - rect.left;
@@ -369,7 +377,8 @@ export default function SkillMap() {
 
   const goToProjects = useCallback((skill: string) => {
     const el = document.getElementById("projects");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     setTimeout(() => {
       window.dispatchEvent(new Event("focus-projects-search"));
       window.dispatchEvent(
@@ -391,13 +400,13 @@ export default function SkillMap() {
   return (
     <div
       ref={containerRef}
-      className="card-flat overflow-hidden p-5 sm:p-7 flex flex-col gap-5 border border-foreground/15 rounded-xl bg-card"
+      className="card-flat overflow-hidden p-5 sm:p-7 flex flex-col gap-5"
     >
       {/* Header controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[var(--accent-lime)]" />
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-foreground font-medium">
+          <Graph className="h-4 w-4 text-[var(--pastel-green-fg)]" />
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-foreground font-medium">
             Interactive Co-occurrence Network
           </span>
           <span className="text-[10px] text-muted-foreground hidden sm:inline">
@@ -407,28 +416,31 @@ export default function SkillMap() {
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-44">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+            <MagnifyingGlass className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search skill..."
-              className="w-full bg-secondary/60 border border-foreground/15 rounded-md pl-8 pr-2.5 py-1 text-xs font-mono placeholder:text-muted-foreground/60 focus:outline-none focus:border-foreground"
+              aria-label="Search skills"
+              className="w-full bg-secondary/60 border border-input rounded-lg pl-8 pr-2.5 py-1.5 text-xs font-mono placeholder:text-muted-foreground focus:border-foreground focus-visible:outline-offset-2"
             />
           </div>
         </div>
       </div>
 
-      {/* Group pills */}
+      {/* Group filters */}
       <div className="flex flex-wrap gap-1.5 text-xs">
         {groups.map((g) => (
           <button
             key={g.key}
+            type="button"
             onClick={() => setSelectedGroup(g.key)}
-            className={`px-2.5 py-1 rounded-md font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+            aria-pressed={selectedGroup === g.key}
+            className={`px-2.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-150 ${
               selectedGroup === g.key
                 ? "bg-foreground text-background font-semibold"
-                : "border border-foreground/15 text-muted-foreground hover:text-foreground hover:border-foreground/40"
+                : "border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40"
             }`}
           >
             {g.label}
@@ -436,8 +448,8 @@ export default function SkillMap() {
         ))}
       </div>
 
-      {/* Main Canvas */}
-      <div className="relative h-[420px] sm:h-[460px] w-full rounded-lg bg-secondary/30 overflow-hidden border border-foreground/10">
+      {/* Canvas */}
+      <div className="relative h-[420px] sm:h-[460px] w-full rounded-lg bg-secondary/30 overflow-hidden border border-border">
         <canvas
           ref={canvasRef}
           onPointerDown={handlePointerDown}
@@ -446,7 +458,7 @@ export default function SkillMap() {
           className="absolute inset-0 h-full w-full touch-none"
         />
 
-        <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-mono text-muted-foreground bg-background/80 backdrop-blur-sm px-2.5 py-1 rounded border border-foreground/10">
+        <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 text-[10px] font-mono text-muted-foreground bg-background/85 backdrop-blur-sm px-2.5 py-1 rounded-md border border-border">
           <span>Click node to filter projects</span>
           <span>·</span>
           <span>Drag to explore physics</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Globe, type LucideIcon } from "lucide-react";
+import { Globe, type Icon } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,8 +16,8 @@ type SimpleIconProps = {
   style?: CSSProperties;
   /** Accessible name. Leave undefined for decorative icons. */
   label?: string;
-  /** Lucide icon shown when the SVG cannot be loaded. */
-  fallback?: LucideIcon;
+  /** Phosphor icon shown when the SVG cannot be loaded. */
+  fallback?: Icon;
   /** Called when the SVG fails to load (for components that cycle logo candidates). */
   onError?: () => void;
 };
@@ -36,7 +36,7 @@ function probeIcon(src: string): Promise<boolean> {
 }
 
 /**
- * Monochrome brand mark painted with currentColor (CSS mask), with a Lucide
+ * Monochrome brand mark painted with currentColor (CSS mask), with a Phosphor
  * fallback when the CDN request fails so a broken icon is never shown.
  */
 export function SimpleIcon({
@@ -83,10 +83,13 @@ export function SimpleIcon({
     return (
       <span
         {...a11y}
-        className={cn("inline-flex shrink-0 items-center justify-center", className)}
+        className={cn(
+          "inline-flex shrink-0 items-center justify-center",
+          className,
+        )}
         style={style}
       >
-        <Fallback className="h-full w-full" strokeWidth={1.5} aria-hidden />
+        <Fallback className="h-full w-full" aria-hidden />
       </span>
     );
   }

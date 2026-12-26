@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export function ScrollToTop() {
@@ -23,22 +23,26 @@ export function ScrollToTop() {
   }, []);
 
   function scrollTop() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }
 
   return (
     <button
+      type="button"
       onClick={scrollTop}
       aria-label="Scroll to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       className={cn(
         "fixed bottom-5 right-5 z-[70] inline-flex h-11 w-11 items-center justify-center",
-        "rounded-full border border-foreground/15 bg-background/80 backdrop-blur-md text-foreground",
-        "shadow-[0_2px_24px_-8px_rgba(0,0,0,0.18)]",
-        "transition-all duration-300",
+        "rounded-lg border border-border bg-background/90 backdrop-blur-md text-foreground",
+        "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+        "transition-[opacity,transform] duration-200 ease-[var(--ease-out)]",
+        "hover:border-foreground/40 active:scale-[0.96]",
         visible
           ? "opacity-100 translate-y-0 pointer-events-auto"
-          : "opacity-0 translate-y-3 pointer-events-none",
-        "hover:bg-foreground hover:text-background hover:border-foreground",
+          : "opacity-0 translate-y-2 pointer-events-none",
       )}
     >
       <ArrowUp className="h-4 w-4" />

@@ -23,7 +23,7 @@ export const metadata = {
     absolute: "Pragadeeswaran K — Résumé | AI/ML Engineer",
   },
   description:
-    "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI. Computer vision, deep learning, reinforcement learning and efficient ML systems experience (CGPA 9.39/10).",
+    "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI. Experience, projects, skills and CGPA 9.39/10.",
   alternates: {
     canonical: "/resume",
     types: { "text/markdown": "/resume.md" },
@@ -47,7 +47,14 @@ export const metadata = {
     title: "Pragadeeswaran K — Résumé | AI/ML Engineer",
     description:
       "View or download the résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI.",
-    images: ["/resume/opengraph-image"],
+    images: [
+      {
+        url: "/resume/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Résumé preview — Pragadeeswaran K, AI/ML Engineer",
+      },
+    ],
   },
 } as const;
 
@@ -62,6 +69,7 @@ const resumeSchema = {
     "Detailed résumé of Pragadeeswaran K — AI/ML engineer building human-centered AI.",
   inLanguage: "en-US",
   isPartOf: { "@id": `${siteUrl}#website` },
+  breadcrumb: { "@id": `${siteUrl}/resume#breadcrumb` },
   about: {
     "@type": "Person",
     "@id": `${siteUrl}#person`,
@@ -86,6 +94,7 @@ const resumeSchema = {
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
+  "@id": `${siteUrl}/resume#breadcrumb`,
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
     {
@@ -114,10 +123,10 @@ export default function ResumePage() {
       <section
         id="resume-summary"
         aria-label="Static résumé summary"
-        className="site-container border-t border-foreground/10 pt-10 pb-36 sm:py-16 space-y-10"
+        className="site-container border-t border-border pt-10 pb-36 sm:py-16 space-y-10"
       >
         <noscript>
-          <div className="rounded-md border border-foreground/20 bg-secondary/40 p-4 text-sm">
+          <div className="rounded-lg border border-border bg-secondary/40 p-4 text-sm">
             <p>
               Interactive PDF rendering requires JavaScript. You can{" "}
               <a href="/resume.pdf" className="underline font-medium">
@@ -128,13 +137,13 @@ export default function ResumePage() {
           </div>
         </noscript>
 
-        <header className="space-y-3 border-b border-foreground/10 pb-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        <header className="space-y-3 border-b border-border pb-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             Curriculum Vitae · Plain-Text Summary
           </p>
-          <h2 className="font-display italic text-3xl sm:text-4xl">
+          <h1 className="font-display text-3xl sm:text-4xl">
             {profile.name} — {profile.role}
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
             {profile.summary}
           </p>

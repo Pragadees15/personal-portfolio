@@ -1,4 +1,5 @@
-import { honors, profile } from "@/data/resume";
+import { certifications, honors, profile } from "@/data/resume";
+import { faqs } from "@/data/faq";
 
 const PERSON_ID_FRAGMENT = "#person";
 
@@ -35,9 +36,9 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       "Pragadeeswaran K is an AI/ML engineer building human-centered AI — focused on computer vision, deep learning, reinforcement learning and efficient ML systems.",
     url: siteUrl,
     email: `mailto:${profile.email}`,
-    telephone: profile.phones.map((p) => p.number),
+    telephone: profile.phones[0]?.number,
     mainEntityOfPage: { "@id": `${siteUrl}#profile-page` },
-    image: avatarUrl,
+    image: avatarUrl || `${siteUrl}/avatar`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tiruvannamalai",
@@ -102,6 +103,18 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
           name: "SRMIST",
         },
       },
+      ...certifications.map((cert) => ({
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "certificate",
+        name: cert.title,
+        ...(cert.issuer
+          ? {
+              recognizedBy: { "@type": "Organization", name: cert.issuer },
+            }
+          : {}),
+        ...(cert.credentialId ? { identifier: cert.credentialId } : {}),
+        ...(cert.link ? { url: `${siteUrl}${cert.link}` } : {}),
+      })),
     ],
     nationality: { "@type": "Country", name: "India" },
   };
@@ -138,6 +151,24 @@ export function getWebsiteSchema(siteUrl: string) {
       },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function getFaqSchema(siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteUrl}#faq`,
+    url: `${siteUrl}/#faq`,
+    name: "Pragadeeswaran K — Frequently Asked Questions",
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${siteUrl}#website` },
+    about: { "@id": `${siteUrl}#person` },
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { Loader2, AlertCircle } from "lucide-react";
+import { CircleNotch, WarningCircle } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 type ReactPdfModule = typeof import("react-pdf");
@@ -266,21 +266,21 @@ export function PdfViewer({
     >
       {isLoading && !isErrored && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-secondary">
-          <Loader2 className="h-6 w-6 animate-spin text-foreground" />
+          <CircleNotch className="h-6 w-6 animate-spin text-foreground" />
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{loadingLabel}</p>
         </div>
       )}
 
       {isErrored && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6 text-center bg-secondary">
-          <AlertCircle className="h-7 w-7 text-foreground" />
+          <WarningCircle className="h-7 w-7 text-foreground" />
           <p className="text-sm text-muted-foreground">
             {moduleError || loadError || emptyLabel}
           </p>
           <button
             type="button"
             onClick={handleRetry}
-            className="btn-ghost-mono"
+            className="btn-secondary"
           >
             Try again
           </button>
@@ -319,7 +319,7 @@ export function PdfViewer({
                     width={renderWidth}
                     renderAnnotationLayer={false}
                     renderTextLayer={false}
-                    className="w-full drop-shadow-xl"
+                    className="w-full shadow-[0_2px_12px_rgba(0,0,0,0.08)]"
                     onRenderSuccess={idx === 0 ? handlePageRenderSuccess : undefined}
                     onLoadSuccess={idx === 0 ? handlePageLoadSuccess : undefined}
                   />
@@ -331,7 +331,7 @@ export function PdfViewer({
                 width={renderWidth}
                 renderAnnotationLayer={false}
                 renderTextLayer={false}
-                className="w-full drop-shadow-xl"
+                className="w-full shadow-[0_2px_12px_rgba(0,0,0,0.08)]"
                 onRenderSuccess={handlePageRenderSuccess}
                 onLoadSuccess={handlePageLoadSuccess}
               />

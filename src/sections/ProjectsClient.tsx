@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import {
+  ArrowSquareOut,
   ArrowUpRight,
   Cpu,
-  ExternalLink,
-  Github,
-  Layers,
-  Search,
+  GithubLogo,
+  MagnifyingGlass,
+  Stack,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import {
   useEffect,
   useMemo,
@@ -53,7 +53,7 @@ function ProjectImage({
   if (!src || errored) {
     return (
       <div className="grid h-full w-full place-items-center bg-secondary">
-        <Layers className="h-10 w-10 text-muted-foreground/30" />
+        <Stack className="h-9 w-9 text-muted-foreground/35" />
       </div>
     );
   }
@@ -66,7 +66,7 @@ function ProjectImage({
     <div className="relative h-full w-full bg-secondary">
       {!loaded && (
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 animate-image-shimmer bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
+          <div className="absolute inset-0 animate-image-shimmer bg-gradient-to-r from-transparent via-foreground/5 to-transparent" />
         </div>
       )}
       <Image
@@ -75,9 +75,8 @@ function ProjectImage({
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         className={cn(
-          "object-contain transition-opacity duration-500",
+          "object-contain transition-opacity duration-300",
           loaded ? "opacity-100" : "opacity-0",
-          "grayscale-[0.15] group-hover:grayscale-0",
           isGithubOg && "dark:brightness-[0.94] dark:contrast-[1.03]",
         )}
         onLoad={() => setLoaded(true)}
@@ -90,7 +89,11 @@ function ProjectImage({
 }
 
 function getRemoteProjectImage(project: AnyProject): string | undefined {
-  if (project.image && typeof project.image === "string" && project.image.trim()) {
+  if (
+    project.image &&
+    typeof project.image === "string" &&
+    project.image.trim()
+  ) {
     return project.image;
   }
   const candidateUrl = (project.repo || project.homepage || project.demo) as
@@ -238,6 +241,13 @@ export default function ProjectsClient({
     };
   }, []);
 
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (!q) return;
+    const id = requestAnimationFrame(() => setQuery(q));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   const handleCardMouseMove = (e: ReactMouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
@@ -246,35 +256,43 @@ export default function ProjectsClient({
 
   return (
     <>
-      {/* Filter bar — flat, editorial */}
-      <div className="mb-12 flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-y border-foreground/10 py-4">
+      {/* Filter bar */}
+      <div data-reveal className="mb-10 flex flex-col gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-y border-border py-3.5">
           <div className="flex flex-1 items-center gap-3">
-            <Search className="h-4 w-4 text-muted-foreground shrink-0" />
+            <MagnifyingGlass className="h-4 w-4 text-muted-foreground shrink-0" />
             <input
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter projects (e.g. python, react native, pytorch)"
+              placeholder="Filter projects..."
+              title="Filter by language, framework or keyword (e.g. python, react native, pytorch)"
+              aria-label="Filter projects"
               id="projects-search"
               name="projects-search"
-              className="flex-1 bg-transparent text-base sm:text-sm outline-none text-foreground placeholder-muted-foreground/60"
+              className="flex-1 bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
             />
             {query && (
-              <button onClick={() => setQuery("")} aria-label="Clear search">
-                <X className="h-4 w-4 text-muted-foreground hover:text-foreground" />
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X className="h-4 w-4" />
               </button>
             )}
           </div>
           <div className="flex items-center gap-2 text-xs">
             <button
+              type="button"
               onClick={() => setSortAsc(!sortAsc)}
-              className="font-mono uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground transition"
+              className="font-mono uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors"
             >
               Sort {sortAsc ? "A → Z" : "Z → A"}
             </button>
             <span className="text-muted-foreground/40">·</span>
-            <span className="font-mono text-muted-foreground tabular-nums">
+            <span aria-live="polite" className="font-mono text-muted-foreground tabular-nums">
               {String(filtered.length).padStart(2, "0")} results
             </span>
           </div>
@@ -287,12 +305,14 @@ export default function ProjectsClient({
               return (
                 <button
                   key={tag}
+                  type="button"
                   onClick={() => toggleTag(tag)}
+                  aria-pressed={active}
                   className={cn(
-                    "chip-mono transition-colors",
+                    "chip-mono transition-colors duration-150",
                     active
                       ? "bg-foreground text-background border-foreground"
-                      : "hover:border-foreground/40",
+                      : "hover:border-foreground/40 hover:text-foreground",
                   )}
                 >
                   {tag}
@@ -301,6 +321,7 @@ export default function ProjectsClient({
             })}
             {selectedTags.length > 0 && (
               <button
+                type="button"
                 onClick={() => setSelectedTags([])}
                 className="chip-mono text-foreground border-foreground/30 hover:border-foreground"
               >
@@ -313,13 +334,14 @@ export default function ProjectsClient({
 
       <div
         className={cn(
-          "grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-10",
+          "grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10",
           columns === 3 ? "lg:grid-cols-3" : "xl:grid-cols-4",
         )}
       >
         {filtered.map((project, i) => {
           const href = project.repo || project.homepage || project.demo;
-          const projectName = project.title ?? project.repoName ?? href ?? "Untitled project";
+          const projectName =
+            project.title ?? project.repoName ?? href ?? "Untitled project";
           const linkType =
             project.repo && href === project.repo
               ? "github"
@@ -333,7 +355,7 @@ export default function ProjectsClient({
                 target: "_blank",
                 rel: "noopener noreferrer",
                 "aria-label":
-                  (project.title ?? project.repoName)
+                  project.title ?? project.repoName
                     ? `Open project ${project.title ?? project.repoName}`
                     : "Open project",
                 onClick: () =>
@@ -353,52 +375,55 @@ export default function ProjectsClient({
           return (
             <CardRoot
               key={(project.title ?? i) + "-card"}
+              data-reveal
+              style={{ "--index": i % 4 } as React.CSSProperties}
               onMouseMove={handleCardMouseMove}
               className={cn(
-                "group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+                "group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background",
               )}
               {...cardProps}
             >
               {/* Image */}
-              <div className="relative aspect-[2/1] overflow-hidden rounded-md border border-foreground/10 bg-white dark:bg-zinc-900">
-                <ProjectImage
-                  src={project.image}
-                  alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
-                  loading={eagerAboveFold || eagerImages ? "eager" : "lazy"}
-                />
+              <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-border bg-white dark:bg-[#151514] transition-[border-color,box-shadow] duration-200 group-hover:border-foreground/25 group-hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+                <div className="absolute inset-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                  <ProjectImage
+                    src={project.image}
+                    alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
+                    loading={
+                      eagerAboveFold || eagerImages ? "eager" : "lazy"
+                    }
+                  />
+                </div>
 
-                {/* Hover overlay — minimal CTA badge */}
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-gradient-to-t from-black/60 to-transparent">
-                  <div className="flex items-center gap-1.5">
-                    {project.repo && (
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-background text-foreground">
-                        <Github className="h-3 w-3" />
-                      </span>
-                    )}
-                    {(project.demo || project.homepage) && (
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-background text-foreground">
-                        <ExternalLink className="h-3 w-3" />
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/90">
-                    Open
-                  </span>
+                {/* Minimal link affordance */}
+                <div className="absolute right-3 top-3 flex items-center gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  {project.repo && (
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground">
+                      <GithubLogo className="h-3.5 w-3.5" />
+                    </span>
+                  )}
+                  {(project.demo || project.homepage) && (
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground">
+                      <ArrowSquareOut className="h-3.5 w-3.5" />
+                    </span>
+                  )}
                 </div>
               </div>
 
               {/* Caption */}
               <div className="mt-4 flex items-start gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground tabular-nums pt-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums pt-1.5">
                   {numeral}
                 </span>
                 <div className="flex-1 min-w-0">
                   <header className="flex items-start justify-between gap-2">
-                    <p className="font-display italic text-lg sm:text-xl leading-tight truncate">
-                      {project.title ?? project.repoName}
-                    </p>
+                    <h3 className="font-display text-xl sm:text-[1.375rem] leading-tight truncate">
+                      <span className="italic">
+                        {project.title ?? project.repoName}
+                      </span>
+                    </h3>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                      className="h-4 w-4 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
                       aria-hidden
                     />
                   </header>
@@ -426,12 +451,12 @@ export default function ProjectsClient({
 
                   {project.title && ARCH_PIPELINES[project.title] && (
                     <div
-                      className="mt-3.5 pt-2 border-t border-foreground/10 flex items-start gap-1.5 text-[10px] font-mono text-muted-foreground leading-relaxed"
-                      title={`ML Pipeline: ${ARCH_PIPELINES[project.title].join(" ➔ ")}`}
+                      className="mt-3.5 pt-2.5 border-t border-border flex items-start gap-1.5 text-[10px] font-mono text-muted-foreground leading-relaxed"
+                      title={`ML Pipeline: ${ARCH_PIPELINES[project.title].join(" → ")}`}
                     >
-                      <Cpu className="h-3 w-3 text-[var(--accent-lime-ink)] dark:text-[var(--accent-lime)] shrink-0 mt-0.5" />
+                      <Cpu className="h-3 w-3 text-[var(--pastel-green-fg)] shrink-0 mt-0.5" />
                       <span>
-                        {ARCH_PIPELINES[project.title].join(" ➔ ")}
+                        {ARCH_PIPELINES[project.title].join(" → ")}
                       </span>
                     </div>
                   )}
@@ -446,11 +471,12 @@ export default function ProjectsClient({
         <div className="py-20 text-center">
           <p className="text-muted-foreground">No projects found.</p>
           <button
+            type="button"
             onClick={() => {
               setQuery("");
               setSelectedTags([]);
             }}
-            className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.14em]"
+            className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.12em]"
           >
             Reset Filters
           </button>

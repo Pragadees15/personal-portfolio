@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ className }: { className?: string }) {
@@ -18,13 +18,15 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <button
+      type="button"
       aria-label="Toggle theme"
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       disabled={!mounted}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "relative inline-flex h-9 w-9 items-center justify-center rounded-full",
-        "border border-foreground/15 bg-background text-foreground transition",
-        "hover:border-foreground/40 disabled:opacity-60 disabled:cursor-not-allowed",
+        "relative inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg",
+        "border border-border bg-card text-foreground transition-colors duration-150",
+        "hover:border-foreground/40 active:scale-[0.96] disabled:opacity-60 disabled:cursor-not-allowed",
         className,
       )}
     >

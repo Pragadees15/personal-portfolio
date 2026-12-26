@@ -1,9 +1,7 @@
 "use client";
 
 import { Children, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
-
-import { cn } from "@/lib/utils";
+import { Minus, Plus } from "@phosphor-icons/react";
 
 type ShowMoreProps = {
   /** Number of grid items shown before the visitor expands the list. */
@@ -15,7 +13,7 @@ type ShowMoreProps = {
 
 /**
  * Shows the first `initial` grid items and folds the rest behind a
- * "Show all" button. Must be placed inside a CSS grid: the button row
+ * minimal + / − toggle. Must be placed inside a CSS grid: the button row
  * spans the full grid width.
  */
 export function ShowMore({ initial, noun, children }: ShowMoreProps) {
@@ -28,20 +26,18 @@ export function ShowMore({ initial, noun, children }: ShowMoreProps) {
   return (
     <>
       {expanded ? items : items.slice(0, initial)}
-      <div className="col-span-full flex justify-center pt-2">
+      <div className="col-span-full flex justify-center pt-4">
         <button
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
-          className="btn-ghost-mono justify-center"
+          className="inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-150 hover:border-foreground hover:text-foreground active:scale-[0.98]"
         >
-          <ChevronDown
-            aria-hidden
-            className={cn(
-              "h-3.5 w-3.5 transition-transform",
-              expanded && "rotate-180",
-            )}
-          />
+          {expanded ? (
+            <Minus aria-hidden className="h-3.5 w-3.5" />
+          ) : (
+            <Plus aria-hidden className="h-3.5 w-3.5" />
+          )}
           {expanded ? `Show fewer ${noun}` : `Show all ${items.length} ${noun}`}
         </button>
       </div>

@@ -1,13 +1,16 @@
 {
+  "id": "/",
   "name": "Pragadeeswaran K — AI/ML Engineer Portfolio",
   "short_name": "Pragadeeswaran",
   "description": "Editorial portfolio of AI/ML engineering, computer vision, and open-source work.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAFAF7",
-  "theme_color": "#0B0B0A",
+  "background_color": "#FBFBFA",
+  "theme_color": "#0E0E0D",
   "icons": [
     {
       "src": "/avatar?size=192",
@@ -17,7 +20,7 @@
     },
     {
       "src": "/avatar?size=512",
-      "sizes": "460x460",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
@@ -25,7 +28,7 @@
       "src": "/apple-icon?v=1",
       "sizes": "180x180",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }

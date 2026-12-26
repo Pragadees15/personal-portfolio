@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  AlertCircle,
-  Award,
-  CheckCircle2,
-  ExternalLink,
+  ArrowSquareOut,
+  CheckCircle,
   FileText,
-  Search,
+  MagnifyingGlass,
+  Medal,
+  WarningCircle,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 
 import { certifications } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -21,7 +21,14 @@ import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
 
 type Category = "All" | "AWS" | "Oracle" | "NPTEL" | "Hackathon" | "Other";
-const CATEGORIES: Category[] = ["All", "AWS", "Oracle", "NPTEL", "Hackathon", "Other"];
+const CATEGORIES: Category[] = [
+  "All",
+  "AWS",
+  "Oracle",
+  "NPTEL",
+  "Hackathon",
+  "Other",
+];
 
 export function Certifications() {
   const [activeCategory, setActiveCategory] = useState<Category>("All");
@@ -43,24 +50,18 @@ export function Certifications() {
   ):
     | { kind: "mask"; src: string }
     | { kind: "plate"; src: string }
-    | { kind: "icon"; icon: typeof Award } => {
+    | { kind: "icon"; icon: typeof Medal } => {
     switch (category) {
       case "AWS":
-        return {
-          kind: "mask",
-          src: simpleIcon("amazonaws"),
-        };
+        return { kind: "mask", src: simpleIcon("amazonaws") };
       case "Oracle":
-        return {
-          kind: "mask",
-          src: simpleIcon("oracle"),
-        };
+        return { kind: "mask", src: simpleIcon("oracle") };
       case "NPTEL":
         return { kind: "plate", src: "/logos/nptel.jpeg" };
       case "Hackathon":
         return { kind: "plate", src: "/logos/SRM.png" };
       default:
-        return { kind: "icon", icon: Award };
+        return { kind: "icon", icon: Medal };
     }
   };
 
@@ -79,7 +80,6 @@ export function Certifications() {
       });
   }, [activeCategory, searchQuery]);
 
-  // Fold only the default "All" view: an active search or filter shows every match.
   const isFiltering = activeCategory !== "All" || searchQuery.trim() !== "";
 
   const navigableIndices = useMemo(
@@ -105,7 +105,11 @@ export function Certifications() {
   };
 
   const scrollToViewer = useCallback(() => {
-    viewerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    viewerRef.current?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
   }, []);
 
   useEffect(() => {
@@ -124,33 +128,36 @@ export function Certifications() {
   );
 
   return (
-    <section
-      id="certifications"
-      className="site-container scroll-mt-24"
-    >
+    <section id="certifications" className="site-container scroll-mt-24">
       <SectionHeading number="07" subtitle="Credentials — Verified skills">
         Things I&apos;ve <em className="italic">studied</em>
         {" & passed."}
       </SectionHeading>
 
       {/* Controls */}
-      <div className="mb-10 flex flex-col gap-5 border-y border-foreground/10 py-4">
+      <div
+        data-reveal
+        className="mb-10 flex flex-col gap-4 border-y border-border py-4"
+      >
         <div className="flex items-center gap-3">
-          <Search className="h-4 w-4 text-muted-foreground shrink-0" />
+          <MagnifyingGlass className="h-4 w-4 text-muted-foreground shrink-0" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search certifications…"
+            aria-label="Search certifications"
             id="certifications-search"
             name="certifications-search"
-            className="flex-1 bg-transparent text-base sm:text-sm outline-none text-foreground placeholder-muted-foreground/60"
+            className="flex-1 bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Clear search"
+              className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              <X className="h-4 w-4 text-muted-foreground hover:text-foreground" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
@@ -160,12 +167,14 @@ export function Certifications() {
             return (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
+                aria-pressed={active}
                 className={cn(
-                  "chip-mono transition-colors",
+                  "chip-mono transition-colors duration-150",
                   active
                     ? "bg-foreground text-background border-foreground"
-                    : "hover:border-foreground/40",
+                    : "hover:border-foreground/40 hover:text-foreground",
                 )}
               >
                 {cat}
@@ -187,29 +196,31 @@ export function Certifications() {
             return (
               <article
                 key={cert.title}
+                data-reveal
+                style={{ "--index": i % 3 } as React.CSSProperties}
                 onClick={() => handleCardClick(i, hasLink)}
                 className={cn(
-                  "card-flat hover-lift p-6 flex flex-col gap-5 group min-h-[200px]",
+                  "card-flat hover-lift p-6 flex flex-col gap-5 group min-h-[210px]",
                   hasLink ? "cursor-pointer" : "cursor-default",
                 )}
               >
                 <header className="flex items-start justify-between gap-4">
                   {logoInfo.kind === "icon" ? (
-                    <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden p-2">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-secondary/50 overflow-hidden">
                       <logoInfo.icon className="h-5 w-5 text-foreground" />
                     </div>
                   ) : logoInfo.kind === "mask" ? (
-                    <div className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-background overflow-hidden">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card overflow-hidden">
                       <SimpleIcon
                         src={logoInfo.src}
                         label={cert.category}
-                        fallback={Award}
+                        fallback={Medal}
                         className="text-foreground"
                         style={{ width: 22, height: 22 }}
                       />
                     </div>
                   ) : (
-                    <div className="logo-plate flex h-11 w-11 items-center justify-center rounded-md overflow-hidden p-1.5">
+                    <div className="logo-plate flex h-11 w-11 items-center justify-center rounded-lg overflow-hidden p-1.5">
                       <div className="relative h-full w-full">
                         <Image
                           src={logoInfo.src}
@@ -224,18 +235,18 @@ export function Certifications() {
                   )}
                   {hasLink ? (
                     cert.expired ? (
-                      <span className="chip-mono">
-                        <AlertCircle className="h-3 w-3" />
+                      <span className="chip-red">
+                        <WarningCircle className="h-3 w-3" />
                         Expired
                       </span>
                     ) : (
-                      <span className="chip-mono">
-                        <CheckCircle2 className="h-3 w-3" />
+                      <span className="chip-accent">
+                        <CheckCircle className="h-3 w-3" />
                         Verified
                       </span>
                     )
                   ) : (
-                    <span className="chip-mono opacity-60">
+                    <span className="chip-mono">
                       <FileText className="h-3 w-3" />
                       No PDF
                     </span>
@@ -243,16 +254,16 @@ export function Certifications() {
                 </header>
 
                 <div className="flex-1">
-                  <p className="font-display text-xl leading-tight">
+                  <h3 className="font-display text-xl leading-tight">
                     <span className="italic">{cert.title}</span>
-                  </p>
+                  </h3>
                   {cert.issuer && (
                     <p className="mt-2 text-sm text-muted-foreground">
                       {cert.issuer}
                     </p>
                   )}
                   {(cert.issued || cert.expires) && (
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
                       {[
                         cert.issued ? `Issued ${cert.issued}` : null,
                         cert.expires
@@ -269,16 +280,25 @@ export function Certifications() {
                   )}
                 </div>
 
-                <footer className="mt-auto flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
-                  <span className="min-w-0 break-all font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
+                <footer className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+                  <span className="min-w-0 break-all font-mono text-[10px] tracking-[0.08em] text-muted-foreground">
                     {cert.credentialId
                       ? `${cert.credentialVia ?? "ID"} — ${cert.credentialId}`
                       : null}
                   </span>
                   {hasLink ? (
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
-                      View <ExternalLink className="h-3 w-3" />
-                    </span>
+                    <button
+                      type="button"
+                      aria-expanded={openIndex === i}
+                      aria-label={`View ${cert.title} certificate`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCardClick(i, hasLink);
+                      }}
+                      className="font-mono text-[11px] uppercase tracking-[0.1em] text-foreground inline-flex items-center gap-1.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      View <ArrowSquareOut className="h-3 w-3" />
+                    </button>
                   ) : null}
                 </footer>
               </article>
@@ -294,7 +314,7 @@ export function Certifications() {
                 setSearchQuery("");
                 setActiveCategory("All");
               }}
-              className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.14em]"
+              className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.12em]"
             >
               Reset Filters
             </button>
@@ -303,28 +323,27 @@ export function Certifications() {
       </div>
 
       {/* Inline viewer */}
-      {openIndex !== null &&
-        filteredCertifications[openIndex]?.link && (
-          <div
-            ref={viewerRef}
-            className="mt-12 overflow-hidden rounded-md border border-foreground/15 bg-background scroll-mt-32"
-            style={{
-              height: "calc(100vh - 200px)",
-              minHeight: "400px",
-              maxHeight: "900px",
-            }}
-          >
-            <CertificationViewer
-              pdfUrl={filteredCertifications[openIndex].link!}
-              title={filteredCertifications[openIndex].title}
-              currentIndex={currentNavIndex}
-              totalCount={navigableIndices.length}
-              onPrevious={handlePrevious}
-              onNext={handleNext}
-              onClose={() => setOpenIndex(null)}
-            />
-          </div>
-        )}
+      {openIndex !== null && filteredCertifications[openIndex]?.link && (
+        <div
+          ref={viewerRef}
+          className="mt-12 overflow-hidden rounded-xl border border-border bg-background scroll-mt-32"
+          style={{
+            height: "calc(100vh - 200px)",
+            minHeight: "400px",
+            maxHeight: "900px",
+          }}
+        >
+          <CertificationViewer
+            pdfUrl={filteredCertifications[openIndex].link!}
+            title={filteredCertifications[openIndex].title}
+            currentIndex={currentNavIndex}
+            totalCount={navigableIndices.length}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+            onClose={() => setOpenIndex(null)}
+          />
+        </div>
+      )}
     </section>
   );
 }

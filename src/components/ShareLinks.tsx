@@ -1,16 +1,11 @@
 "use client";
 
 import { useCallback, useState, useSyncExternalStore } from "react";
-import { Check, Copy, Mail } from "lucide-react";
+import { Check, Copy, Envelope } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
 
 type ShareLinksProps = {
-  /**
-   * Default URL/title to share. Both are also resolved at runtime from the
-   * actual document so the share works even when the site is mounted under a
-   * different host (preview deploys, custom domains, etc).
-   */
   url?: string;
   title?: string;
   description?: string;
@@ -79,7 +74,7 @@ export function ShareLinks({
       <meta itemProp="name" content={resolved.title} />
 
       <span className="section-label" id="share-label">
-        / Share this page
+        Share this page
       </span>
 
       <div
@@ -93,23 +88,26 @@ export function ShareLinks({
           aria-label="Copy link to this page"
           title={copied ? "Link copied" : "Copy link"}
           className={cn(
-            "inline-flex h-9 items-center gap-2 rounded-full border px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
+            "inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-150 active:scale-[0.98]",
             copied
-              ? "border-[var(--accent-lime)] text-[var(--accent-lime-ink)]"
-              : "border-foreground/15 text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+              ? "border-transparent bg-[var(--pastel-green-bg)] text-[var(--pastel-green-fg)]"
+              : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",
           )}
         >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          <span>{copied ? "Copied" : "Copy link"}</span>
+          {copied ? (
+            <Check className="h-3.5 w-3.5" />
+          ) : (
+            <Copy className="h-3.5 w-3.5" />
+          )}
+          <span aria-live="polite">{copied ? "Copied" : "Copy link"}</span>
         </button>
 
         <a
           href={emailHref}
-          aria-label="Share via Email — Pragadeeswaran K portfolio"
           title="Share via Email"
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-foreground/15 px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:text-foreground"
+          className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:text-foreground active:scale-[0.98]"
         >
-          <Mail className="h-3.5 w-3.5" />
+          <Envelope className="h-3.5 w-3.5" />
           <span>Email</span>
         </a>
       </div>

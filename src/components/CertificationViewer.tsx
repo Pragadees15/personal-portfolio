@@ -2,16 +2,16 @@
 
 import { useState, useEffect, useRef } from "react";
 import {
-  Maximize2,
-  Minimize2,
-  Download,
-  ExternalLink,
-  ChevronLeft,
-  ChevronRight,
+  ArrowSquareOut,
+  CaretLeft,
+  CaretRight,
+  CornersIn,
+  CornersOut,
+  DownloadSimple,
+  MagnifyingGlassMinus,
+  MagnifyingGlassPlus,
   X,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { PdfViewer } from "@/components/PdfViewer";
 
 type CertificationViewerProps = {
@@ -93,9 +93,9 @@ export function CertificationViewer({
   };
 
   const buttonClass =
-    "inline-flex items-center justify-center gap-1.5 rounded-md border border-foreground/15 bg-background px-3 py-2 text-xs font-mono uppercase tracking-[0.12em] text-foreground transition hover:border-foreground hover:bg-foreground hover:text-background focus:outline-none focus:ring-2 focus:ring-foreground/30 disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-mono uppercase tracking-[0.08em] text-foreground transition-colors duration-150 hover:border-foreground/40 hover:bg-secondary active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-40 disabled:cursor-not-allowed";
   const compactButtonClass =
-    "inline-flex items-center justify-center rounded-sm border border-foreground/15 bg-background p-1.5 text-xs text-foreground transition hover:border-foreground hover:bg-foreground hover:text-background focus:outline-none focus:ring-2 focus:ring-foreground/30 disabled:opacity-40";
+    "inline-flex items-center justify-center rounded-lg border border-border bg-card p-1.5 text-xs text-foreground transition-colors duration-150 hover:border-foreground/40 hover:bg-secondary active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-40";
 
   const MIN_ZOOM = 0.7;
   const MAX_ZOOM = 2;
@@ -109,7 +109,7 @@ export function CertificationViewer({
   return (
     <div ref={containerRef} className="flex flex-col h-full w-full">
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-1 sm:gap-2 p-1.5 sm:p-3 border-b border-foreground/15 bg-background flex-shrink-0">
+      <div className="flex items-center justify-between gap-1 sm:gap-2 p-1.5 sm:p-3 border-b border-border bg-background flex-shrink-0">
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <div className="hidden sm:block min-w-0 mr-2">
             <h3 className="font-display italic text-base text-foreground truncate">{title}</h3>
@@ -121,7 +121,7 @@ export function CertificationViewer({
             className={buttonClass}
             aria-label="Previous certificate"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <CaretLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Prev</span>
           </button>
           <button
@@ -131,28 +131,28 @@ export function CertificationViewer({
             aria-label="Next certificate"
           >
             <span className="hidden sm:inline">Next</span>
-            <ChevronRight className="h-4 w-4" />
+            <CaretRight className="h-4 w-4" />
           </button>
         </div>
 
         {/* Right side controls */}
         <div className="flex items-center gap-2">
           {/* Certificate counter */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md border border-foreground/15 bg-secondary font-mono text-xs uppercase tracking-[0.14em] text-foreground tabular-nums">
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md border border-border bg-secondary font-mono text-xs uppercase tracking-[0.14em] text-foreground tabular-nums">
             <span>{String(currentIndex + 1).padStart(2, "0")}</span>
             <span className="text-muted-foreground">/</span>
             <span>{String(totalCount).padStart(2, "0")}</span>
           </div>
 
           {hasMultiplePages && (
-            <div className="hidden sm:flex items-center gap-1 rounded-md border border-foreground/15 bg-background px-2.5 py-1.5 text-xs font-mono text-foreground">
+            <div className="hidden sm:flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-mono text-foreground">
               <button
                 onClick={() => setPageNumber((prev) => Math.max(1, prev - 1))}
                 disabled={pageNumber === 1}
                 className={compactButtonClass}
                 aria-label="Previous page"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <CaretLeft className="h-3.5 w-3.5" />
               </button>
               <span className="px-1.5">
                 Page {pageNumber} / {numPages}
@@ -163,19 +163,19 @@ export function CertificationViewer({
                 className={compactButtonClass}
                 aria-label="Next page"
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <CaretRight className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
 
-          <div className="hidden sm:flex items-center gap-1 rounded-md border border-foreground/15 bg-background px-2.5 py-1.5 text-xs font-mono text-foreground">
+          <div className="hidden sm:flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-mono text-foreground">
             <button
               onClick={() => setZoom((prev) => Math.max(MIN_ZOOM, parseFloat((prev - ZOOM_STEP).toFixed(2))))}
               disabled={!canZoomOut}
               className={compactButtonClass}
               aria-label="Zoom out"
             >
-              <ZoomOut className="h-3.5 w-3.5" />
+              <MagnifyingGlassMinus className="h-3.5 w-3.5" />
             </button>
             <span className="px-1.5 min-w-[3.5rem] text-center">{zoomDisplay}%</span>
             <button
@@ -184,13 +184,13 @@ export function CertificationViewer({
               className={compactButtonClass}
               aria-label="Zoom in"
             >
-              <ZoomIn className="h-3.5 w-3.5" />
+              <MagnifyingGlassPlus className="h-3.5 w-3.5" />
             </button>
           </div>
 
           {/* Fullscreen */}
           <button onClick={toggleFullscreen} className={buttonClass} aria-label="Toggle fullscreen">
-            {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            {isFullscreen ? <CornersIn className="h-4 w-4" /> : <CornersOut className="h-4 w-4" />}
           </button>
 
           {/* External link */}
@@ -201,7 +201,7 @@ export function CertificationViewer({
             className={buttonClass}
             aria-label="Open in new tab"
           >
-            <ExternalLink className="h-4 w-4" />
+            <ArrowSquareOut className="h-4 w-4" />
           </a>
 
           {/* Download */}
@@ -211,7 +211,7 @@ export function CertificationViewer({
             className={buttonClass}
             aria-label="Download PDF"
           >
-            <Download className="h-4 w-4" />
+            <DownloadSimple className="h-4 w-4" />
           </a>
 
           {/* Close button */}
@@ -225,7 +225,7 @@ export function CertificationViewer({
         </div>
       </div>
 
-      <div className="relative flex-1 overflow-hidden bg-secondary min-h-0 flex items-center justify-center">
+      <div className="relative flex-1 overflow-hidden bg-secondary/60 min-h-0 flex items-center justify-center">
         <PdfViewer
           file={pdfUrl}
           pageNumber={pageNumber}
@@ -241,7 +241,7 @@ export function CertificationViewer({
       </div>
 
       {/* Mobile action buttons */}
-      <div className="block sm:hidden p-2 border-t border-foreground/15 bg-background flex-shrink-0">
+      <div className="block sm:hidden p-2 border-t border-border bg-background flex-shrink-0">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground tabular-nums">
             {String(currentIndex + 1).padStart(2, "0")} / {String(totalCount).padStart(2, "0")}
@@ -251,29 +251,29 @@ export function CertificationViewer({
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-lime flex-1 justify-center"
+              className="btn-primary flex-1"
             >
-              <ExternalLink className="h-4 w-4" />
+              <ArrowSquareOut className="h-4 w-4" />
               Open
             </a>
             <a
               href={pdfUrl}
               download
-              className="btn-ghost-mono flex-1 justify-center"
+              className="btn-secondary flex-1"
             >
-              <Download className="h-4 w-4" />
+              <DownloadSimple className="h-4 w-4" />
               Download
             </a>
           </div>
 
           {hasMultiplePages && (
-            <div className="flex items-center justify-between gap-2 rounded-md border border-foreground/15 bg-background px-3 py-2 font-mono text-xs text-foreground">
+            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
               <button
                 onClick={() => setPageNumber((prev) => Math.max(1, prev - 1))}
                 disabled={pageNumber === 1}
                 className={compactButtonClass}
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <CaretLeft className="h-3.5 w-3.5" />
               </button>
               <span>
                 Page {pageNumber} / {numPages}
@@ -283,18 +283,18 @@ export function CertificationViewer({
                 disabled={pageNumber === numPages}
                 className={compactButtonClass}
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <CaretRight className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-2 rounded-md border border-foreground/15 bg-background px-3 py-2 font-mono text-xs text-foreground">
+          <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
             <button
               onClick={() => setZoom((prev) => Math.max(MIN_ZOOM, parseFloat((prev - ZOOM_STEP).toFixed(2))))}
               disabled={!canZoomOut}
               className={compactButtonClass}
             >
-              <ZoomOut className="h-3.5 w-3.5" />
+              <MagnifyingGlassMinus className="h-3.5 w-3.5" />
             </button>
             <span className="min-w-[3.5rem] text-center">{zoomDisplay}%</span>
             <button
@@ -302,7 +302,7 @@ export function CertificationViewer({
               disabled={!canZoomIn}
               className={compactButtonClass}
             >
-              <ZoomIn className="h-3.5 w-3.5" />
+              <MagnifyingGlassPlus className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

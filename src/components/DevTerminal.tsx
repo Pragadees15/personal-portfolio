@@ -2,28 +2,27 @@
 
 import { useEffect, useRef, useState, ReactNode } from "react";
 import {
-  Terminal as TerminalIcon,
-  Maximize2,
-  Minimize2,
-  ChevronRight,
+  CaretRight,
+  CodeBlock,
   Command,
-  Github,
-  Linkedin,
-  Mail,
+  CornersIn,
+  CornersOut,
   Cpu,
-  Code2,
-  Sparkles,
-  Send,
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+  Envelope,
+  GithubLogo,
+  LinkedinLogo,
+  PaperPlaneTilt,
+  Sparkle,
+  TerminalWindow,
+} from "@phosphor-icons/react";
 import { trackSocialLinkClick } from "@/lib/analytics";
 
 const COMMANDS = {
   help: { desc: "List available commands", icon: <Command size={14} /> },
   whoami: { desc: "Display user profile", icon: <Cpu size={14} /> },
-  projects: { desc: "View portfolio projects", icon: <Code2 size={14} /> },
-  contact: { desc: "Get contact info", icon: <Mail size={14} /> },
-  clear: { desc: "Clear terminal history", icon: <Sparkles size={14} /> },
+  projects: { desc: "View portfolio projects", icon: <CodeBlock size={14} /> },
+  contact: { desc: "Get contact info", icon: <Envelope size={14} /> },
+  clear: { desc: "Clear terminal history", icon: <Sparkle size={14} /> },
 };
 
 type Entry = {
@@ -33,55 +32,23 @@ type Entry = {
   timestamp: Date;
 };
 
-const BootSequence = ({ onComplete }: { onComplete: () => void }) => {
-  const [step, setStep] = useState(0);
-  const steps = [
-    "Initializing kernel...",
-    "Loading modules...",
-    "Verifying integrity...",
-    "Mounting file system...",
-    "Starting shell..."
-  ];
-
-  useEffect(() => {
-    if (step >= steps.length) {
-      onComplete();
-      return;
-    }
-    const timer = setTimeout(() => setStep(s => s + 1), 150);
-    return () => clearTimeout(timer);
-  }, [step, steps.length, onComplete]);
-
-  return (
-    <div className="space-y-1 font-mono text-xs sm:text-sm text-zinc-500">
-      {steps.slice(0, step + 1).map((msg, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-2"
-        >
-          <span className="text-emerald-500">✓</span> {msg}
-        </motion.div>
-      ))}
-    </div>
-  );
-};
-
 function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
   const tokens = text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g).filter(Boolean);
   return tokens.map((token, index) => {
     const key = `${keyPrefix}-${index}`;
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       return (
-        <strong key={key} className="font-semibold text-zinc-100">
+        <strong key={key} className="font-semibold text-foreground">
           {token.slice(2, -2)}
         </strong>
       );
     }
     if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
       return (
-        <code key={key} className="rounded bg-white/10 px-1 py-0.5 text-emerald-300">
+        <code
+          key={key}
+          className="rounded bg-[var(--pastel-green-bg)] px-1 py-0.5 text-[var(--pastel-green-fg)]"
+        >
           {token.slice(1, -1)}
         </code>
       );
@@ -94,7 +61,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
 function TerminalReply({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   return (
-    <span className="block whitespace-pre-wrap text-zinc-200">
+    <span className="block whitespace-pre-wrap text-foreground/80">
       {lines.map((rawLine, lineIndex) => {
         const heading = rawLine.match(/^\s{0,3}#{1,6}\s+(.*)$/);
         const bullet = rawLine.match(/^\s*[-*+]\s+(.*)$/);
@@ -108,9 +75,11 @@ function TerminalReply({ text }: { text: string }) {
         }
         return (
           <span key={lineIndex} className="block">
-            {bullet ? <span className="text-emerald-400">• </span> : null}
+            {bullet ? (
+              <span className="text-[var(--pastel-green-fg)]">• </span>
+            ) : null}
             {heading ? (
-              <strong className="font-semibold text-zinc-100">
+              <strong className="font-semibold text-foreground">
                 {renderInlineMarkdown(line, `l${lineIndex}`)}
               </strong>
             ) : (
@@ -126,7 +95,6 @@ function TerminalReply({ text }: { text: string }) {
 export default function DevTerminal() {
   const [history, setHistory] = useState<Entry[]>([]);
   const [input, setInput] = useState("");
-  const [isBooted, setIsBooted] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
   const [inputHistory, setInputHistory] = useState<string[]>([]);
   const [historyPointer, setHistoryPointer] = useState<number | null>(null);
@@ -144,7 +112,7 @@ export default function DevTerminal() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [history, isBooted]);
+  }, [history]);
 
   const askGroq = async (portfolioQuestion: string) => {
     const res = await fetch("/api/terminal", {
@@ -155,9 +123,14 @@ export default function DevTerminal() {
 
     type TerminalOk = { reply: string };
     type TerminalErr = { error: string };
-    const data = (await res.json().catch(() => ({}))) as Partial<TerminalOk & TerminalErr>;
+    const data = (await res.json().catch(() => ({}))) as Partial<
+      TerminalOk & TerminalErr
+    >;
     if (!res.ok) {
-      const msg = typeof data.error === "string" && data.error.trim() ? data.error : `Request failed (${res.status})`;
+      const msg =
+        typeof data.error === "string" && data.error.trim()
+          ? data.error
+          : `Request failed (${res.status})`;
       throw Object.assign(new Error(msg), { status: res.status });
     }
     return typeof data.reply === "string" ? data.reply : "";
@@ -174,26 +147,29 @@ export default function DevTerminal() {
       timestamp: new Date(),
     };
 
-    setHistory(prev => [...prev, newEntry]);
-    setInputHistory(prev => [...prev, trimmedCmd]);
+    setHistory((prev) => [...prev, newEntry]);
+    setInputHistory((prev) => [...prev, trimmedCmd]);
     setHistoryPointer(null);
     setInput("");
 
     const commandKey = trimmedCmd.split(" ")[0].toLowerCase();
-
-    // Process Command
     let output: ReactNode = null;
 
     switch (commandKey) {
       case "help":
         output = (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
             {Object.entries(COMMANDS).map(([key, { desc, icon }]) => (
-              <div key={key} className="flex items-center gap-3 p-2 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <span className="text-emerald-400 p-1.5 bg-emerald-500/10 rounded-md">{icon}</span>
+              <div
+                key={key}
+                className="flex items-center gap-3 p-2.5 rounded-lg bg-secondary/60 border border-border"
+              >
+                <span className="text-[var(--pastel-green-fg)] p-1.5 bg-[var(--pastel-green-bg)] rounded-md">
+                  {icon}
+                </span>
                 <div className="flex flex-col">
-                  <span className="font-bold text-zinc-200">{key}</span>
-                  <span className="text-xs text-zinc-400">{desc}</span>
+                  <span className="font-semibold text-foreground">{key}</span>
+                  <span className="text-xs text-muted-foreground">{desc}</span>
                 </div>
               </div>
             ))}
@@ -202,11 +178,14 @@ export default function DevTerminal() {
         break;
       case "whoami":
         output = (
-          <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-lg mt-2 space-y-2">
-            <p className="font-bold text-emerald-400 text-lg">Pragadeeswaran</p>
-            <p className="text-zinc-300 leading-relaxed">
-              AI/ML Engineer & Computer Vision Researcher crafting intelligent systems.
-              Based in the shell, living on the edge of innovation.
+          <div className="p-4 bg-secondary/60 border border-border rounded-lg mt-2 space-y-1.5">
+            <p className="font-display text-xl text-foreground">
+              Pragadeeswaran K
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              AI/ML engineer and computer vision researcher building
+              human-centered intelligent systems — from notebook experiments to
+              production-ready products.
             </p>
           </div>
         );
@@ -214,8 +193,11 @@ export default function DevTerminal() {
       case "contact":
         output = (
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
-            <a href="#contact" className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
-              <Mail size={16} /> <span>Contact form</span>
+            <a
+              href="#contact"
+              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
+            >
+              <Envelope size={16} /> <span>Contact form</span>
             </a>
             <a
               href="https://github.com/Pragadees15"
@@ -228,9 +210,9 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
             >
-              <Github size={16} /> <span>GitHub</span>
+              <GithubLogo size={16} /> <span>GitHub</span>
             </a>
             <a
               href="https://linkedin.com/in/pragadees15/"
@@ -243,9 +225,9 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors"
+              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
             >
-              <Linkedin size={16} /> <span>LinkedIn</span>
+              <LinkedinLogo size={16} /> <span>LinkedIn</span>
             </a>
           </div>
         );
@@ -254,17 +236,25 @@ export default function DevTerminal() {
         output = (
           <div className="space-y-3 mt-2">
             <div className="flex items-start gap-3">
-              <div className="mt-1 w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_10px_2px_rgba(59,130,246,0.5)]" />
+              <div className="mt-1.5 w-2 h-2 rounded-full bg-[var(--pastel-green-fg)]" />
               <div>
-                <span className="font-bold text-zinc-100">Personal Portfolio</span>
-                <p className="text-zinc-400 text-sm">Next.js 16, React 19, Tailwind CSS. You are here.</p>
+                <span className="font-semibold text-foreground">
+                  Personal Portfolio
+                </span>
+                <p className="text-muted-foreground text-sm">
+                  Next.js 16, React 19, Tailwind CSS. You are here.
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-1 w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_10px_2px_rgba(168,85,247,0.5)]" />
+              <div className="mt-1.5 w-2 h-2 rounded-full bg-[var(--pastel-blue-fg)]" />
               <div>
-                <span className="font-bold text-zinc-100">AI Research Tools</span>
-                <p className="text-zinc-400 text-sm">Python, PyTorch, Custom Algorithms.</p>
+                <span className="font-semibold text-foreground">
+                  AI Research Tools
+                </span>
+                <p className="text-muted-foreground text-sm">
+                  Python, PyTorch, custom algorithms.
+                </p>
               </div>
             </div>
           </div>
@@ -277,16 +267,18 @@ export default function DevTerminal() {
         try {
           setIsThinking(true);
           output = (
-            <span className="text-zinc-400">
-              Thinking…
-            </span>
+            <span className="text-muted-foreground">Thinking…</span>
           );
 
-          // Emit a placeholder output immediately
           const placeholderId = Math.random().toString(36).slice(2, 11);
           setHistory((prev) => [
             ...prev,
-            { id: placeholderId, type: "out", content: output, timestamp: new Date() },
+            {
+              id: placeholderId,
+              type: "out",
+              content: output,
+              timestamp: new Date(),
+            },
           ]);
 
           const reply = await askGroq(trimmedCmd);
@@ -295,14 +287,14 @@ export default function DevTerminal() {
             prev.map((e) =>
               e.id === placeholderId
                 ? { ...e, content: <TerminalReply text={safe} /> }
-                : e
-            )
+                : e,
+            ),
           );
           return;
         } catch (e: unknown) {
           const msg = e instanceof Error ? e.message : "Request failed";
           output = (
-            <span className="text-red-400 whitespace-pre-wrap">
+            <span className="text-[var(--pastel-red-fg)] whitespace-pre-wrap">
               {msg}
             </span>
           );
@@ -311,14 +303,16 @@ export default function DevTerminal() {
         }
     }
 
-    // Add output with slight delay for realism
     setTimeout(() => {
-      setHistory(prev => [...prev, {
-        id: Math.random().toString(36).substr(2, 9),
-        type: "out",
-        content: output,
-        timestamp: new Date()
-      }]);
+      setHistory((prev) => [
+        ...prev,
+        {
+          id: Math.random().toString(36).substr(2, 9),
+          type: "out",
+          content: output,
+          timestamp: new Date(),
+        },
+      ]);
     }, 100);
   };
 
@@ -331,9 +325,10 @@ export default function DevTerminal() {
     if (e.key === "ArrowUp") {
       e.preventDefault();
       if (inputHistory.length === 0) return;
-      const nextIndex = historyPointer === null
-        ? inputHistory.length - 1
-        : Math.max(0, historyPointer - 1);
+      const nextIndex =
+        historyPointer === null
+          ? inputHistory.length - 1
+          : Math.max(0, historyPointer - 1);
       setHistoryPointer(nextIndex);
       setInput(inputHistory[nextIndex]);
     } else if (e.key === "ArrowDown") {
@@ -349,7 +344,9 @@ export default function DevTerminal() {
       }
     } else if (e.key === "Tab") {
       e.preventDefault();
-      const match = Object.keys(COMMANDS).find(c => c.startsWith(input.toLowerCase()));
+      const match = Object.keys(COMMANDS).find((c) =>
+        c.startsWith(input.toLowerCase()),
+      );
       if (match) setInput(match);
     }
   };
@@ -357,119 +354,120 @@ export default function DevTerminal() {
   const canSend = Boolean(input.trim()) && !isThinking;
 
   return (
-    <motion.div
-      layout
+    <div
       className={`
-        relative flex flex-col overflow-hidden rounded-lg border border-white/10 shadow-2xl backdrop-blur-xl
-        bg-black/90 dark:bg-black/80 transition-all duration-500
-        ${isMaximized ? "fixed inset-4 z-[80] h-[calc(100dvh-2rem)]" : "w-full h-[350px] max-w-3xl mx-auto"}
+        relative flex flex-col overflow-hidden rounded-xl border border-border bg-card
+        transition-[inset,height] duration-300 ease-[var(--ease-out)]
+        ${isMaximized ? "fixed inset-4 z-[80] h-[calc(100dvh-2rem)]" : "w-full h-[380px] max-w-3xl mx-auto"}
       `}
     >
-      {/* Header Bar */}
-      <div className="flex shrink-0 items-center justify-between px-3 py-2 bg-white/5 border-b border-white/5 select-none">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-            <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+      {/* Faux-OS window chrome */}
+      <div className="flex shrink-0 items-center justify-between px-4 py-2.5 bg-secondary/70 border-b border-border select-none">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1.5" aria-hidden>
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
           </div>
-          <div className="ml-3 flex items-center gap-2 text-[10px] md:text-xs font-medium text-zinc-400">
-            <TerminalIcon size={10} />
-            <span>pragadees@dev-terminal:~</span>
+          <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+            <TerminalWindow size={13} />
+            <span>pragadees@portfolio — zsh</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-zinc-500">
-          <button
-            type="button"
-            onClick={() => setIsMaximized(!isMaximized)}
-            className="inline-flex h-11 w-11 items-center justify-center hover:text-zinc-200 transition-colors touch-manipulation"
-            aria-label={isMaximized ? "Restore terminal" : "Maximize terminal"}
-          >
-            {isMaximized ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsMaximized(!isMaximized)}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.96]"
+          aria-label={isMaximized ? "Restore terminal" : "Maximize terminal"}
+        >
+          {isMaximized ? <CornersIn size={14} /> : <CornersOut size={14} />}
+        </button>
       </div>
 
-      {/* Transcript — input lives outside this scroller so the send control stays tappable on mobile */}
+      {/* Transcript */}
       <div
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto p-3 font-mono text-xs md:text-sm scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Terminal output"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-mono text-xs md:text-sm"
         onClick={() => inputRef.current?.focus()}
       >
-        {!isBooted ? (
-          <BootSequence onComplete={() => setIsBooted(true)} />
-        ) : (
-          <div className="space-y-3">
-            <div className="text-zinc-400 mb-4">
-              Welcome to Pragadees OS. Type <span className="text-emerald-400 font-bold">&apos;help&apos;</span> to get started.
-            </div>
+        <div className="text-muted-foreground mb-4">
+          Welcome. Type{" "}
+          <span className="text-[var(--pastel-green-fg)] font-semibold">
+            help
+          </span>{" "}
+          to get started, or ask anything about my work.
+        </div>
 
-            <AnimatePresence mode="popLayout">
-              {history.map((entry) => (
-                <motion.div
-                  key={entry.id}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-1"
-                >
-                  {entry.type === "in" && (
-                    <div className="flex items-center gap-2 text-zinc-300">
-                      <ChevronRight size={14} className="text-emerald-500" />
-                      <span className="font-bold">{entry.content}</span>
-                    </div>
-                  )}
-                  {entry.type === "out" && (
-                    <div className="ml-5 text-zinc-300">
-                      {entry.content}
-                    </div>
-                  )}
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        )}
+        <div className="space-y-3">
+          {history.map((entry) => (
+            <div key={entry.id} className="space-y-1 animate-fade-in">
+              {entry.type === "in" && (
+                <div className="flex items-center gap-2 text-foreground">
+                  <CaretRight
+                    size={14}
+                    className="text-[var(--pastel-green-fg)]"
+                  />
+                  <span className="font-semibold">{entry.content}</span>
+                </div>
+              )}
+              {entry.type === "out" && (
+                <div className="ml-5 text-foreground/80">{entry.content}</div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
-      {isBooted && (
-        <form
-          ref={composerRef}
-          onSubmit={submitCommand}
-          className="flex shrink-0 items-center gap-2 border-t border-white/5 bg-black/50 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
+      {/* Composer */}
+      <form
+        ref={composerRef}
+        onSubmit={submitCommand}
+        className="flex shrink-0 items-center gap-2 border-t border-border bg-secondary/40 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      >
+        <CaretRight
+          size={14}
+          className="shrink-0 text-[var(--pastel-green-fg)]"
+        />
+        <input
+          ref={inputRef}
+          type="text"
+          name="terminal-command"
+          id="terminal-command"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onFocus={() => {
+            window.setTimeout(() => {
+              composerRef.current?.scrollIntoView({
+                block: "nearest",
+                inline: "nearest",
+              });
+            }, 300);
+          }}
+          aria-label="Terminal command input"
+          className="min-h-11 min-w-0 flex-1 bg-transparent border-none text-base md:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
+          placeholder="Type a command (help) or ask anything…"
+          disabled={isThinking}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck="false"
+          enterKeyHint="send"
+          inputMode="text"
+        />
+        <button
+          type="submit"
+          disabled={!canSend}
+          aria-label="Run command"
+          className="btn-primary h-10 w-10 shrink-0 !p-0"
         >
-          <ChevronRight size={14} className="shrink-0 text-emerald-500 animate-pulse" />
-          <input
-            ref={inputRef}
-            type="text"
-            name="terminal-command"
-            id="terminal-command"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onFocus={() => {
-              window.setTimeout(() => {
-                composerRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
-              }, 300);
-            }}
-            className="min-h-11 min-w-0 flex-1 bg-transparent border-none outline-none text-base md:text-sm text-zinc-100 placeholder-zinc-700 caret-emerald-500"
-            placeholder="Type a command (help) or ask anything…"
-            disabled={isThinking}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck="false"
-            enterKeyHint="send"
-            inputMode="text"
-          />
-          <button
-            type="submit"
-            disabled={!canSend}
-            aria-label="Send message"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-emerald-500/30 bg-emerald-500/15 text-emerald-400 touch-manipulation transition-colors hover:bg-emerald-500/25 disabled:pointer-events-none disabled:opacity-40"
-          >
-            <Send size={16} />
-          </button>
-        </form>
-      )}
-    </motion.div>
+          <PaperPlaneTilt size={16} />
+        </button>
+      </form>
+    </div>
   );
 }

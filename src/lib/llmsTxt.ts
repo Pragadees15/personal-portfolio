@@ -9,6 +9,7 @@ import {
   researchInterests,
   skillsGrouped,
 } from "@/data/resume";
+import { faqs } from "@/data/faq";
 import { getSiteUrl } from "@/lib/site";
 
 const SKILL_GROUP_LABELS: Record<keyof typeof skillsGrouped, string> = {
@@ -62,6 +63,32 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
         ),
       ]
     : [];
+  const skillLines = (
+    Object.keys(skillsGrouped) as Array<keyof typeof skillsGrouped>
+  ).map(
+    (key) => `- ${SKILL_GROUP_LABELS[key]}: ${skillsGrouped[key].join(", ")}`,
+  );
+  const certLines = certifications.map((cert) => {
+    const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+    const dates = [
+      cert.issued ? `Issued ${cert.issued}` : "",
+      cert.expires
+        ? cert.expires.toLowerCase() === "no expiry"
+          ? "No expiry"
+          : cert.expired
+            ? `Expired ${cert.expires}`
+            : `Valid until ${cert.expires}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return `- **${cert.title}**${issuer}${dates ? ` (${dates})` : ""}`;
+  });
+  const faqLines = faqs.flatMap((item) => [
+    `### ${item.question}`,
+    item.answer,
+    "",
+  ]);
 
   return [
     `# ${profile.name}`,
@@ -77,16 +104,35 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     link("GitHub", profile.github, "Open-source projects and experiments"),
     link("LinkedIn", profile.linkedin),
     "",
+    "## Highlights",
+    "- CGPA 9.39/10 (Top Decile) — B.Tech Artificial Intelligence, SRMIST",
+    "- Pursuing M.Sc. Applied Data Science at Heriot-Watt University, Edinburgh (2026–2027)",
+    `- ${certifications.length} credentials across NPTEL, AWS, Oracle Cloud, and SRMIST hackathons`,
+    "- First Prize — Pentathon 2.0 & CINTEL Digithon (2025)",
+    "- Open-source: Acadion Mobile, EduSmartBot, Seat Finder, Self-Driving Car, Fake News Detector",
+    "",
     "## Education",
     ...eduLines,
     "",
     "## Experience",
     ...expLines,
     "",
+    "## Research Interests",
+    ...researchInterests.map((interest) => `- ${interest}`),
+    "",
+    "## Skills",
+    ...skillLines,
+    "",
+    `## Certifications (${certifications.length})`,
+    ...certLines,
+    "",
     `## Selected Projects (${featuredProjects.length} featured / ${projects.length} total)`,
     ...projLines,
     ...archiveNote,
     "",
+    "## FAQ",
+    "",
+    ...faqLines,
     "## Pages",
     link("About", `${siteUrl}/index.md`, "Profile, research interests, skills, and contact"),
     link("Selected Work", `${siteUrl}/projects.md`, "Featured AI/ML and full-stack projects"),
@@ -330,16 +376,9 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
 
 export function buildLlmsFull(siteUrl = getSiteUrl()): string {
   const faqBlock = [
-    "## Frequently Asked Questions (AEO)",
+    "## Frequently Asked Questions",
     "",
-    "### Who is Pragadeeswaran K?",
-    "Pragadeeswaran K is an AI/ML Engineer based between Tamil Nadu, India and Edinburgh, UK, specializing in Computer Vision, Deep Reinforcement Learning, Agentic AI, and efficient ML systems.",
-    "",
-    "### What is Pragadeeswaran K's education and CGPA?",
-    "He is pursuing an M.Sc. in Applied Data Science at Heriot-Watt University (Edinburgh, UK) and holds a B.Tech in Artificial Intelligence from SRMIST with a 9.39/10 CGPA (Top Decile).",
-    "",
-    "### How can Pragadeeswaran K be contacted?",
-    `Email: ${profile.email} | Phone: ${profile.phones.map((p) => `${p.label} ${p.number}`).join(", ")} | Contact form: ${siteUrl}/#contact | GitHub: ${profile.github} | LinkedIn: ${profile.linkedin}`,
+    ...faqs.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
   ].join("\n");
 
   return [

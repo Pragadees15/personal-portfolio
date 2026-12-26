@@ -22,7 +22,7 @@ export default async function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B0B0A",
+          background: "#FBFBFA",
           position: "relative",
           borderRadius: 38,
           overflow: "hidden",
@@ -38,7 +38,7 @@ export default async function AppleIcon() {
             height: 220,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(250,250,247,0.06) 0%, rgba(250,250,247,0) 70%)",
+              "radial-gradient(circle, rgba(17,17,17,0.05) 0%, rgba(17,17,17,0) 70%)",
             display: "flex",
           }}
         />
@@ -48,14 +48,14 @@ export default async function AppleIcon() {
             fontFamily: serif ? "Instrument Serif" : "serif",
             fontStyle: "italic",
             fontSize: 156,
-            color: "#FAFAF7",
+            color: "#111111",
             lineHeight: 1,
             marginTop: -10,
           }}
         >
           P
         </div>
-        {/* Lime accent — bottom-right square, mirrors the lime-mark brand */}
+        {/* Pastel green accent — bottom-right square, mirrors the accent-mark brand */}
         <div
           style={{
             position: "absolute",
@@ -63,7 +63,7 @@ export default async function AppleIcon() {
             bottom: 22,
             width: 24,
             height: 24,
-            background: "#C5FF3D",
+            background: "#346538",
             borderRadius: 4,
             display: "flex",
           }}

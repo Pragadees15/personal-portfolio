@@ -12,10 +12,7 @@ type SectionHeadingProps = {
 
 /**
  * Editorial section heading.
- *
- * Layout: hairline rule → numbered label + eyebrow → display serif headline.
- * Uses CSS-only entrance animations (no observers, no framer overhead) so
- * stacking many sections stays cheap.
+ * Hairline rule → numbered label → display serif headline.
  */
 export function SectionHeading({
   children,
@@ -30,33 +27,29 @@ export function SectionHeading({
 
       <div
         className={cn(
-          "mt-6 flex flex-col gap-6 reveal-stagger",
+          "mt-6 flex flex-col gap-5",
           align === "center" && "items-center text-center",
         )}
       >
         <div
+          data-reveal
           className={cn(
-            "flex w-full items-baseline justify-between gap-4",
+            "flex w-full items-baseline gap-3",
             align === "center" && "justify-center",
           )}
         >
-          <div className="flex items-baseline gap-3">
-            {number && (
-              <span className="section-number tabular-nums">{number}</span>
-            )}
-            {subtitle && <span className="section-label">/ {subtitle}</span>}
-          </div>
-          {align === "left" && number && (
-            <span className="section-number text-muted-foreground/60 tabular-nums hidden sm:inline">
-              §
-            </span>
+          {number && (
+            <span className="section-number tabular-nums">{number}</span>
           )}
+          {subtitle && <span className="section-label">{subtitle}</span>}
         </div>
 
         <h2
+          data-reveal
+          style={{ "--index": 1 } as React.CSSProperties}
           className={cn(
             "display-serif text-balance",
-            "text-[clamp(2.25rem,5.4vw,5rem)] leading-[0.96]",
+            "text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.02]",
             align === "center" && "max-w-3xl mx-auto",
           )}
         >

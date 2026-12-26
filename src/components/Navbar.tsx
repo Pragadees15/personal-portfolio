@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Menu, X, Command } from "lucide-react";
+import { Command, List, Lightning, X } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
 import { useAvatarUrl } from "@/hooks/useAvatarUrl";
@@ -25,6 +25,7 @@ const items: Item[] = [
   { id: "honors", label: "Honors", index: "08" },
   { id: "leadership", label: "Leadership", index: "09" },
   { id: "contact", label: "Contact", index: "10" },
+  { id: "faq", label: "FAQ", index: "11" },
 ];
 
 export function Navbar() {
@@ -32,6 +33,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const githubUsername = useMemo(
     () => getGithubUsernameFromUrl(profile.github),
@@ -39,7 +41,6 @@ export function Navbar() {
   );
   const avatarUrl = useAvatarUrl(githubUsername, 80);
 
-  // Lock scroll while sheet is open (mobile UX)
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
@@ -49,15 +50,20 @@ export function Navbar() {
     };
   }, [isOpen]);
 
-  // Close on outside click + Esc
   useEffect(() => {
+    if (!isOpen) return;
     function handleClick(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (toggleRef.current?.contains(target)) return;
+      if (menuRef.current && !menuRef.current.contains(target)) {
         setIsOpen(false);
       }
     }
     function handleKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
     }
     document.addEventListener("mousedown", handleClick);
     document.addEventListener("keydown", handleKey);
@@ -65,9 +71,8 @@ export function Navbar() {
       document.removeEventListener("mousedown", handleClick);
       document.removeEventListener("keydown", handleKey);
     };
-  }, []);
+  }, [isOpen]);
 
-  // Track scroll progress for nav blur state
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -86,7 +91,6 @@ export function Navbar() {
     };
   }, []);
 
-  // Active section detection — single observer
   useEffect(() => {
     const sectionIds = ["hero", ...items.map((i) => i.id)];
     const sections = sectionIds
@@ -130,103 +134,102 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+        "fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200",
         scrolled || isOpen
-          ? "bg-background/95 backdrop-blur-md border-b border-foreground/10"
+          ? "bg-background/85 backdrop-blur-md border-b border-border"
           : "bg-transparent border-b border-transparent",
       )}
     >
       <div className="site-container flex items-center justify-between h-16">
-        {/* Logo / wordmark */}
+        {/* Wordmark */}
         <Link
           href="#hero"
           className="group inline-flex items-center gap-3"
           aria-label="Pragadeeswaran K — back to top"
         >
-          <span className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-foreground/15">
+          <span className="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-border">
             <Image
               src={avatarUrl}
-              alt={`${profile.name} — back to homepage`}
-              width={36}
-              height={36}
+              alt=""
+              width={32}
+              height={32}
               className="h-full w-full object-cover"
               unoptimized
             />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Pragadeeswaran K{" "}
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              Pragadeeswaran K
             </span>
-            <span className="font-display text-base italic -mt-0.5">
+            <span className="font-display text-[15px] italic -mt-0.5">
               <span className="sr-only">— </span>AI/ML Engineer
             </span>
           </span>
         </Link>
 
-        {/* Active section indicator (centered, only when scrolled) */}
+        {/* Active section indicator */}
         <div
           className={cn(
-            "hidden md:flex items-center gap-3 transition-opacity duration-300",
+            "hidden md:flex items-center gap-2.5 transition-opacity duration-200",
             scrolled ? "opacity-100" : "opacity-0",
           )}
+          aria-hidden
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground tabular-nums">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground tabular-nums">
             {activeIndex}
           </span>
+          <span className="h-px w-4 bg-border" />
           <span className="font-display italic text-base text-foreground">
             {activeLabel}
           </span>
         </div>
 
-        {/* Right cluster — recruiter pitch, command, theme, menu */}
+        {/* Right cluster */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() =>
               window.dispatchEvent(new Event("open-recruiter-mode"))
             }
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-lime)]/40 bg-[var(--accent-lime)]/10 px-3 h-9 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground transition hover:border-[var(--accent-lime)] hover:bg-[var(--accent-lime)]/20"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 sm:px-3 h-10 sm:h-9 font-mono text-[11px] uppercase tracking-[0.08em] text-foreground transition-colors duration-150 hover:border-foreground/40 active:scale-[0.98]"
             aria-label="Open 60-second recruiter brief"
             title="60-second summary for hiring managers"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-lime)]" />
-            <span>60s Pitch</span>
+            <Lightning className="h-3.5 w-3.5 text-[var(--pastel-green-fg)]" />
+            <span className="hidden sm:inline">60s Pitch</span>
           </button>
           <button
             type="button"
             onClick={() =>
               window.dispatchEvent(new Event("open-command-palette"))
             }
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background px-3 h-9 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition hover:border-foreground/40 hover:text-foreground"
+            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 h-10 sm:h-9 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:text-foreground active:scale-[0.98]"
             aria-label="Open command palette"
           >
             <Command className="h-3.5 w-3.5" />
-            <span>K</span>
+            <span className="kbd">K</span>
           </button>
           <ThemeToggle />
           <button
-            ref={(el) => {
-              if (el && !menuRef.current) {
-                menuRef.current = el.parentElement as HTMLDivElement;
-              }
-            }}
+            type="button"
+            ref={toggleRef}
             onClick={() => setIsOpen((v) => !v)}
             aria-expanded={isOpen}
             aria-controls="primary-navigation"
-            aria-label="Toggle navigation menu"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             className={cn(
-              "inline-flex h-9 w-9 items-center justify-center rounded-full border transition",
+              "inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-150 active:scale-[0.96]",
               isOpen
                 ? "border-foreground bg-foreground text-background"
-                : "border-foreground/15 hover:border-foreground/40",
+                : "border-border bg-card hover:border-foreground/40",
             )}
           >
-            {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {isOpen ? <X className="h-4 w-4" /> : <List className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Backdrop for open navigation sheet */}
+      {/* Backdrop */}
       {isOpen && (
         <div
           aria-hidden="true"
@@ -239,16 +242,18 @@ export function Navbar() {
       <div
         id="primary-navigation"
         ref={menuRef}
+        inert={!isOpen}
+        aria-hidden={!isOpen}
         className={cn(
-          "absolute inset-x-0 top-full overflow-y-auto bg-background border-b border-foreground/10",
-          "transition-[max-height,opacity] duration-400 ease-out",
+          "absolute inset-x-0 top-full overflow-y-auto overscroll-contain bg-background border-b border-border",
+          "transition-[max-height,opacity] duration-300 ease-[var(--ease-out)]",
           isOpen
             ? "min-h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] opacity-100"
             : "max-h-0 opacity-0 pointer-events-none overflow-hidden",
         )}
       >
         <div className="site-container py-10">
-          <div className="grid gap-x-6 gap-y-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -256,18 +261,19 @@ export function Navbar() {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setIsOpen(false)}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "group flex items-baseline gap-4 py-3 border-b border-foreground/10 transition-colors",
+                    "group flex items-baseline gap-4 py-3.5 border-b border-border transition-colors duration-150",
                     "hover:border-foreground/30",
                   )}
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground tabular-nums w-6 shrink-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground tabular-nums w-6 shrink-0">
                     {item.index}
                   </span>
                   <span
                     className={cn(
-                      "font-display italic text-2xl md:text-3xl transition-transform duration-300 group-hover:translate-x-1",
-                      isActive && "text-foreground",
+                      "font-display text-2xl md:text-3xl transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1",
+                      isActive ? "text-foreground italic" : "text-foreground/80",
                     )}
                   >
                     {item.label}
@@ -278,9 +284,8 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Bottom row — meta */}
-          <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-muted-foreground uppercase tracking-[0.16em]">
-            <div className="flex items-center gap-4">
+          <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-muted-foreground uppercase tracking-[0.12em]">
+            <div className="flex items-center gap-5">
               <a
                 href={profile.github}
                 target="_blank"
@@ -295,7 +300,7 @@ export function Navbar() {
                 aria-label={`${profile.name} on GitHub (opens in new tab)`}
                 className="link-underline"
               >
-                Open GitHub
+                GitHub
               </a>
               <a
                 href={profile.linkedin}
@@ -311,7 +316,7 @@ export function Navbar() {
                 aria-label={`${profile.name} on LinkedIn (opens in new tab)`}
                 className="link-underline"
               >
-                Open LinkedIn
+                LinkedIn
               </a>
             </div>
             <div className="flex items-center gap-2">

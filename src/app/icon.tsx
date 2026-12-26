@@ -22,7 +22,7 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B0B0A",
+          background: "#FBFBFA",
           position: "relative",
           borderRadius: 6,
           overflow: "hidden",
@@ -34,7 +34,7 @@ export default async function Icon() {
             fontFamily: serif ? "Instrument Serif" : "serif",
             fontStyle: "italic",
             fontSize: 28,
-            color: "#FAFAF7",
+            color: "#111111",
             lineHeight: 1,
             marginTop: -2,
           }}
@@ -48,7 +48,7 @@ export default async function Icon() {
             bottom: 4,
             width: 5,
             height: 5,
-            background: "#C5FF3D",
+            background: "#346538",
             borderRadius: 1,
             display: "flex",
           }}

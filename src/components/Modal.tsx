@@ -52,7 +52,8 @@ export function Modal({
       aria-label={title || "Dialog"}
     >
       <div
-        className="absolute inset-0 bg-foreground/40 backdrop-blur-sm animate-fade-in"
+        aria-hidden="true"
+        className="absolute inset-0 bg-foreground/35 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
       />
       <div className="relative z-[101] flex h-full w-full items-start justify-center p-1 sm:p-4 md:p-6 pt-16 sm:pt-24">
@@ -61,7 +62,7 @@ export function Modal({
             "relative w-full max-w-[100vw] sm:max-w-[95vw] md:max-w-[90vw] lg:max-w-[1400px]",
             "h-[calc(100dvh-4rem)] sm:h-[calc(100vh-6rem)]",
             "max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100vh-6rem)]",
-            "overflow-hidden rounded-md border border-foreground/15 bg-background shadow-2xl flex flex-col animate-fade-in-up",
+            "overflow-hidden overscroll-contain rounded-xl border border-border bg-background shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] flex flex-col animate-modal-in",
             className || "overflow-auto p-3 sm:p-4",
           )}
           onClick={(e) => e.stopPropagation()}

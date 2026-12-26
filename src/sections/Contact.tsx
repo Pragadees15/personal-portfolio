@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Check,
+  CircleNotch,
   Clock,
-  Github,
-  Linkedin,
-  Loader2,
-  Mail,
+  Envelope,
+  GithubLogo,
+  LinkedinLogo,
   MapPin,
+  PaperPlaneTilt,
   Phone,
-  Send,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -67,7 +67,6 @@ export function Contact({ avatarUrl }: ContactProps) {
           hour12: false,
         }).format(now),
       );
-      // Working hours if active in either Tamil Nadu (10:00 - 23:00 IST) or Edinburgh (09:00 - 20:00 GMT/BST)
       setIsWorkingHours(
         (tnHours >= 10 && tnHours <= 23) || (ediHours >= 9 && ediHours <= 20),
       );
@@ -139,21 +138,30 @@ export function Contact({ avatarUrl }: ContactProps) {
     }
   }
 
+  const inputClass =
+    "w-full rounded-lg border border-input bg-secondary/40 px-3.5 py-3 text-base transition-colors duration-150 placeholder:text-muted-foreground focus:border-foreground focus:bg-card focus-visible:outline-offset-2 disabled:opacity-60 aria-[invalid=true]:border-[var(--pastel-red-fg)]";
+  const hasError = status?.tone === "error";
+  const invalid = {
+    name: hasError && !form.name.trim(),
+    email: hasError && !/.+@.+\..+/.test(form.email.trim()),
+    message: hasError && !form.message.trim(),
+  };
+
   return (
-    <section
-      id="contact"
-      className="site-container scroll-mt-24"
-    >
+    <section id="contact" className="site-container scroll-mt-24">
       <SectionHeading number="10" subtitle="Contact — Say hello">
         Let&apos;s build <em className="italic">something</em>.
       </SectionHeading>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10">
-        {/* LEFT — profile card */}
-        <div className="lg:col-span-5 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
-          <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Profile card */}
+        <div
+          data-reveal
+          className="lg:col-span-5 card-flat p-7 sm:p-9 flex flex-col gap-6"
+        >
+          <header className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-foreground/15">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border">
                 {avatarUrl ? (
                   <Image
                     src={avatarUrl}
@@ -169,24 +177,28 @@ export function Contact({ avatarUrl }: ContactProps) {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="font-display italic text-2xl leading-tight">
+                <p className="font-display text-2xl leading-tight">
                   {profile.name}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground mt-1">
                   {profile.role}
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
-              <span className="chip-mono" title="Tamil Nadu Time (Asia/Kolkata · IST)">
-                <Clock className="h-3 w-3 text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground font-semibold">TN</span>{" "}
-                {tnTime || "—"}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className="chip-mono"
+                title="Tamil Nadu Time (Asia/Kolkata · IST)"
+              >
+                <Clock className="h-3 w-3" />
+                <span className="text-foreground">TN</span> {tnTime || "—"}
               </span>
-              <span className="chip-mono" title="Edinburgh Time (Europe/London · GMT/BST)">
-                <Clock className="h-3 w-3 text-muted-foreground" />
-                <span className="text-[10px] text-muted-foreground font-semibold">EDI</span>{" "}
-                {ediTime || "—"}
+              <span
+                className="chip-mono"
+                title="Edinburgh Time (Europe/London · GMT/BST)"
+              >
+                <Clock className="h-3 w-3" />
+                <span className="text-foreground">EDI</span> {ediTime || "—"}
               </span>
             </div>
           </header>
@@ -195,10 +207,12 @@ export function Contact({ avatarUrl }: ContactProps) {
             <span
               className={cn(
                 "h-2 w-2 rounded-full",
-                isWorkingHours ? "bg-[var(--accent-lime)]" : "bg-amber-500",
+                isWorkingHours
+                  ? "bg-[var(--pastel-green-fg)]"
+                  : "bg-[var(--pastel-yellow-fg)]",
               )}
             />
-            <span className="font-mono text-xs uppercase tracking-[0.14em]">
+            <span className="font-mono text-xs uppercase tracking-[0.1em]">
               {isWorkingHours
                 ? "Online · Replying within hours"
                 : "Resting · Replying within a day"}
@@ -211,7 +225,7 @@ export function Contact({ avatarUrl }: ContactProps) {
             what you&apos;re building.
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs text-muted-foreground font-mono uppercase tracking-[0.14em]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs text-muted-foreground font-mono uppercase tracking-[0.1em]">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-foreground/80 shrink-0" />
               Tamil Nadu, IN
@@ -228,7 +242,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               href={`mailto:${profile.email}`}
               className="inline-flex items-center gap-2 text-foreground/85 hover:text-foreground transition-colors break-all"
             >
-              <Mail className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+              <Envelope className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
               <span>{profile.email}</span>
             </a>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -250,7 +264,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
           <div className="rule-h" />
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5">
             <a
               href={profile.github}
               target="_blank"
@@ -262,11 +276,11 @@ export function Contact({ avatarUrl }: ContactProps) {
                   location: "contact_section",
                 })
               }
-              className="btn-ghost-mono justify-center"
+              className="btn-secondary"
               aria-label={`Open ${profile.name}'s GitHub profile in a new tab`}
             >
-              <Github className="h-3.5 w-3.5" />
-              GitHub repos
+              <GithubLogo className="h-3.5 w-3.5" />
+              GitHub
             </a>
             <a
               href={profile.linkedin}
@@ -279,22 +293,24 @@ export function Contact({ avatarUrl }: ContactProps) {
                   location: "contact_section",
                 })
               }
-              className="btn-ghost-mono justify-center"
+              className="btn-secondary"
               aria-label={`Open ${profile.name}'s LinkedIn profile in a new tab`}
             >
-              <Linkedin className="h-3.5 w-3.5" />
-              LinkedIn page
+              <LinkedinLogo className="h-3.5 w-3.5" />
+              LinkedIn
             </a>
           </div>
         </div>
 
-        {/* RIGHT — form */}
-        <div className="lg:col-span-7 card-flat hover-lift p-7 sm:p-10">
-          <p className="font-display text-3xl italic mb-8">
-            Send a message.
-          </p>
+        {/* Form */}
+        <div
+          data-reveal
+          style={{ "--index": 1 } as React.CSSProperties}
+          className="lg:col-span-7 card-flat p-7 sm:p-10"
+        >
+          <h3 className="font-display text-3xl italic mb-8">Send a message.</h3>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <input
               name="website"
               value={honeypot}
@@ -302,11 +318,11 @@ export function Contact({ avatarUrl }: ContactProps) {
               className="hidden"
             />
 
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-5">
               <div className="space-y-2">
                 <label
                   htmlFor="name"
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
                 >
                   Your name
                 </label>
@@ -314,19 +330,22 @@ export function Contact({ avatarUrl }: ContactProps) {
                   id="name"
                   name="name"
                   autoComplete="name"
+                  aria-required="true"
+                  aria-invalid={invalid.name || undefined}
+                  aria-describedby={hasError ? "contact-form-status" : undefined}
                   value={form.name}
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="Jane Doe"
                   disabled={isSubmitting}
-                  className="w-full bg-transparent border-b border-foreground/15 px-0 py-3 text-base outline-none transition placeholder-muted-foreground/40 focus:border-foreground"
+                  className={inputClass}
                 />
               </div>
               <div className="space-y-2">
                 <label
                   htmlFor="email"
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
                 >
                   Email
                 </label>
@@ -335,13 +354,16 @@ export function Contact({ avatarUrl }: ContactProps) {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  aria-required="true"
+                  aria-invalid={invalid.email || undefined}
+                  aria-describedby={hasError ? "contact-form-status" : undefined}
                   value={form.email}
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, email: e.target.value }))
                   }
                   placeholder="jane@example.com"
                   disabled={isSubmitting}
-                  className="w-full bg-transparent border-b border-foreground/15 px-0 py-3 text-base outline-none transition placeholder-muted-foreground/40 focus:border-foreground"
+                  className={inputClass}
                 />
               </div>
             </div>
@@ -349,7 +371,7 @@ export function Contact({ avatarUrl }: ContactProps) {
             <div className="space-y-2">
               <label
                 htmlFor="message"
-                className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
               >
                 Message
               </label>
@@ -357,6 +379,9 @@ export function Contact({ avatarUrl }: ContactProps) {
                 id="message"
                 name="message"
                 autoComplete="off"
+                aria-required="true"
+                aria-invalid={invalid.message || undefined}
+                aria-describedby={hasError ? "contact-form-status" : undefined}
                 value={form.message}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, message: e.target.value }))
@@ -365,15 +390,16 @@ export function Contact({ avatarUrl }: ContactProps) {
                 rows={6}
                 maxLength={messageLimit}
                 disabled={isSubmitting}
-                className="w-full bg-transparent border-b border-foreground/15 px-0 py-3 text-base outline-none transition placeholder-muted-foreground/40 focus:border-foreground resize-none"
+                className={cn(inputClass, "resize-none")}
               />
-              <div className="text-right font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+              <div className="text-right font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground tabular-nums">
                 {form.message.length} / {messageLimit}
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
               <div
+                id="contact-form-status"
                 className="min-h-[1.5rem] flex-1"
                 aria-live="polite"
                 aria-atomic="true"
@@ -381,14 +407,14 @@ export function Contact({ avatarUrl }: ContactProps) {
                 {status && (
                   <div
                     className={cn(
-                      "text-sm font-mono uppercase tracking-[0.14em] inline-flex items-center gap-2 animate-fade-in",
+                      "text-sm font-mono uppercase tracking-[0.1em] inline-flex items-center gap-2 animate-fade-in",
                       status.tone === "error"
-                        ? "text-rose-700 dark:text-rose-400"
+                        ? "text-[var(--pastel-red-fg)]"
                         : "text-foreground",
                     )}
                   >
                     {status.tone === "error" ? (
-                      <span className="h-2 w-2 rounded-full bg-rose-500" />
+                      <span className="h-2 w-2 rounded-full bg-[var(--pastel-red-fg)]" />
                     ) : (
                       <Check className="h-4 w-4" />
                     )}
@@ -401,16 +427,16 @@ export function Contact({ avatarUrl }: ContactProps) {
                 type="submit"
                 disabled={isSubmitting}
                 aria-busy={isSubmitting}
-                className="btn-lime disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <CircleNotch className="h-3.5 w-3.5 animate-spin" />
                     Sending…
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
+                    <PaperPlaneTilt className="h-3.5 w-3.5" />
                     Send Message
                   </>
                 )}

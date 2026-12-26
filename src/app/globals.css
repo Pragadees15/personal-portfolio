@@ -4,9 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   Editorial Engineering — Design Tokens
-   Distinctive typography (Instrument Serif + Geist + JetBrains Mono)
-   Restrained palette with one signature accent: Electric Lime.
+   Warm Monochrome Editorial — Design Tokens
+   Paper & ink surfaces, hairline borders, muted pastel accents.
+   Display: Instrument Serif · Body: Geist · Meta: JetBrains Mono
    ============================================================ */
 
 @theme inline {
@@ -31,6 +31,7 @@
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -51,95 +52,111 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  color-scheme: light;
+  --radius: 0.625rem;
 
-  /* Light: warm paper + ink */
-  --background: oklch(0.985 0.005 95);
-  --foreground: oklch(0.18 0.012 75);
-  --card: oklch(0.995 0.003 95);
-  --card-foreground: oklch(0.18 0.012 75);
-  --popover: oklch(0.995 0.003 95);
-  --popover-foreground: oklch(0.18 0.012 75);
+  /* Light — warm paper + ink */
+  --background: #fbfbfa;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
 
-  /* Signature accent: Electric Lime — vivid, technical, unexpected */
-  --accent-lime: oklch(0.92 0.22 130);
-  --accent-lime-ink: oklch(0.32 0.12 130);
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f6f3;
+  --secondary-foreground: #111111;
+  --muted: #f1f0ec;
+  --muted-foreground: #6c6b67;
+  --accent: #edf3ec;
+  --accent-foreground: #346538;
+  --destructive: #9f2f2d;
+  --border: #eaeaea;
+  --border-strong: rgba(17, 17, 17, 0.16);
+  --input: #8f8e8a;
+  --ring: #111111;
 
-  --primary: oklch(0.18 0.012 75);
-  --primary-foreground: oklch(0.985 0.005 95);
-  --secondary: oklch(0.95 0.006 90);
-  --secondary-foreground: oklch(0.18 0.012 75);
-  --muted: oklch(0.93 0.006 90);
-  --muted-foreground: oklch(0.45 0.012 80);
-  --accent: oklch(0.92 0.22 130);
-  --accent-foreground: oklch(0.18 0.012 75);
-  --destructive: oklch(0.6 0.22 25);
-  --border: oklch(0.18 0.012 75 / 0.12);
-  --input: oklch(0.18 0.012 75 / 0.12);
-  --ring: oklch(0.18 0.012 75 / 0.4);
-  --chart-1: oklch(0.62 0.16 75);
-  --chart-2: oklch(0.72 0.14 205);
-  --chart-3: oklch(0.76 0.14 145);
-  --chart-4: oklch(0.7 0.18 305);
-  --chart-5: oklch(0.7 0.18 25);
-  --sidebar: oklch(0.985 0.005 95);
-  --sidebar-foreground: oklch(0.18 0.012 75);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+  /* Muted pastels — tags, badges, subtle accents */
+  --pastel-green-bg: #edf3ec;
+  --pastel-green-fg: #346538;
+  --pastel-blue-bg: #e1f3fe;
+  --pastel-blue-fg: #1f6c9f;
+  --pastel-yellow-bg: #fbf3db;
+  --pastel-yellow-fg: #956400;
+  --pastel-red-bg: #fdebec;
+  --pastel-red-fg: #9f2f2d;
 
-  /* Editorial scale */
-  --line-rule: oklch(0.18 0.012 75 / 0.14);
-  --line-rule-strong: oklch(0.18 0.012 75 / 0.28);
+  --chart-1: #346538;
+  --chart-2: #1f6c9f;
+  --chart-3: #956400;
+  --chart-4: #9f2f2d;
+  --chart-5: #787774;
+  --sidebar: #fbfbfa;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #edf3ec;
+  --sidebar-accent-foreground: #346538;
+  --sidebar-border: #eaeaea;
+  --sidebar-ring: #111111;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {
-  /* Dark: deep warm black + bone */
-  --background: oklch(0.13 0.008 75);
-  --foreground: oklch(0.96 0.008 90);
-  --card: oklch(0.16 0.008 75);
-  --card-foreground: oklch(0.96 0.008 90);
-  --popover: oklch(0.16 0.008 75);
-  --popover-foreground: oklch(0.96 0.008 90);
+  color-scheme: dark;
+  /* Dark — deep warm black + bone */
+  --background: #0e0e0d;
+  --foreground: #f2f1ee;
+  --card: #151514;
+  --card-foreground: #f2f1ee;
+  --popover: #171716;
+  --popover-foreground: #f2f1ee;
 
-  --accent-lime: oklch(0.92 0.22 130);
-  --accent-lime-ink: oklch(0.18 0.05 130);
+  --primary: #f2f1ee;
+  --primary-foreground: #111111;
+  --secondary: #1a1a18;
+  --secondary-foreground: #f2f1ee;
+  --muted: #1f1f1d;
+  --muted-foreground: #9a9893;
+  --accent: #1c2a1e;
+  --accent-foreground: #a7d3a8;
+  --destructive: #f0a3a3;
+  --border: rgba(242, 241, 238, 0.1);
+  --border-strong: rgba(242, 241, 238, 0.22);
+  --input: rgba(242, 241, 238, 0.4);
+  --ring: #f2f1ee;
 
-  --primary: oklch(0.96 0.008 90);
-  --primary-foreground: oklch(0.13 0.008 75);
-  --secondary: oklch(0.2 0.008 75);
-  --secondary-foreground: oklch(0.96 0.008 90);
-  --muted: oklch(0.2 0.008 75);
-  --muted-foreground: oklch(0.68 0.012 90);
-  --accent: oklch(0.92 0.22 130);
-  --accent-foreground: oklch(0.13 0.008 75);
-  --destructive: oklch(0.6 0.22 25);
-  --border: oklch(0.96 0.008 90 / 0.1);
-  --input: oklch(0.96 0.008 90 / 0.12);
-  --ring: oklch(0.96 0.008 90 / 0.4);
-  --chart-1: oklch(0.62 0.2 75);
-  --chart-2: oklch(0.72 0.18 160);
-  --chart-3: oklch(0.76 0.18 70);
-  --chart-4: oklch(0.7 0.22 305);
-  --chart-5: oklch(0.7 0.22 25);
-  --sidebar: oklch(0.16 0.008 75);
-  --sidebar-foreground: oklch(0.96 0.008 90);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+  --pastel-green-bg: #1c2a1e;
+  --pastel-green-fg: #a7d3a8;
+  --pastel-blue-bg: #16283a;
+  --pastel-blue-fg: #9cc7ea;
+  --pastel-yellow-bg: #2e2816;
+  --pastel-yellow-fg: #e8c97a;
+  --pastel-red-bg: #321b1c;
+  --pastel-red-fg: #f0a3a3;
 
-  --line-rule: oklch(0.96 0.008 90 / 0.1);
-  --line-rule-strong: oklch(0.96 0.008 90 / 0.22);
+  --chart-1: #a7d3a8;
+  --chart-2: #9cc7ea;
+  --chart-3: #e8c97a;
+  --chart-4: #f0a3a3;
+  --chart-5: #9a9893;
+  --sidebar: #151514;
+  --sidebar-foreground: #f2f1ee;
+  --sidebar-primary: #f2f1ee;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #1c2a1e;
+  --sidebar-accent-foreground: #a7d3a8;
+  --sidebar-border: rgba(242, 241, 238, 0.1);
+  --sidebar-ring: #f2f1ee;
 }
 
 /* ============================================================
-   Base styles — editorial typography & rhythm
+   Base — editorial typography & rhythm
    ============================================================ */
 @layer base {
   * {
@@ -151,52 +168,45 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
   }
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    --font-display: var(--font-instrument-serif);
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: "ss01", "ss02", "cv01", "cv11";
-    font-variation-settings: "wght" 400;
     position: relative;
-  }
-
-  html:focus-within {
-    scroll-behavior: smooth;
+    line-height: 1.6;
   }
 
   ::selection {
-    background: var(--accent-lime);
-    color: var(--accent-lime-ink);
+    background: var(--pastel-green-bg);
+    color: var(--pastel-green-fg);
   }
 
-  /* Display: serif italic for editorial drama */
   .font-display {
-    font-family: var(--font-display);
-    font-feature-settings: "ss01", "kern", "liga";
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), "Instrument Serif", Georgia, serif;
     font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-display), "Instrument Serif", Georgia, serif;
     font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
-  h1 { font-size: clamp(3rem, 8vw, 7rem); }
-  h2 { font-size: clamp(2rem, 5vw, 4.5rem); }
-  h3 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+  h1 { font-size: clamp(2.75rem, 7vw, 6rem); }
+  h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
+  h3 { font-size: clamp(1.375rem, 2.4vw, 1.875rem); }
 
   p {
-    line-height: 1.6;
-    font-size: 1rem;
-    font-weight: 400;
-  }
-
-  @media (min-width: 640px) {
-    p { font-size: 1.0625rem; }
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   a {
@@ -206,7 +216,7 @@
 
   .site-container {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.25rem;
@@ -227,304 +237,330 @@
     }
   }
 
-  /* Section rhythm: editorial spacing */
+  /* Macro whitespace between chapters */
   section {
-    padding-top: clamp(3rem, 6vw, 4.5rem);
-    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(4.5rem, 9vw, 7.5rem);
+    padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  }
+}
+
+/* ============================================================
+   Components — crisp surfaces, quiet hover, solid ink CTAs
+   ============================================================ */
+@layer components {
+  .rule-h {
+    height: 1px;
+    width: 100%;
+    background: var(--border);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
+  .section-label {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .section-number {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .display-serif {
+    font-family: var(--font-display), "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+
+  .display-italic {
+    font-family: var(--font-display), "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Soft pastel swipe behind display text — restrained accent */
+  .accent-mark {
+    background: var(--pastel-green-bg);
+    padding: 0 0.12em;
+    border-radius: 0.08em;
+    color: inherit;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Subtle inline emphasis — pastel underline instead of full highlight */
+  .accent-underline {
+    background-image: linear-gradient(
+      to top,
+      var(--pastel-green-bg) 0,
+      var(--pastel-green-bg) 0.42em,
+      transparent 0.42em
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding-bottom: 0.04em;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Monochrome SVG mask painted with currentColor */
+  .icon-mask {
+    display: inline-block;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  /* Forced-light tile for brand-color raster logos */
+  .logo-plate {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #eaeaea;
+  }
+
+  /* Flat surface — hairline border, crisp 12px radius, no shadow */
+  .card-flat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* Quiet hover — ultra-subtle lift, hover-capable pointers only */
+  .hover-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
   }
-}
 
-/* ============================================================
-   High contrast + reduced motion previews
-   ============================================================ */
-html[data-contrast="1"] body { filter: contrast(1.12) saturate(1.04); }
-
-html[data-rm="1"] *,
-html[data-rm="1"] *::before,
-html[data-rm="1"] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-
-/* Hyper Mode — keeps the easter egg, refined for the new aesthetic */
-html[data-hyper="1"] body {
-  filter: contrast(1.04);
-}
-html[data-hyper="1"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: repeating-linear-gradient(to bottom,
-    color-mix(in oklab, var(--accent-lime) 12%, transparent) 0px,
-    transparent 1px,
-    transparent 4px);
-  opacity: 0.18;
-  mix-blend-mode: screen;
-}
-
-/* ============================================================
-   Editorial utilities
-   ============================================================ */
-
-/* Hairline rule — used liberally as the design grammar */
-.rule-h {
-  height: 1px;
-  width: 100%;
-  background: var(--line-rule);
-}
-.rule-v {
-  width: 1px;
-  background: var(--line-rule);
-}
-
-/* Section label — small caps mono, used above all headings */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  font-weight: 500;
-}
-
-/* Section number — large mono numeral floated at section start */
-.section-number {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--muted-foreground);
-  font-weight: 500;
-}
-
-/* Editorial display text */
-.display-serif {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.96;
-}
-
-.display-italic {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-
-/* Highlighter — uses the signature lime as a marker behind text. Best for
-   large display text where the visual weight of the highlight balances out. */
-.lime-mark {
-  background: linear-gradient(180deg,
-    transparent 60%,
-    color-mix(in oklab, var(--accent-lime) 80%, transparent) 60%,
-    color-mix(in oklab, var(--accent-lime) 80%, transparent) 92%,
-    transparent 92%);
-  padding: 0 0.1em;
-  color: inherit;
-}
-
-/* In dark mode, keep the foreground color inherited (light text) so the
-   portion of the letter ABOVE the lime swipe stays fully readable. The
-   lime stripe at the bottom acts as an accent rather than recoloring
-   the whole glyph. */
-.dark .lime-mark {
-  background: linear-gradient(180deg,
-    transparent 78%,
-    color-mix(in oklab, var(--accent-lime) 75%, transparent) 78%,
-    color-mix(in oklab, var(--accent-lime) 75%, transparent) 95%,
-    transparent 95%);
-  color: inherit;
-}
-
-/* Subtle inline emphasis for body text — a thicker colored underline
-   instead of full-height highlight. Reads cleanly in both themes. */
-.lime-underline {
-  background-image: linear-gradient(
-    to top,
-    var(--accent-lime) 0,
-    var(--accent-lime) 0.18em,
-    transparent 0.18em
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-position: 0 100%;
-  padding-bottom: 0.05em;
-  color: inherit;
-  text-decoration: none;
-  font-style: italic;
-}
-
-/* Icon utility — monochrome SVG mask that takes current text color.
-   Use with `style={{ maskImage: \`url(${src})\`, WebkitMaskImage: \`url(${src})\` }}`. */
-.icon-mask {
-  display: inline-block;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-}
-
-/* Logo plate — a forced-light tile for brand-color logos that need a white
-   background to remain legible (used for raster logos like NPTEL/SRMIST).
-   Text color is locked to ink so any text overlay is readable in both themes. */
-.logo-plate {
-  background: oklch(0.99 0 0);
-  color: oklch(0.18 0.012 75);
-  border: 1px solid color-mix(in oklab, oklch(0.18 0.012 75) 12%, transparent);
-}
-
-/* Ambient grain background — adds tactile feel without heavy shaders */
-.bg-paper {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 0);
-  background-size: 28px 28px;
-}
-
-.bg-paper-strong {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-/* Editorial card — flat, hairline border, no glow */
-.card-flat {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-/* Quiet hover — meaningful, not noisy */
-.hover-lift {
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-              border-color 240ms ease;
-}
-.hover-lift:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-rule-strong);
-}
-
-/* Underline reveal — kept in @layer components so Tailwind display utilities
-   like `inline-flex` take precedence over the default `inline-block`. */
-@layer components {
+  /* Underline reveal */
   .link-underline {
     position: relative;
     display: inline-block;
   }
-}
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  transform-origin: right center;
-  transform: scaleX(0);
-  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.link-underline:hover::after {
-  transform-origin: left center;
-  transform: scaleX(1);
-}
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover::after {
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+  }
 
-/* Lime button — bold, signature CTA */
-.btn-lime {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--accent-lime);
-  color: var(--accent-lime-ink);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.875rem 1.25rem;
-  border-radius: 999px;
-  transition: transform 220ms ease, box-shadow 220ms ease;
-  box-shadow: 0 1px 0 0 color-mix(in oklab, var(--accent-lime-ink) 14%, transparent);
-}
-.btn-lime:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px -4px color-mix(in oklab, var(--accent-lime) 60%, transparent);
-}
+  /* Primary CTA — solid ink, 6px radius, no shadow */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.125rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 160ms ease,
+      opacity 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: color-mix(in oklab, var(--primary) 86%, var(--background));
+    }
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-/* Ghost button — outlined, monochrome */
-.btn-ghost-mono {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--line-rule-strong);
-  color: var(--foreground);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.875rem 1.25rem;
-  border-radius: 999px;
-  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-.btn-ghost-mono:hover {
-  background: color-mix(in oklab, var(--foreground) 4%, transparent);
-  border-color: var(--foreground);
-  transform: translateY(-1px);
-}
+  /* Secondary CTA — outlined, monochrome */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--foreground);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.125rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 160ms ease,
+      border-color 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover {
+      background: var(--secondary);
+      border-color: var(--foreground);
+    }
+  }
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+  .btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-/* Mono chip — small, technical labels */
-.chip-mono {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.3125rem 0.625rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-rule);
-  color: var(--muted-foreground);
-}
+  /* Small technical tag — pill, uppercase, wide tracking */
+  .chip-mono,
+  .chip-accent,
+  .chip-blue,
+  .chip-yellow,
+  .chip-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .chip-accent {
+    background: var(--pastel-green-bg);
+    color: var(--pastel-green-fg);
+    border-color: transparent;
+  }
+  .chip-blue {
+    background: var(--pastel-blue-bg);
+    color: var(--pastel-blue-fg);
+    border-color: transparent;
+  }
+  .chip-yellow {
+    background: var(--pastel-yellow-bg);
+    color: var(--pastel-yellow-fg);
+    border-color: transparent;
+  }
+  .chip-red {
+    background: var(--pastel-red-bg);
+    color: var(--pastel-red-fg);
+    border-color: transparent;
+  }
+  .chip-mono.bg-foreground {
+    color: var(--background);
+  }
 
-/* Selected chips invert the fill; keep the label readable on top of it.
-   .chip-mono sets its own color above, so override it for active chips. */
-.chip-mono.bg-foreground {
-  color: var(--background);
-}
+  .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--pastel-green-fg);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--pastel-green-fg) 18%, transparent);
+  }
 
-/* Status dot — used in nav, contact card, etc. */
-.status-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent-lime);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent-lime) 25%, transparent);
+  /* Keystroke hint */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--secondary);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    line-height: 1;
+  }
 }
 
 /* ============================================================
-   Animations — minimal and intentional
+   Accessibility previews
    ============================================================ */
+html[data-contrast="1"] body {
+  filter: contrast(1.12) saturate(1.04);
+}
 
+html[data-rm="1"] *,
+html[data-rm="1"] *::before,
+html[data-rm="1"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Hyper Mode — keeps the easter egg, restrained */
+html[data-hyper="1"] body {
+  filter: contrast(1.04);
+}
+
+/* ============================================================
+   Scroll-entry reveals — transform + opacity only
+   ============================================================ */
+html[data-reveal-ready="1"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  transition-delay: calc(var(--index, 0) * 60ms);
+}
+
+html[data-reveal-ready="1"] [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Animations — linear marquees, gentle fades
+   ============================================================ */
 @keyframes fade-in-up {
   from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -545,22 +581,31 @@ html[data-hyper="1"] body::after {
   to { transform: translate3d(0, 0, 0); }
 }
 
-@keyframes shimmer-slow {
-  0% { background-position: -1200px 0; }
-  100% { background-position: 1200px 0; }
-}
-
 @keyframes pulse-soft {
   0%, 100% { opacity: 0.7; }
   50% { opacity: 1; }
 }
 
+@keyframes image-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-modal-in {
+  animation: modal-in 240ms var(--ease-out) both;
+}
+
 .animate-fade-in-up {
-  animation: fade-in-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: fade-in-up 0.6s var(--ease-out) both;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.6s ease both;
+  animation: fade-in 0.3s ease both;
 }
 
 .animate-scroll-left {
@@ -580,24 +625,6 @@ html[data-hyper="1"] body::after {
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
-/* Reveal: lightweight CSS-driven (no JS observers needed at top level) */
-.reveal-stagger > * {
-  animation: fade-in-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.reveal-stagger > *:nth-child(1) { animation-delay: 0.04s; }
-.reveal-stagger > *:nth-child(2) { animation-delay: 0.08s; }
-.reveal-stagger > *:nth-child(3) { animation-delay: 0.14s; }
-.reveal-stagger > *:nth-child(4) { animation-delay: 0.2s; }
-.reveal-stagger > *:nth-child(5) { animation-delay: 0.26s; }
-.reveal-stagger > *:nth-child(6) { animation-delay: 0.32s; }
-.reveal-stagger > *:nth-child(7) { animation-delay: 0.38s; }
-.reveal-stagger > *:nth-child(8) { animation-delay: 0.44s; }
-
-/* Image shimmer for skeletons */
-@keyframes image-shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
 .animate-image-shimmer {
   animation: image-shimmer 1.6s ease-in-out infinite;
 }
@@ -608,19 +635,48 @@ html[data-hyper="1"] body::after {
 
 /* Touch optimizations */
 @media (hover: none), (pointer: coarse) {
-  * { transition-duration: 160ms !important; }
-  .hover-lift:hover { transform: none; }
+  .hover-lift:hover { transform: none; box-shadow: none; }
 }
 
-/* Focus rings */
-*:focus-visible {
-  outline: 2px solid var(--accent-lime);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Focus rings — in the base layer so utility overrides can refine them */
+@layer base {
+  *:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 /* ============================================================
-   Custom scrollbar — subtle, editorial
+   Reduced motion — gentler, not zero: keep opacity/color
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  html[data-reveal-ready="1"] [data-reveal] {
+    transform: none !important;
+    transition: opacity 200ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  .animate-scroll-left,
+  .animate-scroll-right {
+    animation: none !important;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Custom scrollbar — subtle
    ============================================================ */
 @media (hover: hover) {
   ::-webkit-scrollbar {

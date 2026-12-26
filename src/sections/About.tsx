@@ -5,13 +5,18 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Briefcase,
-  Download,
+  DownloadSimple,
+  GithubLogo,
   GraduationCap,
-  Github,
-  Linkedin,
-} from "lucide-react";
+  LinkedinLogo,
+} from "@phosphor-icons/react";
 
-import { FEATURED_PROJECT_COUNT, profile, education, researchInterests } from "@/data/resume";
+import {
+  FEATURED_PROJECT_COUNT,
+  profile,
+  education,
+  researchInterests,
+} from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DualLocationJourney } from "@/components/DualLocationJourney";
 import { trackSocialLinkClick } from "@/lib/analytics";
@@ -22,9 +27,11 @@ type AboutProps = {
 
 export function About({ avatarUrl }: AboutProps) {
   const projectCount = FEATURED_PROJECT_COUNT;
-  const eduCgpaMatch = education?.find((e) => /CGPA/i.test(e.meta ?? ""))?.meta?.match(/CGPA\s*([0-9.]+)/i);
+  const eduCgpaMatch = education
+    ?.find((e) => /CGPA/i.test(e.meta ?? ""))
+    ?.meta?.match(/CGPA\s*([0-9.]+)/i);
   const summaryCgpaMatch = profile.summary.match(/CGPA\s*([0-9.]+)/i);
-  const cgpaValue = (eduCgpaMatch?.[1] || summaryCgpaMatch?.[1]) || "9.39";
+  const cgpaValue = eduCgpaMatch?.[1] || summaryCgpaMatch?.[1] || "9.39";
 
   const [vCardUrl, setVCardUrl] = useState("");
 
@@ -35,7 +42,9 @@ export function About({ avatarUrl }: AboutProps) {
       `FN:${profile.name}`,
       `TITLE:${profile.role}`,
       `EMAIL:${profile.email}`,
-      ...profile.phones.map((p) => `TEL;TYPE=CELL:${p.href.replace("tel:", "")}`),
+      ...profile.phones.map(
+        (p) => `TEL;TYPE=CELL:${p.href.replace("tel:", "")}`,
+      ),
       "END:VCARD",
     ].filter(Boolean);
     const blob = new Blob([lines.join("\n")], {
@@ -50,40 +59,40 @@ export function About({ avatarUrl }: AboutProps) {
   }, []);
 
   return (
-    <section
-      id="about"
-      className="site-container scroll-mt-24"
-    >
+    <section id="about" className="site-container scroll-mt-24">
       <SectionHeading number="01" subtitle="About — A short profile">
         Notebook to <em className="italic">production</em>,<br />
         with a designer&apos;s eye.
       </SectionHeading>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-6">
-        {/* PROFILE — large card */}
-        <article className="lg:col-span-7 lg:row-span-2 card-flat hover-lift p-7 sm:p-9 flex flex-col gap-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Profile */}
+        <article
+          data-reveal
+          className="lg:col-span-7 lg:row-span-2 card-flat p-7 sm:p-9 flex flex-col gap-7"
+        >
           <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
             <div className="flex min-w-0 items-center gap-4">
-              <div className="relative h-16 w-16 overflow-hidden rounded-full border border-foreground/15">
+              <div className="relative h-14 w-14 overflow-hidden rounded-lg border border-border">
                 <Image
                   src={avatarUrl}
                   alt={`${profile.name} — ${profile.role} profile picture`}
                   fill
                   loading="lazy"
-                  sizes="64px"
+                  sizes="56px"
                   className="object-cover"
                 />
               </div>
               <div className="min-w-0">
-                <p className="font-display italic text-2xl leading-tight">
+                <p className="font-display text-2xl leading-tight">
                   {profile.name}
                 </p>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mt-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground mt-1">
                   {profile.role}
                 </p>
               </div>
             </div>
-            <span className="chip-mono">
+            <span className="chip-accent">
               <span className="status-dot" />
               Open to work
             </span>
@@ -93,10 +102,10 @@ export function About({ avatarUrl }: AboutProps) {
             Hello, I&apos;m Pragadeeswaran K — an AI/ML engineer building
             human-centered AI products. I ship reliable machine learning
             systems with clean, production-ready UX, turning quick research
-            experiments into stable products that
-            {" "}<span className="lime-underline">people actually use</span>.
-            My focus is computer vision, agentic systems, and efficient ML
-            on the edge and in the cloud.
+            experiments into stable products that{" "}
+            <span className="accent-underline">people actually use</span>. My
+            focus is computer vision, agentic systems, and efficient ML on the
+            edge and in the cloud.
           </p>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
             Currently pursuing an MSc in Applied Data Science at Heriot-Watt
@@ -106,7 +115,7 @@ export function About({ avatarUrl }: AboutProps) {
             pairing them with thoughtful design so they feel obvious to use.
           </p>
 
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-1.5 pt-1">
             {researchInterests.slice(0, 6).map((tag) => (
               <span key={tag} className="chip-mono">
                 {tag}
@@ -115,9 +124,13 @@ export function About({ avatarUrl }: AboutProps) {
           </div>
         </article>
 
-        {/* STATS */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-6">
-          <div className="card-flat hover-lift p-6 flex flex-col justify-between min-h-[160px]">
+        {/* Stats + journey */}
+        <div className="lg:col-span-5 grid grid-cols-2 gap-5">
+          <div
+            data-reveal
+            style={{ "--index": 1 } as React.CSSProperties}
+            className="card-flat p-6 flex flex-col justify-between min-h-[150px]"
+          >
             <div className="flex items-center justify-between">
               <span className="section-label">Projects</span>
               <Briefcase className="h-4 w-4 text-muted-foreground" />
@@ -126,7 +139,11 @@ export function About({ avatarUrl }: AboutProps) {
               {projectCount}
             </div>
           </div>
-          <div className="card-flat hover-lift p-6 flex flex-col justify-between min-h-[160px]">
+          <div
+            data-reveal
+            style={{ "--index": 2 } as React.CSSProperties}
+            className="card-flat p-6 flex flex-col justify-between min-h-[150px]"
+          >
             <div className="flex items-center justify-between">
               <span className="section-label">CGPA</span>
               <GraduationCap className="h-4 w-4 text-muted-foreground" />
@@ -136,23 +153,30 @@ export function About({ avatarUrl }: AboutProps) {
             </div>
           </div>
 
-          {/* DUAL LOCATION JOURNEY */}
-          <DualLocationJourney />
+          <div
+            data-reveal
+            style={{ "--index": 3 } as React.CSSProperties}
+            className="col-span-2"
+          >
+            <DualLocationJourney />
+          </div>
         </div>
 
-        {/* CONNECT */}
-        <article className="lg:col-span-12 card-flat hover-lift p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-y-6 gap-x-8 items-center">
+        {/* Connect */}
+        <article
+          data-reveal
+          className="lg:col-span-12 card-flat p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-y-6 gap-x-8 items-center"
+        >
           <div className="sm:col-span-7 flex flex-col gap-3">
-            <span className="section-label">/ Connect</span>
-            <p className="font-display italic text-3xl sm:text-4xl leading-tight">
-              Want to <span className="lime-mark">build</span> something?
+            <span className="section-label">Connect</span>
+            <p className="font-display text-3xl sm:text-4xl leading-tight">
+              Want to <em className="italic">build</em> something?
             </p>
-            {/* The display-size lime-mark stays — it's the right register for big text. */}
             <p className="text-muted-foreground max-w-md">
               I&apos;m open to AI/ML projects, research collaborations and
               full-stack engineering — say hi.
             </p>
-            <div className="flex items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <a
                 href={profile.github}
                 target="_blank"
@@ -167,7 +191,7 @@ export function About({ avatarUrl }: AboutProps) {
                 aria-label={`Visit ${profile.name}'s GitHub profile`}
                 className="link-underline inline-flex items-center gap-2 text-sm"
               >
-                <Github className="h-4 w-4" />
+                <GithubLogo className="h-4 w-4" />
                 GitHub — open source
               </a>
               <a
@@ -184,7 +208,7 @@ export function About({ avatarUrl }: AboutProps) {
                 aria-label={`Visit ${profile.name}'s LinkedIn profile`}
                 className="link-underline inline-flex items-center gap-2 text-sm"
               >
-                <Linkedin className="h-4 w-4" />
+                <LinkedinLogo className="h-4 w-4" />
                 LinkedIn — work history
               </a>
             </div>
@@ -194,15 +218,12 @@ export function About({ avatarUrl }: AboutProps) {
             <a
               href={vCardUrl || "#"}
               download="pragadeeswaran.vcf"
-              className="btn-lime"
+              className="btn-primary"
             >
-              <Download className="h-3.5 w-3.5" />
+              <DownloadSimple className="h-3.5 w-3.5" />
               Save Contact
             </a>
-            <a
-              href="#contact"
-              className="btn-ghost-mono"
-            >
+            <a href="#contact" className="btn-secondary">
               Send a message
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>

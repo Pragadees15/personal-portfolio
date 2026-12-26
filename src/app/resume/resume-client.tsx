@@ -5,23 +5,23 @@ import { useRouter } from "next/navigation";
 import { isMobileDevice } from "@/lib/utils";
 import {
   ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  FileDown,
+  ArrowSquareOut,
+  CaretLeft,
+  CaretRight,
+  DownloadSimple,
+  MagnifyingGlassMinus,
+  MagnifyingGlassPlus,
   Printer,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { PdfViewer } from "@/components/PdfViewer";
 import { cn } from "@/lib/utils";
 import { trackResumeDownload } from "@/lib/analytics";
 
 const TOOLBAR_BTN =
-  "shrink-0 inline-flex items-center justify-center gap-2 rounded-md border border-foreground/15 bg-background px-2.5 py-1.5 text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+  "shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-mono uppercase tracking-[0.08em] text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors duration-150 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed";
 
 const STEPPER =
-  "rounded-md border border-foreground/15 bg-background p-1.5 text-foreground hover:border-foreground/40 transition-colors disabled:opacity-30 disabled:cursor-not-allowed";
+  "rounded-lg border border-border bg-card p-1.5 text-foreground hover:border-foreground/40 transition-colors duration-150 active:scale-[0.96] disabled:opacity-30 disabled:cursor-not-allowed";
 
 export default function ResumeClient() {
   const router = useRouter();
@@ -69,32 +69,35 @@ export default function ResumeClient() {
   }
 
   const pageStepper = hasMultiplePages && (
-    <div className="inline-flex items-center gap-1.5 rounded-md border border-foreground/15 bg-background px-1.5 py-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground">
+    <div className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-1.5 py-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground">
       <button
+        type="button"
         onClick={() => setPageNumber((prev) => Math.max(1, prev - 1))}
         disabled={pageNumber === 1}
         aria-label="Previous page"
         className={STEPPER}
       >
-        <ChevronLeft className="h-3 w-3" />
+        <CaretLeft className="h-3 w-3" />
       </button>
       <span className="px-1 tabular-nums text-foreground">
         {String(pageNumber).padStart(2, "0")} / {String(numPages).padStart(2, "0")}
       </span>
       <button
+        type="button"
         onClick={() => setPageNumber((prev) => Math.min(numPages, prev + 1))}
         disabled={pageNumber === numPages}
         aria-label="Next page"
         className={STEPPER}
       >
-        <ChevronRight className="h-3 w-3" />
+        <CaretRight className="h-3 w-3" />
       </button>
     </div>
   );
 
   const zoomStepper = (
-    <div className="inline-flex items-center gap-1.5 rounded-md border border-foreground/15 bg-background px-1.5 py-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground">
+    <div className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-1.5 py-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground">
       <button
+        type="button"
         onClick={() =>
           setZoom((prev) =>
             Math.max(MIN_ZOOM, parseFloat((prev - ZOOM_STEP).toFixed(2))),
@@ -104,12 +107,13 @@ export default function ResumeClient() {
         aria-label="Zoom out"
         className={STEPPER}
       >
-        <ZoomOut className="h-3 w-3" />
+        <MagnifyingGlassMinus className="h-3 w-3" />
       </button>
       <span className="px-1 min-w-[2.5rem] text-center tabular-nums text-foreground">
         {zoomDisplay}%
       </span>
       <button
+        type="button"
         onClick={() =>
           setZoom((prev) =>
             Math.min(MAX_ZOOM, parseFloat((prev + ZOOM_STEP).toFixed(2))),
@@ -119,7 +123,7 @@ export default function ResumeClient() {
         aria-label="Zoom in"
         className={STEPPER}
       >
-        <ZoomIn className="h-3 w-3" />
+        <MagnifyingGlassPlus className="h-3 w-3" />
       </button>
     </div>
   );
@@ -133,7 +137,7 @@ export default function ResumeClient() {
           rel="noopener noreferrer"
           className={cn(TOOLBAR_BTN, "px-3 py-2.5")}
         >
-          <ExternalLink className="h-3.5 w-3.5" />
+          <ArrowSquareOut className="h-3.5 w-3.5" />
           Open
         </a>
         <a
@@ -142,7 +146,7 @@ export default function ResumeClient() {
           onClick={() => trackResumeDownload("resume_page_mobile")}
           className={cn(TOOLBAR_BTN, "px-3 py-2.5")}
         >
-          <FileDown className="h-3.5 w-3.5" />
+          <DownloadSimple className="h-3.5 w-3.5" />
           Download
         </a>
       </div>
@@ -163,7 +167,7 @@ export default function ResumeClient() {
     >
       {/* Editorial top bar */}
       <div className="site-container sticky top-0 z-10 py-3 sm:py-4">
-        <div className="rounded-md border border-foreground/15 bg-background/85 backdrop-blur-md">
+        <div className="rounded-xl border border-border bg-background/85 backdrop-blur-md">
           <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-2.5 sm:py-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -175,13 +179,13 @@ export default function ResumeClient() {
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Back</span>
               </button>
-              <div className="hidden sm:flex items-baseline gap-3 min-w-0">
+              <div className="hidden xl:flex items-baseline gap-3 min-w-0">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground tabular-nums">
                   §
                 </span>
-                <h1 className="font-display italic text-xl leading-none truncate">
+                <span className="font-display italic text-xl leading-none truncate">
                   Resume
-                </h1>
+                </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   — PRAGADEESWARAN K
                 </span>
@@ -195,7 +199,7 @@ export default function ResumeClient() {
                 rel="noreferrer"
                 className={TOOLBAR_BTN}
               >
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ArrowSquareOut className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Open</span>
               </a>
               <a
@@ -204,7 +208,7 @@ export default function ResumeClient() {
                 onClick={() => trackResumeDownload("resume_page_toolbar")}
                 className={TOOLBAR_BTN}
               >
-                <FileDown className="h-3.5 w-3.5" />
+                <DownloadSimple className="h-3.5 w-3.5" />
                 <span className="hidden md:inline">Download</span>
               </a>
               <button
@@ -229,7 +233,7 @@ export default function ResumeClient() {
       <div className="site-container pb-6">
         <div
           className={cn(
-            "relative w-full overflow-hidden rounded-md border border-foreground/10 bg-secondary",
+            "relative w-full overflow-hidden rounded-xl border border-border bg-secondary/60",
             isMobile
               ? "h-[64svh] min-h-[420px] max-h-[540px]"
               : "h-[calc(100dvh-5.5rem)]",
@@ -251,7 +255,7 @@ export default function ResumeClient() {
 
       {/* Mobile bottom dock */}
       {isMobile && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-foreground/15 bg-background/95 backdrop-blur-md px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 backdrop-blur-md px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
           {mobileControls}
         </div>
       )}

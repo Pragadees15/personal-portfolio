@@ -9,14 +9,10 @@ import HyperModeToggle from "@/components/HyperModeToggle";
 import CommandPalette from "@/components/CommandPalette";
 import RecruiterModal from "@/components/RecruiterModal";
 import { profile } from "@/data/resume";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { getGithubUsernameFromUrl } from "@/lib/github";
+import { IconProvider } from "@/components/IconProvider";
+import { RevealObserver } from "@/components/RevealObserver";
 import { getSiteUrl } from "@/lib/site";
-import {
-  getPersonSchema,
-  getProfilePageSchema,
-  getWebsiteSchema,
-} from "@/lib/seo";
+import { getPersonSchema, getWebsiteSchema } from "@/lib/seo";
 
 export const viewport = {
   width: "device-width",
@@ -24,8 +20,8 @@ export const viewport = {
   maximumScale: 5,
   viewportFit: "cover" as const,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0B0A" },
+    { media: "(prefers-color-scheme: light)", color: "#FBFBFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0E0D" },
   ],
 };
 
@@ -49,8 +45,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const githubUsername = getGithubUsernameFromUrl(profile.github);
-const avatarUrl = `https://avatars.githubusercontent.com/${githubUsername}?size=400&v=4`;
 const siteUrl = getSiteUrl();
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
@@ -188,11 +182,17 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/site.webmanifest",
+  formatDetection: {
+    telephone: false,
+    date: false,
+    address: false,
+    email: false,
+  },
   other: {
-    "msapplication-TileColor": "#FAFAF7",
+    "msapplication-TileColor": "#FBFBFA",
     "apple-mobile-web-app-capable": "yes",
     "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-status-bar-style": "default",
     "article:author": "Pragadeeswaran K",
     "profile:first_name": "Pragadeeswaran",
     "profile:last_name": "K",
@@ -248,19 +248,13 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getPersonSchema(siteUrl, avatarUrl)),
+            __html: JSON.stringify(getPersonSchema(siteUrl, `${siteUrl}/avatar`)),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(getWebsiteSchema(siteUrl)),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getProfilePageSchema(siteUrl, avatarUrl)),
           }}
         />
       </head>
@@ -275,7 +269,9 @@ export default function RootLayout({
         </a>
         <noscript>
           <div style={{ padding: "2rem", fontFamily: "system-ui, sans-serif", maxWidth: "640px", margin: "0 auto" }}>
-            <h1>Pragadeeswaran K — AI/ML Engineer</h1>
+            <p style={{ fontSize: "1.5rem", fontWeight: 600 }}>
+              Pragadeeswaran K — AI/ML Engineer
+            </p>
             <p>
               AI/ML engineer building human-centered AI. Focused on computer
               vision, deep learning, reinforcement learning and efficient ML
@@ -292,15 +288,16 @@ export default function RootLayout({
             </ul>
           </div>
         </noscript>
-        <SmoothScroll>
-          <ThemeProvider>
+        <ThemeProvider>
+          <IconProvider>
             <HyperModeToggle />
             <CommandPalette />
             <RecruiterModal />
             <Background />
+            <RevealObserver />
             {children}
-          </ThemeProvider>
-        </SmoothScroll>
+          </IconProvider>
+        </ThemeProvider>
       </body>
       {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>

@@ -12,7 +12,7 @@ Contact: https://pragadeesportfolio.vercel.app/#contact
 Last update: 2026
 Standards: HTML5, CSS, ES2022, llms.txt
 LLM: /llms.txt (index) · /llms-full.txt (full text)
-Components: React 19, Next.js 16, Tailwind CSS 4, GSAP, Framer Motion
+Components: React 19, Next.js 16, Tailwind CSS 4, Phosphor Icons, react-pdf
 Software: Cursor, VS Code, Figma
 Hosting: Vercel
 Fonts: Instrument Serif, Geist, JetBrains Mono
