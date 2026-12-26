@@ -1,20 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import dynamic from "next/dynamic";
-import { Code, Graph, SquaresFour } from "@phosphor-icons/react";
-import { skillsGrouped } from "@/data/resume";
+import { Code } from "@phosphor-icons/react";
+import { projects, skillsGrouped } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
-
-const SkillMap = dynamic(() => import("@/components/SkillMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-[460px] w-full rounded-xl border border-border bg-secondary/30 animate-pulse" />
-  ),
-});
 
 function getSkillIconUrl(skill: string): string {
   const k = skill.toLowerCase();
@@ -122,15 +113,80 @@ function Marquee({
   );
 }
 
+function SkillItem({ skill }: { skill: string }) {
+  const filterProjects = () => {
+    window.dispatchEvent(
+      new CustomEvent<string>("projects:set-query", { detail: skill }),
+    );
+    const el = document.getElementById("projects");
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={filterProjects}
+      title={`Show projects using ${skill}`}
+      className="group inline-flex items-center gap-2 py-1 text-left font-mono text-xs uppercase tracking-[0.08em] text-foreground/80 transition-colors duration-150 hover:text-foreground focus-visible:outline-offset-4"
+    >
+      <SkillIcon skill={skill} size={14} />
+      <span className="border-b border-transparent pb-0.5 transition-colors duration-150 group-hover:border-foreground">
+        {skill}
+      </span>
+    </button>
+  );
+}
+
+const LAYERS = [
+  {
+    key: "languages",
+    index: "01",
+    title: "Languages",
+    description: "The syntax I think in.",
+  },
+  {
+    key: "aiMl",
+    index: "02",
+    title: "AI / ML",
+    description: "Models, training, and inference.",
+  },
+  {
+    key: "dataScience",
+    index: "03",
+    title: "Data Science",
+    description: "Analysis, statistics, and the numbers behind the models.",
+  },
+  {
+    key: "web",
+    index: "04",
+    title: "Web",
+    description: "Interfaces, APIs, and the product layer.",
+  },
+  {
+    key: "cloudDevops",
+    index: "05",
+    title: "Cloud / DevOps",
+    description: "Shipping, running, and keeping it online.",
+  },
+  {
+    key: "tools",
+    index: "06",
+    title: "Tools",
+    description: "The daily workflow — notebooks, editors, and utilities.",
+  },
+] as const;
+
 export function Skills() {
-  const groups: { title: string; index: string }[] = [
-    { title: "Languages", index: "L" },
-    { title: "AI / ML", index: "A" },
-    { title: "Data Science", index: "D" },
-    { title: "Web", index: "W" },
-    { title: "Cloud / DevOps", index: "C" },
-    { title: "Tools", index: "T" },
-  ];
+  const layers = LAYERS.map((layer) => ({
+    ...layer,
+    skills: skillsGrouped[layer.key],
+  }));
+  const totalSkills = layers.reduce((sum, layer) => sum + layer.skills.length, 0);
 
   const row1 = [
     ...skillsGrouped.languages,
@@ -143,8 +199,6 @@ export function Skills() {
     ...skillsGrouped.tools,
   ];
 
-  const [viewMode, setViewMode] = useState<"marquee" | "graph">("marquee");
-
   return (
     <section id="skills" className="site-container scroll-mt-24 overflow-hidden">
       <SectionHeading number="03" subtitle="Stack — Tools of the trade">
@@ -154,70 +208,76 @@ export function Skills() {
 
       <div
         data-reveal
-        className="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4 text-sm"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 items-end"
       >
-        {groups.map((g) => (
-          <div key={g.title} className="flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-              {g.index}
-            </span>
-            <span className="font-display italic">{g.title}</span>
+        <p className="lg:col-span-7 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
+          {totalSkills} tools across {layers.length} layers — from data
+          wrangling and model training to interfaces and deployment. Click any
+          tool to see the work it shipped in.
+        </p>
+
+        <dl className="lg:col-span-5 flex flex-wrap items-end gap-x-8 gap-y-4 lg:justify-end">
+          {[
+            { value: totalSkills, label: "Tools" },
+            { value: layers.length, label: "Layers" },
+            { value: projects.length, label: "Shipped projects" },
+          ].map((stat) => (
+            <div key={stat.label} className="flex flex-col gap-1">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display text-4xl leading-none tabular-nums">
+                {String(stat.value).padStart(2, "0")}
+              </dd>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Kinetic ticker — decorative, the ledger below carries the content */}
+      <div
+        aria-hidden="true"
+        className="my-10 sm:my-12 flex flex-col gap-3"
+      >
+        <Marquee items={row1} direction="left" durationSec={46} />
+        <Marquee items={row2} direction="right" durationSec={54} />
+      </div>
+
+      {/* Stack ledger */}
+      <div className="border-t border-border">
+        {layers.map((layer, i) => (
+          <div
+            key={layer.key}
+            data-reveal
+            style={{ "--index": i % 3 } as React.CSSProperties}
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4 border-b border-border py-7 sm:py-8"
+          >
+            <div className="lg:col-span-3 flex flex-col gap-2">
+              <div className="flex items-baseline justify-between gap-3 lg:justify-start">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                  {layer.index}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums lg:ml-auto">
+                  {String(layer.skills.length).padStart(2, "0")} tools
+                </span>
+              </div>
+              <h3 className="font-display text-2xl sm:text-[1.75rem] leading-none">
+                <span className="italic">{layer.title}</span>
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+                {layer.description}
+              </p>
+            </div>
+
+            <div className="lg:col-span-9 lg:border-l lg:border-border lg:pl-8 flex flex-wrap content-start gap-x-6 gap-y-2.5">
+              {layer.skills.map((skill) => (
+                <SkillItem key={skill} skill={skill} />
+              ))}
+            </div>
           </div>
         ))}
       </div>
-
-      {/* View mode toggle */}
-      <div
-        data-reveal
-        className="flex flex-wrap items-center justify-between gap-3 mb-8"
-      >
-        <span className="section-label">Presentation</span>
-        <div className="inline-flex max-w-full rounded-lg border border-border p-1 bg-secondary/50">
-          <button
-            type="button"
-            onClick={() => setViewMode("marquee")}
-            aria-pressed={viewMode === "marquee"}
-            className={cn(
-              "flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.08em] rounded-md transition-colors duration-150",
-              viewMode === "marquee"
-                ? "bg-foreground text-background font-semibold"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <SquaresFour className="h-3.5 w-3.5 shrink-0" />
-            <span>Tape Grid</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("graph")}
-            aria-pressed={viewMode === "graph"}
-            className={cn(
-              "flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.08em] rounded-md transition-colors duration-150",
-              viewMode === "graph"
-                ? "bg-foreground text-background font-semibold"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Graph className="h-3.5 w-3.5 shrink-0" />
-            <span>Interactive Graph</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="rule-h" />
-
-      {viewMode === "marquee" ? (
-        <div className="my-10 flex flex-col gap-4">
-          <Marquee items={row1} direction="left" durationSec={46} />
-          <Marquee items={row2} direction="right" durationSec={54} />
-        </div>
-      ) : (
-        <div className="my-8">
-          <SkillMap />
-        </div>
-      )}
-
-      <div className="rule-h" />
     </section>
   );
 }
