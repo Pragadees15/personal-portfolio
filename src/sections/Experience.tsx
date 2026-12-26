@@ -208,8 +208,7 @@ export function Experience() {
   return (
     <section id="experience" className="site-container scroll-mt-24">
       <SectionHeading number="05" subtitle="Experience — Where I've shipped">
-        From <em className="italic">firmware</em> to{" "}
-        <em className="italic">applied AI</em>.
+        A <em className="italic">working</em> history.
       </SectionHeading>
 
       <div className="border-t border-border">
