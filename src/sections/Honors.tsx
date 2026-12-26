@@ -1,230 +1,225 @@
-"use client";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  CalendarBlank,
-  Medal,
-  Trophy,
-} from "@phosphor-icons/react";
-
-import { honors } from "@/data/resume";
+import { portfolioHonors } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ShowMore } from "@/components/ShowMore";
-import { SimpleIcon } from "@/components/SimpleIcon";
-import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
-/* eslint-disable @next/next/no-img-element */
 
-type LogoCandidate = {
-  src: string;
-  alt: string;
-  kind: "mask" | "plate";
-};
+type HonorObjectKind = "medal" | "certificates";
 
-function getHonorLogoCandidates(
-  ...parts: Array<string | undefined>
-): LogoCandidate[] {
-  const k = parts.filter(Boolean).join(" ").toLowerCase();
-  if (!k) return [];
-
-  if (k.includes("nptel")) {
-    return [{ src: "/logos/nptel.jpeg", alt: "NPTEL", kind: "plate" }];
+function getHonorObject(title: string): HonorObjectKind {
+  const t = title.toLowerCase();
+  if (t.includes("certif") || t.includes("cloud") || t.includes("nptel")) {
+    return "certificates";
   }
-  if (k.includes("srm") || k.includes("cgpa")) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
-  }
-  if (k.includes("aws")) {
-    return [{ src: simpleIcon("amazonaws"), alt: "AWS", kind: "mask" }];
-  }
-  if (k.includes("oracle")) {
-    return [{ src: simpleIcon("oracle"), alt: "Oracle", kind: "mask" }];
-  }
-  if (k.includes("aicte")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/aicte-india.org",
-        alt: "AICTE",
-        kind: "plate",
-      },
-    ];
-  }
-  if (
-    k.includes("hackathon") ||
-    k.includes("hackstreet") ||
-    k.includes("webathon") ||
-    k.includes("digithon")
-  ) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
-  }
-  if (k.includes("experience kits") || k.includes("github")) {
-    return [{ src: simpleIcon("github"), alt: "GitHub", kind: "mask" }];
-  }
-  return [];
+  return "medal";
 }
 
-function HonorLogo({
-  title,
-  issuer,
-  size = 56,
-}: {
-  title: string;
-  issuer?: string;
-  size?: number;
-}) {
-  const candidates = getHonorLogoCandidates(title, issuer);
-  const [index, setIndex] = useState(0);
-  const [exhausted, setExhausted] = useState(candidates.length === 0);
-  const boxStyle = { width: size, height: size };
-
-  if (exhausted) {
-    return (
-      <div
-        className="flex items-center justify-center rounded-lg border border-border bg-secondary/50 text-foreground shrink-0"
-        style={boxStyle}
-      >
-        <Trophy className="h-1/2 w-1/2" />
-      </div>
-    );
-  }
-
-  const candidate = candidates[index];
-  if (!candidate) {
-    return (
-      <div
-        className="flex items-center justify-center rounded-lg border border-border bg-secondary/50 text-foreground shrink-0"
-        style={boxStyle}
-      >
-        <Trophy className="h-1/2 w-1/2" />
-      </div>
-    );
-  }
-
-  if (candidate.kind === "mask") {
-    return (
-      <div
-        className="flex items-center justify-center rounded-lg border border-border bg-card shrink-0"
-        style={boxStyle}
-      >
-        <SimpleIcon
-          src={candidate.src}
-          label={candidate.alt}
-          fallback={Trophy}
-          className="text-foreground"
-          style={{ width: size * 0.5, height: size * 0.5 }}
-          onError={() => {
-            if (index + 1 < candidates.length) setIndex(index + 1);
-            else setExhausted(true);
-          }}
-        />
-      </div>
-    );
-  }
-
+function MedalObject() {
   return (
-    <div
-      className={cn(
-        "logo-plate flex items-center justify-center rounded-lg overflow-hidden p-2 shrink-0",
-      )}
-      style={boxStyle}
-    >
-      <img
-        src={candidate.src}
-        alt={candidate.alt}
-        onError={() => {
-          if (index + 1 < candidates.length) setIndex(index + 1);
-          else setExhausted(true);
-        }}
-        className="h-full w-full object-contain"
+    <svg viewBox="0 0 120 140" className="h-full w-auto" aria-hidden="true">
+      <path
+        d="M34 6 L48 6 L60 40 L72 6 L86 6 L68 60 L52 60 Z"
+        fill="var(--pastel-green-bg)"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
       />
-    </div>
+      <circle
+        cx="60"
+        cy="100"
+        r="40"
+        fill="var(--pastel-green-bg)"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <circle
+        cx="60"
+        cy="100"
+        r="32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.75"
+        strokeDasharray="2 3"
+        opacity="0.5"
+      />
+      <path
+        d="M60 84 L64.1 94.3 L75.2 95.1 L66.7 102.2 L69.4 112.9 L60 107 L50.6 112.9 L53.3 102.2 L44.8 95.1 L55.9 94.3 Z"
+        fill="var(--pastel-green-fg)"
+      />
+    </svg>
   );
 }
 
-function HonorCard({
+function CertificatesObject() {
+  return (
+    <svg viewBox="0 0 120 140" className="h-full w-auto" aria-hidden="true">
+      <rect
+        x="20"
+        y="36"
+        width="80"
+        height="96"
+        rx="4"
+        transform="rotate(-7 60 84)"
+        fill="var(--pastel-blue-bg)"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <rect
+        x="20"
+        y="36"
+        width="80"
+        height="96"
+        rx="4"
+        transform="rotate(4 60 84)"
+        fill="var(--pastel-blue-bg)"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <rect
+        x="20"
+        y="36"
+        width="80"
+        height="96"
+        rx="4"
+        fill="var(--card)"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M32 54 H76 M32 64 H66 M32 74 H76 M32 84 H58"
+        stroke="currentColor"
+        strokeWidth="0.75"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+      <circle
+        cx="78"
+        cy="108"
+        r="11"
+        fill="var(--pastel-blue-bg)"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <circle
+        cx="78"
+        cy="108"
+        r="6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.75"
+        strokeDasharray="1.5 2.5"
+        opacity="0.6"
+      />
+    </svg>
+  );
+}
+
+function HonorObject({ kind }: { kind: HonorObjectKind }) {
+  if (kind === "certificates") return <CertificatesObject />;
+  return <MedalObject />;
+}
+
+function HonorShelf({
   honor,
   index,
 }: {
-  honor: (typeof honors)[0];
+  honor: (typeof portfolioHonors)[number];
   index: number;
 }) {
-  const numeral = String(index + 1).padStart(2, "0");
+  const kind = getHonorObject(honor.title);
 
   return (
     <article
       data-reveal
-      style={{ "--index": index % 2 } as React.CSSProperties}
-      className="card-flat hover-lift group p-7 sm:p-8 flex flex-col gap-6 min-h-[320px]"
+      style={{ "--index": index % 3 } as React.CSSProperties}
+      className="group flex flex-col"
     >
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <HonorLogo title={honor.title} issuer={honor.issuer} size={56} />
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-              No. {numeral}
-            </span>
-            <h3 className="mt-1 font-display text-2xl sm:text-[1.75rem] leading-tight">
-              <span className="italic">{honor.title}</span>
-            </h3>
-          </div>
+      {/* Object resting on the shelf */}
+      <div className="flex h-40 items-end justify-center sm:h-48">
+        <div className="h-32 text-foreground transition-transform duration-300 ease-out group-hover:-translate-y-1.5 sm:h-40">
+          <HonorObject kind={kind} />
         </div>
-      </header>
-
-      <div className="flex flex-wrap items-center gap-1.5 text-xs min-w-0 max-w-full">
-        {honor.issuer && (
-          <span className="chip-mono max-w-full whitespace-normal text-left leading-snug">
-            <Medal className="h-3 w-3 shrink-0" />
-            {honor.issuer}
-          </span>
-        )}
-        {honor.date && (
-          <span className="chip-mono">
-            <CalendarBlank className="h-3 w-3" />
-            {honor.date}
-          </span>
-        )}
       </div>
 
-      <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-prose">
-        {honor.description}
-      </p>
+      {/* Shelf */}
+      <div aria-hidden className="relative h-px w-full bg-foreground/15">
+        <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-foreground/[0.06] to-transparent" />
+      </div>
 
-      {honor.highlights && honor.highlights.length > 0 && (
-        <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4">
-          {honor.highlights.map((h) => (
-            <div key={h.label} className="flex flex-col gap-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {h.label}
-              </span>
-              <span className="font-display text-xl">{h.value}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      <footer className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-        <div className="flex flex-wrap gap-1.5 min-w-0 max-w-full">
-          {honor.tags?.map((tag, i) => (
-            <span
-              key={i}
-              className="chip-mono max-w-full whitespace-normal text-left leading-snug"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        {honor.link && (
-          <a
-            href={honor.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground link-underline"
-          >
-            View proof
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-          </a>
+      {/* Plaque */}
+      <div
+        className={cn(
+          "flex flex-1 flex-col pt-6 lg:px-6",
+          index === 0 && "lg:pl-0",
+          index === portfolioHonors.length - 1 && "lg:pr-0",
         )}
-      </footer>
+      >
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          {honor.date && (
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+              {honor.date}
+            </span>
+          )}
+        </div>
+
+        <h3 className="mt-3 font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.08]">
+          <span className="italic">{honor.title}</span>
+        </h3>
+
+        {honor.issuer && (
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+            {honor.issuer}
+          </p>
+        )}
+
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          {honor.description}
+        </p>
+
+        {honor.highlights && honor.highlights.length > 0 && (
+          <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-border pt-4">
+            {honor.highlights.map((highlight) => (
+              <div key={highlight.label} className="flex flex-col gap-1">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {highlight.label}
+                </dt>
+                <dd className="font-display text-lg leading-tight">
+                  {highlight.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            {honor.tags?.map((tag, i) => (
+              <li key={tag} className="inline-flex items-center gap-2">
+                {tag}
+                {honor.tags && i < honor.tags.length - 1 && (
+                  <span aria-hidden className="text-foreground/25">
+                    ·
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          {honor.link && (
+            <a
+              href={honor.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline inline-flex min-h-6 shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground"
+            >
+              View proof
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+      </div>
     </article>
   );
 }
@@ -237,12 +232,20 @@ export function Honors() {
         {" & big lessons."}
       </SectionHeading>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <ShowMore initial={2} noun="honors">
-          {honors.map((honor, index) => (
-            <HonorCard key={honor.title} honor={honor} index={index} />
-          ))}
-        </ShowMore>
+      <div
+        data-reveal
+        className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+      >
+        <span className="section-label">The cabinet</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+          {String(portfolioHonors.length).padStart(2, "0")} honors · 2022 — 2026
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-2 lg:gap-y-0">
+        {portfolioHonors.map((honor, index) => (
+          <HonorShelf key={honor.title} honor={honor} index={index} />
+        ))}
       </div>
     </section>
   );

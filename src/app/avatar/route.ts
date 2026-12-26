@@ -29,7 +29,10 @@ export async function GET(req: Request) {
         }
 
         const arrayBuffer = await response.arrayBuffer();
-        const contentType = response.headers.get('content-type') || 'image/png';
+        const upstreamType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+        const contentType = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(upstreamType)
+            ? upstreamType
+            : 'image/png';
 
         return new NextResponse(arrayBuffer, {
             headers: {

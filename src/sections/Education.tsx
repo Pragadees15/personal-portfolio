@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
-  CalendarBlank,
   GraduationCap,
   MapPin,
   Sparkle,
@@ -11,7 +10,6 @@ import {
 
 import { education } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
-import { cn } from "@/lib/utils";
 
 type LogoCandidate = { src: string; alt: string };
 
@@ -79,94 +77,210 @@ function getGradeInfo(meta?: string) {
   return null;
 }
 
-function EducationRow({
+function splitMeta(meta?: string) {
+  if (!meta) return [];
+  return meta
+    .split(/[|•]/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function getSealRing(institution: string, year: string) {
+  const k = institution.toLowerCase();
+  if (k.includes("heriot")) {
+    return `HERIOT-WATT · EDINBURGH · CLASS OF ${year} · `;
+  }
+  if (k.includes("srm")) {
+    return `SRMIST · CHENNAI · CLASS OF ${year} · `;
+  }
+  return `${institution.toUpperCase()} · CLASS OF ${year} · `;
+}
+
+function DiplomaSeal({
+  year,
+  label,
+  ring,
+  inProgress = false,
+}: {
+  year: string;
+  label: string;
+  ring: string;
+  inProgress?: boolean;
+}) {
+  const radius = 41;
+  const circumference = 2 * Math.PI * radius;
+  const pathId = `diploma-seal-${year}`;
+
+  return (
+    <svg
+      viewBox="0 0 112 112"
+      aria-hidden="true"
+      className="ml-auto h-20 w-20 shrink-0 -rotate-6 text-foreground sm:h-28 sm:w-28"
+    >
+      <defs>
+        <path
+          id={pathId}
+          d={`M 56,56 m -${radius},0 a ${radius},${radius} 0 1,1 ${
+            radius * 2
+          },0 a ${radius},${radius} 0 1,1 -${radius * 2},0`}
+        />
+      </defs>
+      <circle
+        cx="56"
+        cy="56"
+        r="54"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <circle
+        cx="56"
+        cy="56"
+        r="48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.75"
+        strokeDasharray={inProgress ? "2 3" : undefined}
+        opacity={inProgress ? 0.6 : 0.35}
+      />
+      <text
+        className="fill-current font-mono text-[7px] uppercase"
+        style={{ letterSpacing: "0.14em" }}
+      >
+        <textPath
+          href={`#${pathId}`}
+          startOffset="0"
+          textLength={circumference}
+          lengthAdjust="spacing"
+        >
+          {ring}
+        </textPath>
+      </text>
+      <text
+        x="56"
+        y="60"
+        textAnchor="middle"
+        className="fill-current font-display text-[26px] italic"
+      >
+        {year}
+      </text>
+      <text
+        x="56"
+        y="74"
+        textAnchor="middle"
+        className="fill-current font-mono text-[6px] uppercase"
+        style={{ letterSpacing: "0.18em" }}
+      >
+        {label}
+      </text>
+    </svg>
+  );
+}
+
+function EducationDiploma({
   item,
   index,
-  isLast,
 }: {
-  item: (typeof education)[0];
+  item: (typeof education)[number];
   index: number;
-  isLast: boolean;
 }) {
   const grade = getGradeInfo(item.meta);
   const isPursuing = /(expected|pursuing|present|started)/i.test(
     item.meta ?? "",
   );
+  const metaParts = splitMeta(item.meta).filter(
+    (part) => !(grade && /cgpa/i.test(part)),
+  );
+  const endYear = item.period?.match(/(\d{4})\s*$/)?.[1] ?? "";
+  const sealYear = endYear || (isPursuing ? "2027" : "2026");
+  const bigValue = grade ? grade.value : sealYear;
+  const bigSuffix = grade ? `/ ${grade.max}` : "Expected";
+  const bigLabel = grade ? grade.label : "Graduation";
 
   return (
     <article
       data-reveal
-      style={{ "--index": index } as React.CSSProperties}
-      className={cn(
-        "grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-5 py-9 sm:py-11",
-        !isLast && "border-b border-border",
-      )}
+      style={{ "--index": index % 3 } as React.CSSProperties}
+      className="relative border border-border p-7 sm:p-9"
     >
-      <div className="sm:col-span-1 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-          0{index + 1}
-        </span>
-        {isPursuing && <span className="status-dot sm:mt-2" />}
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-2 border border-border opacity-60"
+      />
 
-      <div className="sm:col-span-7 flex items-start gap-5">
-        <InstitutionLogo name={item.institution} size={60} />
-        <div className="flex-1">
-          <h3 className="font-display text-2xl sm:text-3xl leading-tight">
-            <span className="italic">{item.degree}</span>
-          </h3>
-          <p className="mt-2 text-sm text-muted-foreground inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-1.5">
-              <GraduationCap className="h-3.5 w-3.5" />
-              {item.institution}
+      <div className="relative flex h-full flex-col gap-8">
+        <header className="flex items-baseline justify-between gap-4">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+              {String(index + 1).padStart(2, "0")}
             </span>
-            {item.location && (
-              <>
-                <span aria-hidden>·</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {item.location}
-                </span>
-              </>
-            )}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            <span className="chip-mono">
-              <CalendarBlank className="h-3 w-3" />
-              {item.period ||
-                item.meta?.match(/\b20\d{2}\b/)?.[0] ||
-                "Present"}
-            </span>
-            {isPursuing && (
-              <span className="chip-accent">
-                <Sparkle className="h-3 w-3" />
-                Currently pursuing
+            <span className="section-label">Diploma</span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+            {item.period}
+          </span>
+        </header>
+
+        <div className="flex items-start gap-5">
+          <InstitutionLogo name={item.institution} size={56} />
+          <div className="min-w-0">
+            <h3 className="font-display text-[clamp(1.75rem,2.4vw,2.25rem)] leading-[1.05]">
+              <span className="italic">{item.degree}</span>
+            </h3>
+            <p className="mt-2 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <GraduationCap className="h-3.5 w-3.5" />
+                {item.institution}
               </span>
-            )}
+              {item.location && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {item.location}
+                  </span>
+                </>
+              )}
+            </p>
           </div>
         </div>
-      </div>
 
-      <div className="sm:col-span-4 flex items-end justify-start sm:justify-end">
-        {grade ? (
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-6xl sm:text-7xl tabular-nums leading-none">
-              {grade.value}
-            </span>
-            <div className="flex flex-col">
-              <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                / {grade.max}
+        {metaParts.length > 0 && (
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            {metaParts.join(" · ")}
+          </p>
+        )}
+
+        <footer className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-border pt-6">
+          <div>
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-5xl leading-none tabular-nums sm:text-6xl">
+                {bigValue}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {grade.label}
+              <div className="flex flex-col">
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  {bigSuffix}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {bigLabel}
+                </span>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <span className="chip-accent">
+                <Sparkle className="h-3 w-3" />
+                {isPursuing ? "Currently pursuing" : "Top decile"}
               </span>
             </div>
           </div>
-        ) : (
-          <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.12em]">
-            {isPursuing ? "In Progress" : "Completed"}
-          </span>
-        )}
+
+          <DiplomaSeal
+            year={sealYear}
+            label={isPursuing ? "Expected" : "Graduated"}
+            ring={getSealRing(item.institution, sealYear)}
+            inProgress={isPursuing}
+          />
+        </footer>
       </div>
     </article>
   );
@@ -179,14 +293,21 @@ export function Education() {
         Where I learned to <em className="italic">think</em>.
       </SectionHeading>
 
-      <div className="border-t border-border">
+      <div
+        data-reveal
+        className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+      >
+        <p className="font-display text-xl italic leading-snug text-muted-foreground sm:text-2xl">
+          Two degrees, two cities — Chennai to Edinburgh.
+        </p>
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+          {String(education.length).padStart(2, "0")} degrees · 2022 — 2027
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {education.map((item, index) => (
-          <EducationRow
-            key={item.degree}
-            item={item}
-            index={index}
-            isLast={index === education.length - 1}
-          />
+          <EducationDiploma key={item.degree} item={item} index={index} />
         ))}
       </div>
     </section>

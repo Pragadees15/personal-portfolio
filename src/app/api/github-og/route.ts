@@ -57,7 +57,10 @@ export async function GET(req: NextRequest) {
         }
 
         const buffer = await res.arrayBuffer();
-        const contentType = res.headers.get("content-type") ?? "image/png";
+        const upstreamType = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+        const contentType = ["image/png", "image/jpeg", "image/webp", "image/gif"].includes(upstreamType)
+            ? upstreamType
+            : "image/png";
 
         return new NextResponse(buffer, {
             status: 200,

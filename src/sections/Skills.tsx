@@ -222,14 +222,13 @@ export function Skills() {
             { value: layers.length, label: "Layers" },
             { value: projects.length, label: "Shipped projects" },
           ].map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1">
-              <dt className="sr-only">{stat.label}</dt>
+            <div key={stat.label} className="flex flex-col-reverse gap-1">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                {stat.label}
+              </dt>
               <dd className="font-display text-4xl leading-none tabular-nums">
                 {String(stat.value).padStart(2, "0")}
               </dd>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {stat.label}
-              </span>
             </div>
           ))}
         </dl>

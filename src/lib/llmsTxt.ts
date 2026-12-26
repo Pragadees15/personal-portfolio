@@ -9,6 +9,11 @@ import {
   researchInterests,
   skillsGrouped,
 } from "@/data/resume";
+import {
+  portfolioCertifications,
+  portfolioHonors,
+  portfolioLeadership,
+} from "@/data/portfolio";
 import { faqs } from "@/data/faq";
 import { getSiteUrl } from "@/lib/site";
 
@@ -68,7 +73,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
   ).map(
     (key) => `- ${SKILL_GROUP_LABELS[key]}: ${skillsGrouped[key].join(", ")}`,
   );
-  const certLines = certifications.map((cert) => {
+  const certLines = portfolioCertifications.map((cert) => {
     const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
     const dates = [
       cert.issued ? `Issued ${cert.issued}` : "",
@@ -107,8 +112,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     "## Highlights",
     "- CGPA 9.39/10 (Top Decile) — B.Tech Artificial Intelligence, SRMIST",
     "- Pursuing M.Sc. Applied Data Science at Heriot-Watt University, Edinburgh (2026–2027)",
-    `- ${certifications.length} credentials across NPTEL, AWS, Oracle Cloud, and SRMIST hackathons`,
-    "- First Prize — Pentathon 2.0 & CINTEL Digithon (2025)",
+    `- ${portfolioCertifications.length} certifications across NPTEL, AWS, and Oracle Cloud`,
     "- Open-source: Acadion Mobile, EduSmartBot, Seat Finder, Self-Driving Car, Fake News Detector",
     "",
     "## Education",
@@ -123,7 +127,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     "## Skills",
     ...skillLines,
     "",
-    `## Certifications (${certifications.length})`,
+    `## Certifications (${portfolioCertifications.length})`,
     ...certLines,
     "",
     `## Selected Projects (${featuredProjects.length} featured / ${projects.length} total)`,
@@ -239,7 +243,18 @@ export function buildProjectsMd(siteUrl = getSiteUrl()): string {
   ].join("\n");
 }
 
-export function buildResumeMd(siteUrl = getSiteUrl()): string {
+export function buildResumeMd(
+  siteUrl = getSiteUrl(),
+  options: { portfolio?: boolean } = {},
+): string {
+  const certSource = options.portfolio
+    ? portfolioCertifications
+    : certifications;
+  const honorSource = options.portfolio ? portfolioHonors : honors;
+  const leadershipSource = options.portfolio
+    ? portfolioLeadership
+    : leadership;
+
   const experience = experiences
     .map((item) => {
       const period = when(item.start, item.end);
@@ -260,7 +275,7 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     })
     .join("\n\n");
 
-  const certs = certifications
+  const certs = certSource
     .map((cert) => {
       const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
       const expiryLabel = cert.expires
@@ -282,7 +297,7 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     })
     .join("\n");
 
-  const honorBlock = honors
+  const honorBlock = honorSource
     .map((honor) => {
       const issuer = honor.issuer ? ` — ${honor.issuer}` : "";
       const date = honor.date ? ` (${honor.date})` : "";
@@ -293,7 +308,7 @@ export function buildResumeMd(siteUrl = getSiteUrl()): string {
     })
     .join("\n\n");
 
-  const leadershipBlock = leadership
+  const leadershipBlock = leadershipSource
     .map((item) => {
       const role = item.role ? ` — ${item.role}` : "";
       const org = item.org ? `\n${item.org}` : "";
@@ -390,7 +405,7 @@ export function buildLlmsFull(siteUrl = getSiteUrl()): string {
     "",
     "---",
     "",
-    buildResumeMd(siteUrl).trimEnd(),
+    buildResumeMd(siteUrl, { portfolio: true }).trimEnd(),
     "",
     "---",
     "",

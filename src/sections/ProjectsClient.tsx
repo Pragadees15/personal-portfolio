@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import {
-  ArrowSquareOut,
   ArrowUpRight,
   Cpu,
   GithubLogo,
@@ -15,6 +14,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type MouseEvent as ReactMouseEvent,
 } from "react";
 
@@ -34,7 +34,6 @@ type AnyProject = {
 
 type ProjectsClientProps = {
   projects: AnyProject[];
-  columns?: 3 | 4;
   eagerAboveFold?: boolean;
 };
 
@@ -73,9 +72,9 @@ function ProjectImage({
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        sizes="(max-width: 1024px) calc(100vw - 2.5rem), 540px"
         className={cn(
-          "object-contain transition-opacity duration-300",
+          "object-cover transition-opacity duration-300",
           loaded ? "opacity-100" : "opacity-0",
           isGithubOg && "dark:brightness-[0.94] dark:contrast-[1.03]",
         )}
@@ -113,6 +112,15 @@ function getRemoteProjectImage(project: AnyProject): string | undefined {
   return undefined;
 }
 
+function getRepoPath(project: AnyProject): string | null {
+  if (project.repo) {
+    const match = project.repo.match(/github\.com\/([^/]+\/[^/#?]+)/i);
+    if (match) return match[1].replace(/\.git$/, "");
+  }
+  if (project.repoName) return `Pragadees15/${project.repoName}`;
+  return null;
+}
+
 const ARCH_PIPELINES: Record<string, string[]> = {
   "Acadion Mobile": [
     "SRM Portal API",
@@ -148,7 +156,6 @@ const ARCH_PIPELINES: Record<string, string[]> = {
 
 export default function ProjectsClient({
   projects,
-  columns = 4,
   eagerAboveFold = false,
 }: ProjectsClientProps) {
   const [query, setQuery] = useState("");
@@ -254,8 +261,22 @@ export default function ProjectsClient({
     e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
+  const total = normalizedProjects.length;
+
   return (
     <>
+      {/* Archive header */}
+      <div
+        data-reveal
+        className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+      >
+        <span className="section-label">The gallery</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+          {String(total).padStart(2, "0")} plates ·{" "}
+          {String(total).padStart(2, "0")} repos
+        </span>
+      </div>
+
       {/* Filter bar */}
       <div data-reveal className="mb-10 flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-y border-border py-3.5">
@@ -270,14 +291,14 @@ export default function ProjectsClient({
               aria-label="Filter projects"
               id="projects-search"
               name="projects-search"
-              className="flex-1 bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
+              className="flex-1 bg-transparent py-1 text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -287,12 +308,15 @@ export default function ProjectsClient({
             <button
               type="button"
               onClick={() => setSortAsc(!sortAsc)}
-              className="font-mono uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center py-1 font-mono uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors"
             >
               Sort {sortAsc ? "A → Z" : "Z → A"}
             </button>
             <span className="text-muted-foreground/40">·</span>
-            <span aria-live="polite" className="font-mono text-muted-foreground tabular-nums">
+            <span
+              aria-live="polite"
+              className="font-mono text-muted-foreground tabular-nums"
+            >
               {String(filtered.length).padStart(2, "0")} results
             </span>
           </div>
@@ -332,12 +356,8 @@ export default function ProjectsClient({
         )}
       </div>
 
-      <div
-        className={cn(
-          "grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10",
-          columns === 3 ? "lg:grid-cols-3" : "xl:grid-cols-4",
-        )}
-      >
+      {/* Gallery wall */}
+      <div className="grid grid-cols-1 gap-x-0 gap-y-0 lg:grid-cols-2">
         {filtered.map((project, i) => {
           const href = project.repo || project.homepage || project.demo;
           const projectName =
@@ -354,10 +374,9 @@ export default function ProjectsClient({
                 href,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                "aria-label":
-                  project.title ?? project.repoName
-                    ? `Open project ${project.title ?? project.repoName}`
-                    : "Open project",
+                "aria-label": `Open project ${
+                  project.title ?? project.repoName ?? "repository"
+                }${project.repo ? " on GitHub" : ""}`,
                 onClick: () =>
                   trackProjectLinkClick({
                     projectName,
@@ -371,104 +390,159 @@ export default function ProjectsClient({
               }
             : {};
           const numeral = String(i + 1).padStart(2, "0");
+          const repoPath = getRepoPath(project);
+          const pipeline = project.title
+            ? ARCH_PIPELINES[project.title]
+            : undefined;
+          const description =
+            project.bullets && project.bullets.length > 0
+              ? project.bullets[0]
+              : `Outcome-focused build using ${project.stack?.[0] ?? "modern tooling"} to solve a real problem with a clean user experience.`;
 
           return (
-            <CardRoot
-              key={(project.title ?? i) + "-card"}
-              data-reveal
-              style={{ "--index": i % 4 } as React.CSSProperties}
-              onMouseMove={handleCardMouseMove}
+            <div
+              key={(project.title ?? i) + "-plate"}
               className={cn(
-                "group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+                "border-t border-border pb-10 pt-0 lg:pb-14",
+                "lg:px-5",
+                i % 2 === 0 ? "lg:pl-0" : "lg:pr-0",
               )}
-              {...cardProps}
             >
-              {/* Image */}
-              <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-border bg-white dark:bg-[#151514] transition-[border-color,box-shadow] duration-200 group-hover:border-foreground/25 group-hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                <div className="absolute inset-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
-                  <ProjectImage
-                    src={project.image}
-                    alt={`Preview of the ${project.title ?? project.repoName ?? "project"} repository — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
-                    loading={
-                      eagerAboveFold || eagerImages ? "eager" : "lazy"
-                    }
-                  />
-                </div>
-
-                {/* Minimal link affordance */}
-                <div className="absolute right-3 top-3 flex items-center gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  {project.repo && (
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground">
-                      <GithubLogo className="h-3.5 w-3.5" />
-                    </span>
-                  )}
-                  {(project.demo || project.homepage) && (
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-foreground">
-                      <ArrowSquareOut className="h-3.5 w-3.5" />
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Caption */}
-              <div className="mt-4 flex items-start gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums pt-1.5">
-                  {numeral}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <header className="flex items-start justify-between gap-2">
-                    <h3 className="font-display text-xl sm:text-[1.375rem] leading-tight truncate">
-                      <span className="italic">
-                        {project.title ?? project.repoName}
-                      </span>
-                    </h3>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
-                      aria-hidden
+              <CardRoot
+                data-reveal
+                style={{ "--index": i % 2 } as CSSProperties}
+                onMouseMove={handleCardMouseMove}
+                className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-[4px]"
+                {...cardProps}
+              >
+                {/* Hanging wire */}
+                <div aria-hidden="true" className="relative h-7">
+                  <svg
+                    viewBox="0 0 100 28"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 h-full w-full text-foreground/20"
+                  >
+                    <line
+                      x1="50"
+                      y1="0"
+                      x2="0"
+                      y2="28"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      vectorEffect="non-scaling-stroke"
                     />
-                  </header>
+                    <line
+                      x1="50"
+                      y1="0"
+                      x2="100"
+                      y2="28"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                  <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/40" />
+                </div>
 
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
-                    {project.bullets && project.bullets.length > 0
-                      ? project.bullets[0]
-                      : `Outcome-focused build using ${project.stack?.[0] ?? "modern tooling"} to solve a real problem with a clean user experience.`}
+                {/* Framed plate */}
+                <div className="relative rounded-[4px] border border-border bg-card p-2.5 shadow-[0_12px_32px_-22px_rgba(0,0,0,0.28)] transition-[border-color,box-shadow] duration-300 group-hover:border-foreground/25 group-hover:shadow-[0_18px_40px_-22px_rgba(0,0,0,0.34)] sm:p-3">
+                  <span className="absolute -top-2.5 left-4 z-10 rounded-[3px] border border-border bg-card px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                    Plate {numeral}
+                  </span>
+
+                  <div className="relative aspect-[1200/630] overflow-hidden rounded-[2px] border border-border bg-secondary">
+                    <ProjectImage
+                      src={project.image}
+                      alt={`GitHub repository preview for ${project.title ?? project.repoName ?? "project"} — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
+                      loading={
+                        eagerAboveFold || eagerImages ? "eager" : "lazy"
+                      }
+                    />
+
+                    {/* Photo corners */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 bg-black/20 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 top-0 h-3.5 w-3.5 rotate-90 bg-black/20 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-0 right-0 h-3.5 w-3.5 rotate-180 bg-black/20 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 -rotate-90 bg-black/20 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                    />
+                  </div>
+                </div>
+
+                {/* Wall label */}
+                <div className="mt-5 flex flex-1 flex-col">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {repoPath ?? "Archive"}
+                    </span>
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                      {numeral} / {String(total).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 font-display text-2xl italic leading-tight sm:text-[1.75rem]">
+                    {project.title ?? project.repoName}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {description}
                   </p>
 
                   {(project.stack?.length ?? 0) > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1">
-                      {(project.stack ?? []).slice(0, 3).map((t) => (
+                      {(project.stack ?? []).map((t) => (
                         <span key={t} className="chip-mono">
                           {t}
                         </span>
                       ))}
-                      {(project.stack?.length ?? 0) > 3 && (
-                        <span className="chip-mono">
-                          +{(project.stack?.length ?? 0) - 3}
-                        </span>
-                      )}
                     </div>
                   )}
 
-                  {project.title && ARCH_PIPELINES[project.title] && (
-                    <div
-                      className="mt-3.5 pt-2.5 border-t border-border flex items-start gap-1.5 text-[10px] font-mono text-muted-foreground leading-relaxed"
-                      title={`ML Pipeline: ${ARCH_PIPELINES[project.title].join(" → ")}`}
-                    >
-                      <Cpu className="h-3 w-3 text-[var(--pastel-green-fg)] shrink-0 mt-0.5" />
+                  {pipeline && (
+                    <div className="mt-4 flex items-start gap-2 border-t border-border pt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-muted-foreground">
+                      <Cpu className="mt-0.5 h-3 w-3 shrink-0 text-[var(--pastel-green-fg)]" />
                       <span>
-                        {ARCH_PIPELINES[project.title].join(" → ")}
+                        <span className="text-foreground/60">Pipeline</span> ·{" "}
+                        {pipeline.join(" → ")}
                       </span>
                     </div>
                   )}
+
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                      {project.repo ? (
+                        <>
+                          <GithubLogo className="h-3.5 w-3.5" />
+                          View on GitHub
+                        </>
+                      ) : (
+                        "View project"
+                      )}
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </CardRoot>
+              </CardRoot>
+            </div>
           );
         })}
       </div>
 
       {filtered.length === 0 && (
-        <div className="py-20 text-center">
+        <div className="border-t border-border py-20 text-center">
           <p className="text-muted-foreground">No projects found.</p>
           <button
             type="button"

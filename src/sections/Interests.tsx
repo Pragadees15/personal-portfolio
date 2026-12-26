@@ -1,6 +1,4 @@
-"use client";
-
-import { memo } from "react";
+import type { Icon } from "@phosphor-icons/react";
 import {
   Brain,
   ChartBar,
@@ -10,12 +8,10 @@ import {
   Lightning,
   Robot,
   Sparkle,
-  type Icon,
-} from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
 
 import { researchInterests } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ShowMore } from "@/components/ShowMore";
 import { cn } from "@/lib/utils";
 
 type InterestDetails = {
@@ -108,7 +104,11 @@ const TONE_CLASS: Record<InterestDetails["tone"], string> = {
   yellow: "bg-[var(--pastel-yellow-bg)] text-[var(--pastel-yellow-fg)]",
 };
 
-const InterestCard = memo(function InterestCard({
+function entryId(index: number) {
+  return `interest-${String(index + 1).padStart(2, "0")}`;
+}
+
+function InterestEntry({
   interest,
   index,
 }: {
@@ -117,56 +117,59 @@ const InterestCard = memo(function InterestCard({
 }) {
   const details = getInterestDetails(interest);
   const Icon = details.icon;
-  const numeral = String(index + 1).padStart(2, "0");
 
   return (
     <article
+      id={entryId(index)}
       data-reveal
       style={{ "--index": index % 3 } as React.CSSProperties}
-      className={cn(
-        "group relative flex flex-col gap-5 p-7 min-h-[250px]",
-        "card-flat hover-lift",
-      )}
+      className="scroll-mt-28 border-t border-border pt-6"
     >
-      <header className="flex items-start justify-between">
-        <div className="flex items-center gap-3">
-          <span
-            className={cn(
-              "inline-flex h-9 w-9 items-center justify-center rounded-lg",
-              TONE_CLASS[details.tone],
-            )}
-          >
-            <Icon className="h-4 w-4" />
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-            {numeral}
-          </span>
-        </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-          Area
+      <div className="flex items-center gap-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+          {String(index + 1).padStart(2, "0")}
         </span>
-      </header>
+        <span aria-hidden className="h-px flex-1 bg-border" />
+        <span
+          className={cn(
+            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+            TONE_CLASS[details.tone],
+          )}
+        >
+          <Icon className="h-4 w-4" />
+        </span>
+      </div>
 
-      <h3 className="font-display text-2xl sm:text-[1.75rem] leading-tight">
+      <h3 className="mt-4 font-display text-[clamp(1.625rem,2.2vw,2.125rem)] leading-[1.05]">
         <span className="italic">{interest}</span>
       </h3>
 
-      <p className="text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
         {details.description}
       </p>
 
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {details.tags.slice(0, 4).map((tag) => (
-          <span key={tag} className="chip-mono">
+      <ul className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+        {details.tags.map((tag, i) => (
+          <li key={tag} className="inline-flex items-center gap-2">
             {tag}
-          </span>
+            {i < details.tags.length - 1 && (
+              <span aria-hidden className="text-foreground/25">
+                ·
+              </span>
+            )}
+          </li>
         ))}
-      </div>
+      </ul>
     </article>
   );
-});
+}
 
 export function Interests() {
+  const keywordCount = researchInterests.reduce(
+    (total, interest) => total + getInterestDetails(interest).tags.length,
+    0,
+  );
+
   return (
     <section id="interests" className="site-container scroll-mt-24">
       <SectionHeading number="02" subtitle="Research — Areas of focus">
@@ -174,12 +177,71 @@ export function Interests() {
         {" over."}
       </SectionHeading>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <ShowMore initial={3} noun="research areas">
-          {researchInterests.map((interest, idx) => (
-            <InterestCard key={interest} interest={interest} index={idx} />
+      <div className="grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <div className="hidden lg:block">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="section-label">Index</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                  {String(researchInterests.length).padStart(2, "0")} areas
+                </span>
+              </div>
+              <nav aria-label="Research areas" className="mt-4">
+                <ol>
+                  {researchInterests.map((interest, i) => {
+                    const details = getInterestDetails(interest);
+                    const Icon = details.icon;
+                    return (
+                      <li key={interest}>
+                        <a
+                          href={`#${entryId(i)}`}
+                          className="group flex items-center gap-3 border-b border-border py-3"
+                        >
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="font-display text-lg italic leading-tight text-foreground/80 transition-colors duration-150 group-hover:text-foreground">
+                            {interest}
+                          </span>
+                          <span
+                            aria-hidden
+                            className="mx-1 h-px min-w-4 flex-1 border-b border-dotted border-border-strong"
+                          />
+                          <span
+                            className={cn(
+                              "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity duration-150 group-hover:opacity-100",
+                              TONE_CLASS[details.tone],
+                            )}
+                          >
+                            <Icon className="h-3 w-3" />
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+            </div>
+
+            <div className="lg:mt-8">
+              <p className="font-display text-xl italic leading-snug text-foreground/80 sm:text-2xl">
+                The areas I keep coming back to — where my reading, experiments,
+                and projects tend to land.
+              </p>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                {String(researchInterests.length).padStart(2, "0")} areas ·{" "}
+                {keywordCount} keywords
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+          {researchInterests.map((interest, index) => (
+            <InterestEntry key={interest} interest={interest} index={index} />
           ))}
-        </ShowMore>
+        </div>
       </div>
     </section>
   );

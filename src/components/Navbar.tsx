@@ -197,6 +197,7 @@ export function Navbar() {
           >
             <Lightning className="h-3.5 w-3.5 text-[var(--pastel-green-fg)]" />
             <span className="hidden sm:inline">60s Pitch</span>
+            <span className="sm:hidden">60s</span>
           </button>
           <button
             type="button"
@@ -298,7 +299,7 @@ export function Navbar() {
                   })
                 }
                 aria-label={`${profile.name} on GitHub (opens in new tab)`}
-                className="link-underline"
+                className="link-underline py-1"
               >
                 GitHub
               </a>
@@ -314,14 +315,14 @@ export function Navbar() {
                   })
                 }
                 aria-label={`${profile.name} on LinkedIn (opens in new tab)`}
-                className="link-underline"
+                className="link-underline py-1"
               >
                 LinkedIn
               </a>
             </div>
             <div className="flex items-center gap-2">
               <span className="status-dot" />
-              <span>Available · {new Date().getFullYear()}</span>
+              <span suppressHydrationWarning>Available · {new Date().getFullYear()}</span>
             </div>
           </div>
         </div>

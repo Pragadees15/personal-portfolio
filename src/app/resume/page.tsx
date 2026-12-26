@@ -179,9 +179,9 @@ export default function ResumePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div className="space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
               Experience
-            </h3>
+            </h2>
             <ul className="space-y-5">
               {experiences.map((exp) => (
                 <li key={exp.title} className="space-y-1.5">
@@ -210,9 +210,9 @@ export default function ResumePage() {
 
           <div className="space-y-8">
             <div className="space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 Education
-              </h3>
+              </h2>
               <ul className="space-y-4">
                 {education.map((edu) => (
                   <li key={edu.degree} className="space-y-1">
@@ -230,9 +230,9 @@ export default function ResumePage() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 Selected Projects
-              </h3>
+              </h2>
               <ul className="space-y-3">
                 {projects
                   .filter((p) => p.featured)
@@ -253,9 +253,9 @@ export default function ResumePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 Technical Skills
-              </h3>
+              </h2>
               <dl className="space-y-1 text-sm text-muted-foreground">
                 <div>
                   <dt className="inline font-medium text-foreground">Languages: </dt>
@@ -281,9 +281,9 @@ export default function ResumePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
                 Credentials &amp; Honors ({certifications.length} total)
-              </h3>
+              </h2>
               <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
                 {honors.map((h) => (
                   <li key={h.title}>

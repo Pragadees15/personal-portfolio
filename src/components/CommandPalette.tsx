@@ -5,6 +5,7 @@ import { profile } from "@/data/resume";
 import { ArrowUpRight, Sparkle } from "@phosphor-icons/react";
 import { buildPassages, scoreQueryAgainstPassage } from "@/lib/knowledge";
 import { trackProjectLinkClick, trackSocialLinkClick } from "@/lib/analytics";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -47,6 +48,8 @@ export function CommandPalette() {
   const listRef = useRef<HTMLUListElement | null>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     function onOpen() {
@@ -103,7 +106,7 @@ export function CommandPalette() {
         keywords: "theme dark light",
         onRun: () => {
           setOpen(false);
-          const btn = document.querySelector<HTMLButtonElement>('button[aria-label="Toggle theme"]');
+          const btn = document.querySelector<HTMLButtonElement>("button[data-theme-toggle]");
           btn?.click();
         },
       },
@@ -254,17 +257,11 @@ export function CommandPalette() {
         return;
       }
       if (!open) return;
-      if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
-        if (e.key === "Tab") {
-          document.getElementById("command-palette-search")?.focus({ preventScroll: true });
-        }
         setIndex((prev) => Math.min(prev + 1, filtered.length - 1));
-      } else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
+      } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        if (e.key === "Tab") {
-          document.getElementById("command-palette-search")?.focus({ preventScroll: true });
-        }
         setIndex((prev) => Math.max(prev - 1, 0));
       } else if (e.key === "Enter") {
         e.preventDefault();
@@ -309,11 +306,12 @@ export function CommandPalette() {
         className="absolute inset-0 bg-foreground/30 backdrop-blur-sm transition-opacity duration-150"
         onClick={closePalette}
       />
-      <div className="site-container mt-8 sm:mt-16 md:mt-24 relative z-[71] px-2 sm:px-4">
+      <div className="site-container relative z-[71] mt-4 px-2 pb-8 sm:mt-16 sm:px-4 md:mt-24 [@media(max-height:600px)]:mt-2">
         <div
+          ref={dialogRef}
           tabIndex={-1}
           className={
-            "rounded-xl border border-border bg-popover p-3 sm:p-4 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] outline-none " +
+            "max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-3 sm:p-4 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] transition-[opacity,transform] duration-150 ease-[var(--ease-out)] outline-none " +
             (animateIn
               ? "opacity-100 translate-y-0 scale-100"
               : "opacity-0 translate-y-1 scale-[0.99]")

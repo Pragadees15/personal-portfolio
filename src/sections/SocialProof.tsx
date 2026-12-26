@@ -67,6 +67,7 @@ export default function SocialProof() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-8 py-12 lg:py-14 items-center">
           <div className="lg:col-span-3 flex flex-col gap-1.5">
+            <h2 className="sr-only">Affiliations &amp; trust</h2>
             <span className="section-label">Affiliations &amp; trust</span>
             <p className="font-display italic text-2xl leading-tight">
               Programs &amp; institutions

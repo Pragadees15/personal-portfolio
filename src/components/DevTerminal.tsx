@@ -114,6 +114,15 @@ export default function DevTerminal() {
     scrollToBottom();
   }, [history]);
 
+  useEffect(() => {
+    if (!isMaximized) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setIsMaximized(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMaximized]);
+
   const askGroq = async (portfolioQuestion: string) => {
     const res = await fetch("/api/terminal", {
       method: "POST",
@@ -195,7 +204,7 @@ export default function DevTerminal() {
           <div className="flex flex-col sm:flex-row gap-4 mt-2">
             <a
               href="#contact"
-              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
             >
               <Envelope size={16} /> <span>Contact form</span>
             </a>
@@ -210,7 +219,7 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
             >
               <GithubLogo size={16} /> <span>GitHub</span>
             </a>
@@ -225,7 +234,7 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
             >
               <LinkedinLogo size={16} /> <span>LinkedIn</span>
             </a>
@@ -379,6 +388,7 @@ export default function DevTerminal() {
           onClick={() => setIsMaximized(!isMaximized)}
           className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.96]"
           aria-label={isMaximized ? "Restore terminal" : "Maximize terminal"}
+          aria-expanded={isMaximized}
         >
           {isMaximized ? <CornersIn size={14} /> : <CornersOut size={14} />}
         </button>
@@ -450,7 +460,7 @@ export default function DevTerminal() {
           }}
           aria-label="Terminal command input"
           className="min-h-11 min-w-0 flex-1 bg-transparent border-none text-base md:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
-          placeholder="Type a command (help) or ask anything…"
+          placeholder="Type a command…"
           disabled={isThinking}
           autoComplete="off"
           autoCorrect="off"

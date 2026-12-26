@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import {
   ArrowDownRight,
@@ -14,9 +15,13 @@ import {
 
 import { profile } from "@/data/resume";
 import Modal from "@/components/Modal";
-import { ResumeViewer } from "@/components/ResumeViewer";
 import { isMobileDevice } from "@/lib/utils";
 import { trackProjectLinkClick } from "@/lib/analytics";
+
+const ResumeViewer = dynamic(
+  () => import("@/components/ResumeViewer").then((mod) => mod.ResumeViewer),
+  { ssr: false },
+);
 
 type HeroProps = {
   avatarUrl: string;
@@ -28,6 +33,46 @@ const ROLES = [
   "Agentic Systems",
   "Generative Models",
 ];
+
+const COVER_LINES = [
+  {
+    number: "01",
+    label: "About",
+    note: "The engineer behind the work",
+    href: "#about",
+  },
+  {
+    number: "05",
+    label: "Experience",
+    note: "A working history",
+    href: "#experience",
+  },
+  {
+    number: "06",
+    label: "Selected work",
+    note: "Builds & experiments",
+    href: "#projects",
+  },
+  {
+    number: "07",
+    label: "Credentials",
+    note: "The register",
+    href: "#certifications",
+  },
+  {
+    number: "11",
+    label: "FAQ",
+    note: "Questions, answered",
+    href: "#faq",
+  },
+];
+
+function getSeason(month: number) {
+  if (month >= 2 && month <= 4) return "Spring";
+  if (month >= 5 && month <= 7) return "Summer";
+  if (month >= 8 && month <= 10) return "Autumn";
+  return "Winter";
+}
 
 export function Hero({ avatarUrl }: HeroProps) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -76,6 +121,9 @@ export function Hero({ avatarUrl }: HeroProps) {
   }, []);
 
   const [first, ...rest] = profile.name.split(" ");
+  const now = new Date();
+  const year = now.getFullYear();
+  const season = getSeason(now.getMonth());
 
   return (
     <section
@@ -83,22 +131,27 @@ export function Hero({ avatarUrl }: HeroProps) {
       className="relative min-h-[100svh] flex flex-col justify-end pb-10 sm:pb-14 lg:pb-16 pt-24 sm:pt-28"
     >
       <div className="site-container relative w-full">
-        {/* Masthead */}
+        {/* Issue strip */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-12 gap-y-4 gap-x-6 mb-8 sm:mb-10 animate-fade-in-up"
+          className="grid grid-cols-2 sm:grid-cols-12 gap-y-4 gap-x-6 animate-fade-in-up"
           style={{ animationDelay: "40ms" }}
         >
           <div className="col-span-1 sm:col-span-3 flex flex-col gap-1">
-            <span className="section-label">Vol. 26 / Edition I</span>
-            <span className="font-mono text-xs text-foreground tabular-nums">
-              {new Date().getFullYear()}
+            <span className="section-label" suppressHydrationWarning>
+              Vol. {String(year).slice(-2)} / Edition I
+            </span>
+            <span
+              className="font-mono text-xs text-foreground tabular-nums"
+              suppressHydrationWarning
+            >
+              {season} {year}
             </span>
           </div>
 
           <div className="col-span-1 sm:col-span-6 flex flex-col gap-1 sm:items-center sm:text-center">
-            <span className="section-label">A portfolio by</span>
+            <span className="section-label">The human-centered AI issue</span>
             <span className="font-display italic text-base">
-              Pragadeeswaran K
+              Edinburgh &amp; Tiruvannamalai
             </span>
           </div>
 
@@ -124,43 +177,55 @@ export function Hero({ avatarUrl }: HeroProps) {
           </div>
         </div>
 
-        <div className="rule-h" />
+        {/* Titleplate */}
+        <div
+          className="mt-6 sm:mt-8 animate-fade-in-up"
+          style={{ animationDelay: "100ms" }}
+        >
+          <div className="rule-h" />
+          <h1 className="py-6 sm:py-7">
+            <span className="block overflow-x-clip [container-type:inline-size]">
+              <span className="block whitespace-nowrap font-display text-[clamp(2.5rem,16cqw,11.2rem)] leading-[0.82] tracking-[-0.02em]">
+                {first}{" "}
+                <em className="italic text-[var(--pastel-green-fg)]">
+                  {rest.join(" ")}
+                </em>
+              </span>
+            </span>
+            <span className="sr-only">
+              — AI/ML engineer building human-centered AI
+            </span>
+          </h1>
+          <div className="rule-h" />
+        </div>
 
-        {/* Main grid */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10 items-end">
-          {/* Headline column */}
-          <div className="lg:col-span-8 flex flex-col gap-6">
+        {/* Cover grid */}
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10 items-start">
+          {/* Cover story + cover lines */}
+          <div className="lg:col-span-8 flex flex-col">
             <div
               className="flex items-center gap-4 animate-fade-in-up"
-              style={{ animationDelay: "100ms" }}
+              style={{ animationDelay: "160ms" }}
             >
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                Hello
+                The cover story
               </span>
               <span className="h-px w-8 bg-border" />
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground">
-                I&apos;m an engineer
+                AI/ML Engineer
               </span>
             </div>
 
-            <h1
-              className="display-serif text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em] animate-fade-in-up"
-              style={{ animationDelay: "160ms" }}
+            <p
+              className="mt-5 font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.02] animate-fade-in-up"
+              style={{ animationDelay: "200ms" }}
             >
-              <span className="block">
-                {first}{" "}
-                <span className="italic accent-mark">{rest.join(" ")}</span>
-              </span>
-              <span className="block text-muted-foreground">
-                building{" "}
-                <span className="italic text-foreground">human-centered</span>{" "}
-                <span className="text-foreground">AI.</span>
-              </span>
-            </h1>
+              building <span className="italic">human-centered</span> AI.
+            </p>
 
             <p
-              className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
-              style={{ animationDelay: "220ms" }}
+              className="mt-5 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
+              style={{ animationDelay: "240ms" }}
             >
               I&apos;m <span className="text-foreground">Pragadeeswaran K</span>
               {" "}— an AI/ML engineer building human-centered AI products. I
@@ -172,7 +237,7 @@ export function Hero({ avatarUrl }: HeroProps) {
 
             {/* CTA cluster */}
             <div
-              className="flex flex-wrap items-center gap-3 pt-2 animate-fade-in-up"
+              className="mt-6 flex flex-wrap items-center gap-3 animate-fade-in-up"
               style={{ animationDelay: "280ms" }}
             >
               <button
@@ -220,21 +285,58 @@ export function Hero({ avatarUrl }: HeroProps) {
                 <ArrowDownRight className="h-3.5 w-3.5 shrink-0" />
               </Link>
             </div>
+
+            {/* Cover lines */}
+            <nav
+              aria-label="In this issue"
+              className="mt-10 animate-fade-in-up"
+              style={{ animationDelay: "320ms" }}
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="section-label">In this issue</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                  {String(COVER_LINES.length).padStart(2, "0")} sections
+                </span>
+              </div>
+              <div className="mt-3 border-t border-border">
+                {COVER_LINES.map((line) => (
+                  <Link
+                    key={line.href}
+                    href={line.href}
+                    className="group flex items-baseline gap-3 border-b border-border py-2.5"
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                      {line.number}
+                    </span>
+                    <span className="text-sm text-foreground">
+                      {line.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mx-1 flex-1 border-b border-dotted border-border-strong transition-colors group-hover:border-foreground/60"
+                    />
+                    <span className="hidden text-sm text-muted-foreground transition-colors group-hover:text-foreground sm:inline">
+                      {line.note}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </nav>
           </div>
 
-          {/* Portrait column */}
+          {/* Portrait */}
           <div
-            className="lg:col-span-4 flex flex-col gap-4 animate-fade-in-up"
-            style={{ animationDelay: "200ms" }}
+            className="lg:col-span-4 animate-fade-in-up"
+            style={{ animationDelay: "220ms" }}
           >
-            <figure className="w-full max-w-sm self-end lg:self-auto">
+            <figure className="w-full max-w-sm lg:ml-auto">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-secondary">
                 <Image
                   src={avatarUrl}
                   alt="Portrait of Pragadeeswaran K, AI/ML Engineer based in Edinburgh, UK"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 60vw, 340px"
+                  sizes="(max-width: 1024px) calc(100vw - 2.5rem), 340px"
                   className="object-cover grayscale-[0.2] contrast-[1.02] transition-[filter] duration-500 hover:grayscale-0"
                 />
               </div>
@@ -244,22 +346,21 @@ export function Hero({ avatarUrl }: HeroProps) {
                 </span>
                 <span className="font-display italic text-sm">est. 2004</span>
               </figcaption>
+              <div className="mt-2 flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5" />
+                  12.22°N · 79.07°E
+                </span>
+                <span className="text-foreground">IST · UTC+5:30</span>
+              </div>
             </figure>
-
-            <div className="self-end lg:self-auto w-full max-w-sm flex items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.1em] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
-                12.22°N · 79.07°E
-              </span>
-              <span className="text-foreground">IST · UTC+5:30</span>
-            </div>
           </div>
         </div>
 
         {/* Focus marquee */}
         <div
-          className="mt-16 sm:mt-24 animate-fade-in-up"
-          style={{ animationDelay: "340ms" }}
+          className="mt-14 sm:mt-20 animate-fade-in-up"
+          style={{ animationDelay: "380ms" }}
         >
           <div className="rule-h" />
           <div className="flex items-center gap-3 sm:gap-6 overflow-hidden mask-fade-x py-5">

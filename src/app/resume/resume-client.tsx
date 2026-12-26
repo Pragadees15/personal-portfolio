@@ -197,6 +197,7 @@ export default function ResumeClient() {
                 href={pdfUrl}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Open résumé PDF in a new tab"
                 className={TOOLBAR_BTN}
               >
                 <ArrowSquareOut className="h-3.5 w-3.5" />
@@ -205,6 +206,7 @@ export default function ResumeClient() {
               <a
                 href={pdfUrl}
                 download
+                aria-label="Download résumé PDF"
                 onClick={() => trackResumeDownload("resume_page_toolbar")}
                 className={TOOLBAR_BTN}
               >
@@ -255,7 +257,7 @@ export default function ResumeClient() {
 
       {/* Mobile bottom dock */}
       {isMobile && (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 backdrop-blur-md px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 backdrop-blur-md px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:hidden">
           {mobileControls}
         </div>
       )}

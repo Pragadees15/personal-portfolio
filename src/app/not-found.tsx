@@ -76,7 +76,7 @@ export default function NotFound() {
             </nav>
           </div>
 
-          <aside className="lg:col-span-4 flex flex-col gap-6 text-sm">
+          <div className="lg:col-span-4 flex flex-col gap-6 text-sm">
             <div className="rule-h" />
             <div className="flex flex-col gap-3">
               <span className="section-label">Popular sections</span>
@@ -117,7 +117,7 @@ export default function NotFound() {
               </Link>
             </div>
             <div className="rule-h" />
-          </aside>
+          </div>
         </div>
       </div>
     </main>

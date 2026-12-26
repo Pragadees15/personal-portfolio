@@ -193,19 +193,16 @@ export const certifications: CertificationItem[] = [
     title: "Hackathon: CINTEL Digithon",
     issuer: "SRMIST",
     issued: "Feb 2025",
-    link: "/cert-cintel-digithon.pdf",
   },
   {
     title: "Hackathon: Hackstreet 3.0",
     issuer: "SRMIST",
     issued: "Mar 2025",
-    link: "/cert-hackstreet-3.pdf",
   },
   {
     title: "Hackathon: Webathon 2.0",
     issuer: "SRMIST",
     issued: "Mar 2025",
-    link: "/cert-webathon.pdf",
   },
 ];
 
@@ -366,7 +363,6 @@ export const honors: HonorItem[] = [
       { label: "Outcome", value: "First Prize (2025)" },
     ],
     tags: ["Hackathons", "Awards"],
-    link: "/cert-hackstreet-3.pdf",
   },
 ];
 
@@ -387,7 +383,6 @@ export const leadership: LeadershipItem[] = [
       { label: "Team size", value: "4-6 builders" },
     ],
     tags: ["Hackathons", "Product Sense", "Rapid Delivery"],
-    link: "/cert-hackstreet-3.pdf",
   },
   {
     title: "Open-Source Maintainer & Docs Steward",

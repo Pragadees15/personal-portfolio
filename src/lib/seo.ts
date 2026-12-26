@@ -1,4 +1,5 @@
-import { certifications, honors, profile } from "@/data/resume";
+import { profile } from "@/data/resume";
+import { portfolioCertifications, portfolioHonors } from "@/data/portfolio";
 import { faqs } from "@/data/faq";
 
 const PERSON_ID_FRAGMENT = "#person";
@@ -83,7 +84,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       skills: KNOWS_ABOUT.join(", "),
     },
     // Surface honors/awards as first-class signals.
-    award: honors.map((h) => h.title),
+    award: portfolioHonors.map((h) => h.title),
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
@@ -103,7 +104,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
           name: "SRMIST",
         },
       },
-      ...certifications.map((cert) => ({
+      ...portfolioCertifications.map((cert) => ({
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certificate",
         name: cert.title,

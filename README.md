@@ -30,14 +30,14 @@
 ## ⚡ TL;DR
 
 - **Live**: `https://pragadeesportfolio.vercel.app`
-- **Aesthetic**: Editorial Engineering — clean high-contrast paper/ink layout with numbered sections (`00`–`10`) and Electric Lime accents.
-- **Stack**: Next.js 16 (Turbopack) · React 19 · Tailwind CSS 4 · GSAP · Framer Motion · `react-pdf`.
-- **Experiences**: Dual TN/Edinburgh live clocks, `60s Pitch` recruiter brief, `⌘K` command palette, interactive `$ help` terminal, co-occurrence skill graph, GitHub-synced project cards, and inline PDF viewers.
+- **Aesthetic**: Editorial Engineering — warm paper/ink layout with numbered sections (`01`–`11`), hairline rules and muted pastel accents. The homepage reads like an issue of a magazine: a cover (Hero), a back cover/colophon (Footer), and a distinct editorial treatment for every section.
+- **Stack**: Next.js 16 (Turbopack) · React 19 · Tailwind CSS 4 · `react-pdf` · Phosphor icons · `next-themes`.
+- **Experiences**: Dual TN/Edinburgh live clocks, `60s Pitch` recruiter brief, `⌘K` command palette, interactive `$ help` terminal, "The Register" credentials table with a full-screen PDF viewer, "The Card Catalogue" FAQ, "A Letter to Me" contact form, and GitHub-synced project cards.
 - **Agent & SEO Ready**: Native `sitemap.ts` + `robots.ts`, JSON-LD (`Person`, `ProfilePage`, `WebSite`, `BreadcrumbList`), dynamic OG/Twitter cards, `humans.txt`, and structured markdown endpoints (`/llms.txt`, `/llms-full.txt`, `/index.md`, `/projects.md`, `/resume.md`).
 
 ```text
-Recruiter flow:  Hero (00) + 60s Pitch → About (01) → Experience (05) → Selected Work (06) → /resume → Contact (10)
-Builder flow:    Hero (00) → Terminal ($ help) / ⌘K → Stack Graph (03) → GitHub Repos (06) → /api/*
+Recruiter flow:  Cover (00) + 60s Pitch → About (01) → Experience (05) → Selected Work (06) → /resume → Contact (10)
+Builder flow:    Cover (00) → Terminal ($ help) / ⌘K → Stack ledger (03) → GitHub Repos (06) → /api/*
 Agent flow:      /llms.txt → /index.md + /projects.md + /resume.md + /llms-full.txt + JSON-LD
 ```
 
@@ -51,18 +51,20 @@ Agent flow:      /llms.txt → /index.md + /projects.md + /resume.md + /llms-ful
 
 | Index | Surface | Purpose | Implementation |
 | --- | --- | --- | --- |
-| `00` | **Hero & Masthead** | Editorial intro, portrait, dual live TN (`IST`) & EDI (`GMT/BST`) clocks, and CTAs | `src/sections/Hero.tsx` |
+| `00` | **Hero — The Cover** | Magazine-style cover: issue strip, full-width titleplate, cover story, "In this issue" cover lines, portrait, roles marquee, dual live TN (`IST`) & EDI (`GMT/BST`) clocks, and CTAs | `src/sections/Hero.tsx` |
 | `—` | **Affiliations & Terminal** | Institution/program trust bar + interactive Groq-backed `$ help` terminal | `SocialProof.tsx`, `Terminal.tsx`, `/api/terminal` |
-| `01` | **About & Footprint** | Profile overview, key stats, vCard download, and ~8,300 km TN ↔ Edinburgh flight arc | `About.tsx`, `DualLocationJourney.tsx` |
-| `02` | **Research Interests** | Core ML domains (Vision, RL, Agentic AI, Generative Models, Efficient ML) | `src/sections/Interests.tsx` |
-| `03` | **Technical Stack** | Accessible dual-track marquee (`aria-hidden="true"` clones) + interactive force-directed graph | `Skills.tsx`, `SkillMap.tsx` |
-| `04` | **Education** | M.Sc. Applied Data Science (Heriot-Watt) & B.Tech AI (SRMIST, 9.39 CGPA) | `src/sections/Education.tsx` |
-| `05` | **Experience** | Timeline ordered newest first: active Technical Projects & Open Source, then AI/ML Student Researcher, Embedded Firmware Engineer (Protechme) & virtual internships | `src/sections/Experience.tsx` |
-| `06` | **Selected Work** | 4 featured GitHub-synced cards with language/tag filters, metrics, and pipeline maps | `Projects.tsx`, `ProjectsClient.tsx`, `/projects` |
-| `07` | **Credentials** | 11 certificates & hackathons (10 valid, 1 expired) with issuance/expiry metadata & inline PDF viewer | `Certifications.tsx`, `CertificationViewer.tsx` |
-| `08` | **Honors** | Top decile CGPA, 11-credential streak, and 2025 hackathon awards | `src/sections/Honors.tsx` |
-| `09` | **Leadership** | Hackathon pod leadership, open-source stewardship, and peer AI/ML mentorship | `src/sections/Leadership.tsx` |
-| `10` | **Contact & Colophon** | Dual-clock availability status, FormSubmit contact form (inbox stays server-side), and compact footer share | `Contact.tsx`, `ShareLinks.tsx`, `/api/contact` |
+| `01` | **About — A Short Profile** | Magazine profile: drop-cap bio, pull quote, fact file, "Between two cities" route strip, vCard download | `About.tsx` |
+| `02` | **Research — Field Guide** | Sticky index with dotted leaders + two-column entries for the eight areas of focus | `src/sections/Interests.tsx` |
+| `03` | **Stack — The Technical Arsenal** | Editorial stack ledger (click any tool to filter projects) + kinetic ticker | `Skills.tsx` |
+| `04` | **Education — Two Diplomas** | Framed diploma panels with circular SVG seals for the M.Sc. and B.Tech | `src/sections/Education.tsx` |
+| `05` | **Experience — A Working History** | "The record at a glance" span chart + "The long version" chapters | `src/sections/Experience.tsx` |
+| `06` | **Selected Work** | GitHub-synced project cards with language/tag filters, metrics, and pipeline maps | `Projects.tsx`, `ProjectsClient.tsx`, `/projects` |
+| `07` | **Credentials — The Register** | Searchable, filterable credentials table with a full-screen PDF viewer (keyboard, zoom, filmstrip) | `Certifications.tsx`, `CertificationViewer.tsx` |
+| `08` | **Honors — The Cabinet** | Trophy shelf with custom line-art SVG objects and plaques | `src/sections/Honors.tsx` |
+| `09` | **Leadership — The People** | Unit-chart impact wall + "The Stories" rows | `src/sections/Leadership.tsx` |
+| `10` | **Contact — A Letter to Me** | Calling card with postage stamp, dual clocks, direct lines, and a ruled-paper letter form | `Contact.tsx`, `/api/contact` |
+| `11` | **FAQ — The Card Catalogue** | Index-card stack with a numbered index, prev/next controls and keyboard tabs | `src/sections/Faq.tsx` |
+| `—` | **Footer — The Back Cover** | Colophon: closing line, coordinates, imprint card with barcode, navigation, share links, giant wordmark | `src/components/Footer.tsx` |
 
 ---
 
@@ -77,11 +79,11 @@ Agent flow:      /llms.txt → /index.md + /projects.md + /resume.md + /llms-ful
 
 | Layer | Specification | Notes |
 | --- | --- | --- |
-| **Color** | Light paper (`#FAFAF7`) & dark ink (`#0B0B0A`) base, Electric Lime (`#ccff00`) accent | Restrained OKLCH surface tokens in `src/app/globals.css` |
+| **Color** | Light paper (`#FBFBFA`) & dark ink (`#0E0E0D`) base, muted pastel green/blue/yellow/red accents | Surface tokens in `src/app/globals.css` |
 | **Typography** | **Instrument Serif** (display), **Geist** (sans), **JetBrains Mono** (mono) | Loaded via `next/font/google` in `src/app/layout.tsx` |
-| **Layout** | Numbered editorial grid (`00`–`10`), hairline rules (`rule-h`), flat hairline cards (`card-flat`) | Clean spacing and consistent Title Case & punctuation |
-| **Motion** | GSAP reveals, CSS marquee loops, Lenis smooth scroll, `prefers-reduced-motion` aware | Interactive `SkillMap` canvas and `DualLocationJourney` SVG arc |
-| **Accessibility** | Skip-to-content link, `aria-hidden="true"` on cloned marquee tracks, static `/resume` HTML summary | Works cleanly for screen readers, crawlers, and `<noscript>` |
+| **Layout** | Numbered editorial grid (`01`–`11`), hairline rules (`rule-h`), container-query mastheads | Clean spacing and consistent Title Case & punctuation |
+| **Motion** | CSS scroll reveals (`RevealObserver`), marquee loops, `prefers-reduced-motion` aware | No animation library — transform/opacity only |
+| **Accessibility** | Skip-to-content link, focus traps on dialogs, `aria-hidden="true"` on cloned marquee tracks, static `/resume` HTML summary | Works cleanly for screen readers, crawlers, and `<noscript>` |
 
 ```text
 Tone profile:
@@ -98,12 +100,12 @@ Playful ◀────────────●─────── Editoria
 public/
 ├─ humans.txt                  // Author, stack & dual-location credits
 ├─ resume.pdf                  // Static downloadable CV
-├─ cert-*.pdf                  // 11 certificates & hackathon proofs (10 valid, 1 expired)
+├─ cert-*.pdf                  // Certificate proof PDFs (portfolio + résumé)
 └─ logos/                      // Institution & organization marks
 
 src/
 ├─ app/
-│  ├─ page.tsx                 // Homepage composition (sections 00–10 + editorial footer)
+│  ├─ page.tsx                 // Homepage composition (sections 00–11 + Footer)
 │  ├─ layout.tsx               // Instrument Serif / Geist / JetBrains Mono, metadata, JSON-LD
 │  ├─ projects/page.tsx        // Dedicated /projects CollectionPage route
 │  ├─ resume/page.tsx          // /resume PDF viewer + crawlable SSR static HTML summary
@@ -121,11 +123,11 @@ src/
 │     └─ terminal/route.ts     // Origin-gated & rate-limited Groq AI terminal endpoint
 ├─ sections/                   // Hero, SocialProof, Terminal, About, Interests, Skills,
 │                              // Education, Experience, Projects, Certifications, Honors,
-│                              // Leadership, Contact
+│                              // Leadership, Contact, Faq
 ├─ components/                 // Navbar, CommandPalette, RecruiterModal, DevTerminal,
-│                              // DualLocationJourney, SkillMap, PdfViewer, ResumeViewer,
-│                              // CertificationViewer, ShareLinks
-├─ data/                       // profile.ts & resume.ts (single source of truth)
+│                              // Footer, CurrentYear, CertLogo, PdfViewer, ResumeViewer,
+│                              // CertificationViewer, ShareLinks, SectionHeading
+├─ data/                       // profile.ts, resume.ts & portfolio.ts (portfolio views)
 └─ lib/                        // github.ts, llmsTxt.ts, seo.ts, site.ts, apiSecurity.ts, utils.ts
 ```
 
@@ -148,7 +150,7 @@ src/
 | **Framework** | Next.js 16, React 19, App Router | Static/ISR rendering, React Compiler, native metadata & route handlers |
 | **Styling** | Tailwind CSS 4, `clsx`, `tailwind-merge` | OKLCH editorial tokens in `src/app/globals.css` |
 | **Content** | `src/data/resume.ts`, `src/data/profile.ts` | Single source of truth driving HTML sections, JSON-LD, and markdown routes |
-| **Motion & Visuals** | GSAP, Framer Motion, Lenis, Canvas 2D | Staggered reveals, smooth scroll, and interactive skill network |
+| **Motion & Visuals** | CSS transitions/keyframes, `IntersectionObserver`, custom SVG | Scroll reveals, marquees, seals, postage stamp, barcode and trophy objects — no animation library |
 | **Docs & PDF** | `react-pdf`, `pdfjs-dist`, custom OG templates | Inline résumé and credential PDF viewers with keyboard & zoom controls |
 | **AI & SEO Discovery** | `llms.txt`, `*.md` routes, JSON-LD, `sitemap.ts`, `robots.ts` | Machine-readable profile, projects, and CV for search engines and AI agents |
 | **Quality & E2E** | TypeScript 5, ESLint 9, Playwright | Type safety, lint enforcement, and smoke tests (`tests/smoke.spec.ts`) |
@@ -184,6 +186,10 @@ Local → Lint-clean → Type-check → Production build → Deploy
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional — Google Analytics 4 Measurement ID; analytics loads only when set | `G-XXXXXXXXXX` |
 | `GITHUB_TOKEN` | Optional token for higher GitHub API rate limits | `ghp_example` |
 | `GROQ_API_KEY` | Optional API key enabling AI answers in the dev terminal | `gsk_example` |
+| `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.3-70b-versatile` |
+| `TERMINAL_API_KEY` | Optional shared secret for server-to-server terminal calls | `your-terminal-secret` |
+| `CONTACT_EMAIL` | Server-only inbox for the contact form (FormSubmit) | `you@example.com` |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis for distributed rate limiting | `https://…` / `…` |
 | `REVALIDATE_SECRET` | Secret for `/api/revalidate` on-demand ISR endpoint | `your-random-secret` |
 | `GOOGLE_SITE_VERIFICATION` | Optional — Google Search Console verification token | `abc123…` |
 | `BING_SITE_VERIFICATION` | Optional — Bing Webmaster (`msvalidate.01`) token | `ABC123…` |

@@ -19,7 +19,8 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
+      data-theme-toggle
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       disabled={!mounted}
       onClick={() => setTheme(isDark ? "light" : "dark")}

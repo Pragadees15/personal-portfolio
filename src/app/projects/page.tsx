@@ -132,17 +132,18 @@ export default function ProjectsPage() {
         Use the filter bar below to narrow by language or framework, sort
         alphabetically, or jump straight to the GitHub repository. Looking
         for the high-level story? Read the
-        {" "}<Link href="/#about" className="link-underline text-foreground">
+        {" "}<Link href="/#about" className="link-underline py-0.5 text-foreground">
           About section
         </Link>{" "}
         on the homepage, or grab the full
-        {" "}<Link href="/resume" className="link-underline text-foreground">
+        {" "}<Link href="/resume" className="link-underline py-0.5 text-foreground">
           résumé
         </Link>{" "}
         for the structured timeline.
       </p>
 
-      <ProjectsClient projects={projects} columns={3} eagerAboveFold />
+      <h2 className="sr-only">All projects</h2>
+      <ProjectsClient projects={projects} eagerAboveFold />
 
       <div className="mt-20 border-t border-border pt-10">
         <ShareLinks
