@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   CaretRight,
   CodeBlock,
@@ -38,7 +39,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
     const key = `${keyPrefix}-${index}`;
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       return (
-        <strong key={key} className="font-semibold text-foreground">
+        <strong key={key} className="font-semibold text-[#eafff0]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -47,7 +48,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
       return (
         <code
           key={key}
-          className="rounded bg-[var(--pastel-green-bg)] px-1 py-0.5 text-[var(--pastel-green-fg)]"
+          className="rounded bg-[#16301f] px-1 py-0.5 text-[#9df0b4]"
         >
           {token.slice(1, -1)}
         </code>
@@ -61,7 +62,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
 function TerminalReply({ text }: { text: string }) {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   return (
-    <span className="block whitespace-pre-wrap text-foreground/80">
+    <span className="block whitespace-pre-wrap text-[#c9f5d6]">
       {lines.map((rawLine, lineIndex) => {
         const heading = rawLine.match(/^\s{0,3}#{1,6}\s+(.*)$/);
         const bullet = rawLine.match(/^\s*[-*+]\s+(.*)$/);
@@ -75,11 +76,9 @@ function TerminalReply({ text }: { text: string }) {
         }
         return (
           <span key={lineIndex} className="block">
-            {bullet ? (
-              <span className="text-[var(--pastel-green-fg)]">• </span>
-            ) : null}
+            {bullet ? <span className="text-[#9df0b4]">• </span> : null}
             {heading ? (
-              <strong className="font-semibold text-foreground">
+              <strong className="font-semibold text-[#eafff0]">
                 {renderInlineMarkdown(line, `l${lineIndex}`)}
               </strong>
             ) : (
@@ -88,6 +87,15 @@ function TerminalReply({ text }: { text: string }) {
           </span>
         );
       })}
+    </span>
+  );
+}
+
+function Prompt({ className = "" }: { className?: string }) {
+  return (
+    <span className={`shrink-0 text-[#9df0b4] ${className}`}>
+      <span className="sm:hidden">$</span>
+      <span className="hidden sm:inline">guest@portfolio:~$</span>
     </span>
   );
 }
@@ -103,6 +111,9 @@ export default function DevTerminal() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLFormElement>(null);
+  const handleCommandRef = useRef<(cmd: string) => Promise<void>>(
+    async () => {},
+  );
 
   const scrollToBottom = () => {
     if (scrollRef.current) {
@@ -122,6 +133,18 @@ export default function DevTerminal() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [isMaximized]);
+
+  useEffect(() => {
+    const onRun = (e: Event) => {
+      const cmd = (e as CustomEvent<string>).detail;
+      if (typeof cmd === "string" && cmd.trim()) {
+        void handleCommandRef.current(cmd);
+        inputRef.current?.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener("terminal:run", onRun);
+    return () => window.removeEventListener("terminal:run", onRun);
+  }, []);
 
   const askGroq = async (portfolioQuestion: string) => {
     const res = await fetch("/api/terminal", {
@@ -167,18 +190,18 @@ export default function DevTerminal() {
     switch (commandKey) {
       case "help":
         output = (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {Object.entries(COMMANDS).map(([key, { desc, icon }]) => (
               <div
                 key={key}
-                className="flex items-center gap-3 p-2.5 rounded-lg bg-secondary/60 border border-border"
+                className="flex items-center gap-3 rounded-md border border-[#23402e] bg-[#102018]/80 p-2.5"
               >
-                <span className="text-[var(--pastel-green-fg)] p-1.5 bg-[var(--pastel-green-bg)] rounded-md">
+                <span className="rounded-md bg-[#16301f] p-1.5 text-[#9df0b4]">
                   {icon}
                 </span>
                 <div className="flex flex-col">
-                  <span className="font-semibold text-foreground">{key}</span>
-                  <span className="text-xs text-muted-foreground">{desc}</span>
+                  <span className="font-semibold text-[#eafff0]">{key}</span>
+                  <span className="text-xs text-[#6f9c7e]">{desc}</span>
                 </div>
               </div>
             ))}
@@ -187,11 +210,11 @@ export default function DevTerminal() {
         break;
       case "whoami":
         output = (
-          <div className="p-4 bg-secondary/60 border border-border rounded-lg mt-2 space-y-1.5">
-            <p className="font-display text-xl text-foreground">
+          <div className="mt-2 space-y-1.5 rounded-md border border-[#23402e] bg-[#102018]/80 p-4">
+            <p className="font-display text-xl italic text-[#eafff0]">
               Pragadeeswaran K
             </p>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="leading-relaxed text-[#9cc9aa]">
               AI/ML engineer and computer vision researcher building
               human-centered intelligent systems — from notebook experiments to
               production-ready products.
@@ -201,10 +224,10 @@ export default function DevTerminal() {
         break;
       case "contact":
         output = (
-          <div className="flex flex-col sm:flex-row gap-4 mt-2">
+          <div className="mt-2 flex flex-col gap-4 sm:flex-row">
             <a
               href="#contact"
-              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
               <Envelope size={16} /> <span>Contact form</span>
             </a>
@@ -219,7 +242,7 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
               <GithubLogo size={16} /> <span>GitHub</span>
             </a>
@@ -234,7 +257,7 @@ export default function DevTerminal() {
                   location: "terminal_contact",
                 })
               }
-              className="inline-flex min-h-6 items-center gap-2 py-1 text-foreground/80 hover:text-foreground transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
               <LinkedinLogo size={16} /> <span>LinkedIn</span>
             </a>
@@ -243,25 +266,25 @@ export default function DevTerminal() {
         break;
       case "projects":
         output = (
-          <div className="space-y-3 mt-2">
+          <div className="mt-2 space-y-3">
             <div className="flex items-start gap-3">
-              <div className="mt-1.5 w-2 h-2 rounded-full bg-[var(--pastel-green-fg)]" />
+              <div className="mt-1.5 h-2 w-2 rounded-full bg-[#9df0b4]" />
               <div>
-                <span className="font-semibold text-foreground">
+                <span className="font-semibold text-[#eafff0]">
                   Personal Portfolio
                 </span>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-[#6f9c7e]">
                   Next.js 16, React 19, Tailwind CSS. You are here.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="mt-1.5 w-2 h-2 rounded-full bg-[var(--pastel-blue-fg)]" />
+              <div className="mt-1.5 h-2 w-2 rounded-full bg-[#8fb8ff]" />
               <div>
-                <span className="font-semibold text-foreground">
+                <span className="font-semibold text-[#eafff0]">
                   AI Research Tools
                 </span>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-sm text-[#6f9c7e]">
                   Python, PyTorch, custom algorithms.
                 </p>
               </div>
@@ -275,9 +298,7 @@ export default function DevTerminal() {
       default:
         try {
           setIsThinking(true);
-          output = (
-            <span className="text-muted-foreground">Thinking…</span>
-          );
+          output = <span className="text-[#6f9c7e]">Thinking…</span>;
 
           const placeholderId = Math.random().toString(36).slice(2, 11);
           setHistory((prev) => [
@@ -303,9 +324,7 @@ export default function DevTerminal() {
         } catch (e: unknown) {
           const msg = e instanceof Error ? e.message : "Request failed";
           output = (
-            <span className="text-[var(--pastel-red-fg)] whitespace-pre-wrap">
-              {msg}
-            </span>
+            <span className="whitespace-pre-wrap text-[#f5a3a3]">{msg}</span>
           );
         } finally {
           setIsThinking(false);
@@ -324,6 +343,10 @@ export default function DevTerminal() {
       ]);
     }, 100);
   };
+
+  useEffect(() => {
+    handleCommandRef.current = handleCommand;
+  });
 
   const submitCommand = (e: React.FormEvent) => {
     e.preventDefault();
@@ -362,122 +385,163 @@ export default function DevTerminal() {
 
   const canSend = Boolean(input.trim()) && !isThinking;
 
-  return (
+  const terminal = (
     <div
-      className={`
-        relative flex flex-col overflow-hidden rounded-xl border border-border bg-card
-        transition-[inset,height] duration-300 ease-[var(--ease-out)]
-        ${isMaximized ? "fixed inset-4 z-[80] h-[calc(100dvh-2rem)]" : "w-full h-[380px] max-w-3xl mx-auto"}
-      `}
+      className={
+        isMaximized
+          ? "fixed inset-4 z-[80]"
+          : "relative mx-auto h-[440px] w-full max-w-3xl"
+      }
     >
-      {/* Faux-OS window chrome */}
-      <div className="flex shrink-0 items-center justify-between px-4 py-2.5 bg-secondary/70 border-b border-border select-none">
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5" aria-hidden>
-            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-            <div className="w-2.5 h-2.5 rounded-full bg-foreground/15" />
-          </div>
-          <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
-            <TerminalWindow size={13} />
-            <span>pragadees@portfolio — zsh</span>
+      {/* Beige CRT bezel */}
+      <div className="flex h-full flex-col rounded-[22px] border border-[#cfc5ae] bg-[#e9e2d2] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_28px_56px_-28px_rgba(0,0,0,0.45)] sm:p-3">
+        <div className="flex shrink-0 items-center justify-between px-2 pb-2 pt-0.5">
+          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5f584a]">
+            Pragadeeswaran · CRT-26
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5f584a]">
+              80×24
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#4fbf74] shadow-[0_0_6px_rgba(79,191,116,0.9)]"
+            />
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsMaximized(!isMaximized)}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.96]"
-          aria-label={isMaximized ? "Restore terminal" : "Maximize terminal"}
-          aria-expanded={isMaximized}
-        >
-          {isMaximized ? <CornersIn size={14} /> : <CornersOut size={14} />}
-        </button>
-      </div>
 
-      {/* Transcript */}
-      <div
-        ref={scrollRef}
-        role="log"
-        aria-live="polite"
-        aria-relevant="additions"
-        aria-label="Terminal output"
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-mono text-xs md:text-sm"
-        onClick={() => inputRef.current?.focus()}
-      >
-        <div className="text-muted-foreground mb-4">
-          Welcome. Type{" "}
-          <span className="text-[var(--pastel-green-fg)] font-semibold">
-            help
-          </span>{" "}
-          to get started, or ask anything about my work.
-        </div>
+        {/* Phosphor screen */}
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-[#0a0f0c] bg-[#0b120d] shadow-[inset_0_0_48px_rgba(0,0,0,0.65),0_0_24px_rgba(126,232,154,0.16)]">
+          {/* Scanlines + vignette */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 bg-[repeating-linear-gradient(0deg,rgba(180,255,200,0.05)_0px,rgba(180,255,200,0.05)_1px,transparent_1px,transparent_3px)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(0,0,0,0.38)_100%)]"
+          />
 
-        <div className="space-y-3">
-          {history.map((entry) => (
-            <div key={entry.id} className="space-y-1 animate-fade-in">
-              {entry.type === "in" && (
-                <div className="flex items-center gap-2 text-foreground">
-                  <CaretRight
-                    size={14}
-                    className="text-[var(--pastel-green-fg)]"
-                  />
-                  <span className="font-semibold">{entry.content}</span>
-                </div>
-              )}
-              {entry.type === "out" && (
-                <div className="ml-5 text-foreground/80">{entry.content}</div>
-              )}
+          {/* Screen status bar */}
+          <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-[#1c3324] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5f9c72]">
+            <span className="inline-flex min-w-0 items-center gap-2">
+              <TerminalWindow size={12} className="shrink-0" />
+              <span className="truncate">tty0 · pragadees@portfolio</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsMaximized(!isMaximized)}
+              className="-my-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#6f9c7e] transition-colors hover:bg-[#16301f] hover:text-[#9df0b4] focus-visible:outline-[#9df0b4] active:scale-[0.96]"
+              aria-label={isMaximized ? "Restore terminal" : "Maximize terminal"}
+              aria-expanded={isMaximized}
+            >
+              {isMaximized ? <CornersIn size={14} /> : <CornersOut size={14} />}
+            </button>
+          </div>
+
+          {/* Transcript */}
+          <div
+            ref={scrollRef}
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-label="Terminal output"
+            tabIndex={0}
+            className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 font-mono text-xs text-[#c9f5d6] focus-visible:outline-offset-[-2px] focus-visible:outline-[#9df0b4] md:text-sm"
+            onClick={() => inputRef.current?.focus()}
+          >
+            <div className="mb-4 space-y-1 text-[#5f9c72]">
+              <p>PRAGADEESWARAN OS v2.6 — 640K OK</p>
+              <p>
+                Type{" "}
+                <span className="font-semibold text-[#9df0b4]">help</span> to
+                get started, or ask anything about my work.
+              </p>
             </div>
-          ))}
+
+            <div className="space-y-3">
+              {history.map((entry) => (
+                <div key={entry.id} className="space-y-1 animate-fade-in">
+                  {entry.type === "in" && (
+                    <div className="flex items-baseline gap-2">
+                      <Prompt />
+                      <span className="font-semibold text-[#eafff0]">
+                        {entry.content}
+                      </span>
+                    </div>
+                  )}
+                  {entry.type === "out" && (
+                    <div className="ml-4 text-[#c9f5d6]">{entry.content}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Composer */}
+          <form
+            ref={composerRef}
+            onSubmit={submitCommand}
+            className="relative z-10 flex shrink-0 items-center gap-2 border-t border-[#1c3324] bg-[#0e1a12]/80 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+          >
+            <CaretRight
+              size={14}
+              className="shrink-0 text-[#9df0b4]"
+              aria-hidden="true"
+            />
+            <Prompt className="font-mono text-xs" />
+            <input
+              ref={inputRef}
+              type="text"
+              name="terminal-command"
+              id="terminal-command"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onFocus={() => {
+                window.setTimeout(() => {
+                  composerRef.current?.scrollIntoView({
+                    block: "nearest",
+                    inline: "nearest",
+                  });
+                }, 300);
+              }}
+              aria-label="Terminal command input"
+              className="min-h-11 min-w-0 flex-1 border-none bg-transparent font-mono text-base text-[#d9ffe4] caret-[#9df0b4] placeholder:text-[#6f9c7e] focus-visible:outline-offset-2 focus-visible:outline-[#9df0b4] md:text-sm"
+              placeholder="Type a command…"
+              disabled={isThinking}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck="false"
+              enterKeyHint="send"
+              inputMode="text"
+            />
+            <button
+              type="submit"
+              disabled={!canSend}
+              aria-label="Run command"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#2a4a35] bg-[#16301f] text-[#9df0b4] transition-colors hover:border-[#3f6b4f] hover:text-[#c6ffd6] focus-visible:outline-[#9df0b4] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <PaperPlaneTilt size={16} />
+            </button>
+          </form>
+        </div>
+
+        <div className="flex shrink-0 items-center justify-between px-2 pt-2">
+          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5f584a]">
+            Model 26 · Phosphor P1
+          </span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#5f584a]">
+            Vol. 26
+          </span>
         </div>
       </div>
-
-      {/* Composer */}
-      <form
-        ref={composerRef}
-        onSubmit={submitCommand}
-        className="flex shrink-0 items-center gap-2 border-t border-border bg-secondary/40 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
-      >
-        <CaretRight
-          size={14}
-          className="shrink-0 text-[var(--pastel-green-fg)]"
-        />
-        <input
-          ref={inputRef}
-          type="text"
-          name="terminal-command"
-          id="terminal-command"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={() => {
-            window.setTimeout(() => {
-              composerRef.current?.scrollIntoView({
-                block: "nearest",
-                inline: "nearest",
-              });
-            }, 300);
-          }}
-          aria-label="Terminal command input"
-          className="min-h-11 min-w-0 flex-1 bg-transparent border-none text-base md:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-offset-2"
-          placeholder="Type a command…"
-          disabled={isThinking}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck="false"
-          enterKeyHint="send"
-          inputMode="text"
-        />
-        <button
-          type="submit"
-          disabled={!canSend}
-          aria-label="Run command"
-          className="btn-primary h-10 w-10 shrink-0 !p-0"
-        >
-          <PaperPlaneTilt size={16} />
-        </button>
-      </form>
     </div>
   );
+
+  if (isMaximized && typeof document !== "undefined") {
+    return createPortal(terminal, document.body);
+  }
+  return terminal;
 }
