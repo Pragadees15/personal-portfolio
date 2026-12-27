@@ -261,9 +261,9 @@ export function Skills() {
                   {String(layer.skills.length).padStart(2, "0")} tools
                 </span>
               </div>
-              <h3 className="font-display text-2xl sm:text-[1.75rem] leading-none">
+              <p className="font-display text-balance text-2xl sm:text-[1.75rem] leading-none">
                 <span className="italic">{layer.title}</span>
-              </h3>
+              </p>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
                 {layer.description}
               </p>

@@ -165,9 +165,9 @@ function HonorShelf({
           )}
         </div>
 
-        <h3 className="mt-3 font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.08]">
+        <p className="mt-3 font-display text-balance text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.08]">
           <span className="italic">{honor.title}</span>
-        </h3>
+        </p>
 
         {honor.issuer && (
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">

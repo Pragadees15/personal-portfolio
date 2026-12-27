@@ -229,7 +229,7 @@ export default function DevTerminal() {
               href="#contact"
               className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
-              <Envelope size={16} /> <span>Contact form</span>
+              <Envelope size={16} /> <span>Open contact form</span>
             </a>
             <a
               href="https://github.com/Pragadees15"
@@ -244,7 +244,7 @@ export default function DevTerminal() {
               }
               className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
-              <GithubLogo size={16} /> <span>GitHub</span>
+              <GithubLogo size={16} /> <span>GitHub — open profile</span>
             </a>
             <a
               href="https://linkedin.com/in/pragadees15/"
@@ -259,7 +259,7 @@ export default function DevTerminal() {
               }
               className="inline-flex min-h-6 items-center gap-2 py-1 text-[#9df0b4] transition-colors hover:text-[#eafff0]"
             >
-              <LinkedinLogo size={16} /> <span>LinkedIn</span>
+              <LinkedinLogo size={16} /> <span>LinkedIn — open profile</span>
             </a>
           </div>
         );

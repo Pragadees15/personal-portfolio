@@ -196,7 +196,7 @@ export function Hero({ avatarUrl }: HeroProps) {
               </span>
             </span>
             <span className="sr-only">
-              — AI/ML engineer building human-centered AI
+              {" "}— AI/ML engineer building human-centered AI
             </span>
           </h1>
           <div

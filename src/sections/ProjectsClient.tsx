@@ -490,9 +490,9 @@ export default function ProjectsClient({
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-display text-2xl italic leading-tight sm:text-[1.75rem]">
+                  <p className="mt-2 font-display text-balance text-2xl italic leading-tight sm:text-[1.75rem]">
                     {project.title ?? project.repoName}
-                  </h3>
+                  </p>
 
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {description}

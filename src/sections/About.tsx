@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import {
   AirplaneTilt,
   ArrowUpRight,
@@ -33,31 +32,6 @@ export function About({ avatarUrl }: AboutProps) {
     ?.meta?.match(/CGPA\s*([0-9.]+)/i);
   const summaryCgpaMatch = profile.summary.match(/CGPA\s*([0-9.]+)/i);
   const cgpaValue = eduCgpaMatch?.[1] || summaryCgpaMatch?.[1] || "9.39";
-
-  const [vCardUrl, setVCardUrl] = useState("");
-
-  useEffect(() => {
-    const lines = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      `FN:${profile.name}`,
-      `TITLE:${profile.role}`,
-      `EMAIL:${profile.email}`,
-      ...profile.phones.map(
-        (p) => `TEL;TYPE=CELL:${p.href.replace("tel:", "")}`,
-      ),
-      "END:VCARD",
-    ].filter(Boolean);
-    const blob = new Blob([lines.join("\n")], {
-      type: "text/x-vcard;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const id = requestAnimationFrame(() => setVCardUrl(url));
-    return () => {
-      cancelAnimationFrame(id);
-      URL.revokeObjectURL(url);
-    };
-  }, []);
 
   const facts = [
     { label: "Role", value: profile.role },
@@ -322,7 +296,7 @@ export function About({ avatarUrl }: AboutProps) {
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:flex-col lg:items-end">
           <a
-            href={vCardUrl || "#"}
+            href="/pragadeeswaran.vcf"
             download="pragadeeswaran.vcf"
             className="btn-primary"
           >

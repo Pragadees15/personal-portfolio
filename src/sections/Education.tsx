@@ -220,9 +220,9 @@ function EducationDiploma({
         <div className="flex items-start gap-5">
           <InstitutionLogo name={item.institution} size={56} />
           <div className="min-w-0">
-            <h3 className="font-display text-[clamp(1.75rem,2.4vw,2.25rem)] leading-[1.05]">
+            <p className="font-display text-balance text-[clamp(1.75rem,2.4vw,2.25rem)] leading-[1.05]">
               <span className="italic">{item.degree}</span>
-            </h3>
+            </p>
             <p className="mt-2 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <GraduationCap className="h-3.5 w-3.5" />

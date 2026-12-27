@@ -108,9 +108,9 @@ export function Faq() {
                       </span>
                     </div>
                     <div className="mt-4 h-px w-full bg-border" />
-                    <h3 className="mt-6 font-display text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.12]">
+                    <p className="mt-6 font-display text-balance text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.12]">
                       {item.question}
-                    </h3>
+                    </p>
                     <p className="mt-5 max-w-prose text-[15px] leading-relaxed text-muted-foreground">
                       {item.answer}
                     </p>
@@ -233,7 +233,7 @@ export function Faq() {
             Ask the terminal
           </Link>
           <Link href="#contact" className="link-underline text-foreground">
-            Send a message
+            Ask a question
           </Link>
         </div>
       </div>

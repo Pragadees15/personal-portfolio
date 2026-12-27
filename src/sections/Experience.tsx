@@ -343,9 +343,9 @@ function RoleEntry({
           <div className="flex items-start gap-5">
             <OrgLogo title={exp.title} org={exp.org} size={56} />
             <div className="min-w-0">
-              <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05]">
+              <p className="font-display text-balance text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05]">
                 <span className="italic">{exp.title}</span>
-              </h3>
+              </p>
               <p className="mt-2 inline-flex items-start gap-2 text-sm text-muted-foreground">
                 <Briefcase className="mt-1 h-3.5 w-3.5 shrink-0" />
                 <span>{exp.org}</span>

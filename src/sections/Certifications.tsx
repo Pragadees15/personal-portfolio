@@ -181,9 +181,9 @@ export function Certifications() {
                 />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <h3 className="font-display text-xl italic leading-tight sm:text-[1.375rem]">
+                    <p className="font-display text-balance text-xl italic leading-tight sm:text-[1.375rem]">
                       {cert.title}
-                    </h3>
+                    </p>
                     <StatusChip cert={cert} />
                   </div>
                   <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">

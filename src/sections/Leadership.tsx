@@ -68,9 +68,9 @@ function LeadershipStory({
             )}
           </div>
 
-          <h3 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">
+          <p className="mt-3 font-display text-balance text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.05]">
             <span className="italic">{activity.title}</span>
-          </h3>
+          </p>
 
           {activity.role && (
             <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">

@@ -301,7 +301,7 @@ export function Navbar() {
                 aria-label={`${profile.name} on GitHub (opens in new tab)`}
                 className="link-underline py-1"
               >
-                GitHub
+                GitHub — code &amp; repos
               </a>
               <a
                 href={profile.linkedin}
@@ -317,7 +317,7 @@ export function Navbar() {
                 aria-label={`${profile.name} on LinkedIn (opens in new tab)`}
                 className="link-underline py-1"
               >
-                LinkedIn
+                LinkedIn — connect
               </a>
             </div>
             <div className="flex items-center gap-2">

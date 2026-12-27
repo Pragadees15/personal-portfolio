@@ -353,7 +353,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               aria-label={`Open ${profile.name}'s GitHub profile in a new tab`}
             >
               <GithubLogo className="h-4 w-4" />
-              GitHub
+              GitHub — profile
             </a>
             <a
               href={profile.linkedin}
@@ -370,7 +370,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               aria-label={`Open ${profile.name}'s LinkedIn profile in a new tab`}
             >
               <LinkedinLogo className="h-4 w-4" />
-              LinkedIn
+              LinkedIn — profile
             </a>
           </div>
         </div>

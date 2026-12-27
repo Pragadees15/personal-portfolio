@@ -140,9 +140,9 @@ function InterestEntry({
         </span>
       </div>
 
-      <h3 className="mt-4 font-display text-[clamp(1.625rem,2.2vw,2.125rem)] leading-[1.05]">
+      <p className="mt-4 font-display text-balance text-[clamp(1.625rem,2.2vw,2.125rem)] leading-[1.05]">
         <span className="italic">{interest}</span>
-      </h3>
+      </p>
 
       <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
         {details.description}

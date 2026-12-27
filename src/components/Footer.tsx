@@ -151,7 +151,7 @@ export function Footer() {
               aria-label={`${profile.name} on GitHub — open profile in new tab`}
               className="link-underline w-fit"
             >
-              GitHub profile
+              GitHub — repositories
             </TrackedSocialLink>
             <TrackedSocialLink
               href={profile.linkedin}
@@ -162,7 +162,7 @@ export function Footer() {
               aria-label={`${profile.name} on LinkedIn — open profile in new tab`}
               className="link-underline w-fit"
             >
-              LinkedIn profile
+              LinkedIn — career
             </TrackedSocialLink>
             <a
               href="/resume"
@@ -176,7 +176,7 @@ export function Footer() {
               aria-label="Jump to the contact form section"
               className="link-underline w-fit"
             >
-              Contact form
+              Write a message
             </a>
           </nav>
 

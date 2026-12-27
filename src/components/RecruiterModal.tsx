@@ -232,7 +232,7 @@ export function RecruiterModal() {
             </a>
 
             <Link href="/#contact" onClick={close} className="btn-secondary">
-              <span>Contact form</span>
+              <span>Open contact form</span>
             </Link>
           </div>
 
@@ -250,7 +250,7 @@ export function RecruiterModal() {
               }
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span>LinkedIn</span>
+              <span>LinkedIn — open profile</span>
               <ArrowSquareOut className="h-3 w-3" />
             </a>
             <span className="text-muted-foreground/30">·</span>
@@ -267,7 +267,7 @@ export function RecruiterModal() {
               }
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span>GitHub</span>
+              <span>GitHub — open profile</span>
               <ArrowSquareOut className="h-3 w-3" />
             </a>
           </div>

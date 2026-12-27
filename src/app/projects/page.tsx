@@ -11,7 +11,9 @@ import ProjectsClient from "@/sections/ProjectsClient";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Selected Work — AI/ML & Full-Stack Projects",
+  title: {
+    absolute: "Selected Work — AI/ML & Full-Stack | Pragadeeswaran K",
+  },
   description:
     "Selected AI/ML and full-stack projects by Pragadeeswaran K — computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile and edge ML.",
   alternates: {

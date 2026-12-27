@@ -51,15 +51,14 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "Pragadeeswaran K — AI/ML Engineer Building Human-Centered AI",
+    default: "Pragadeeswaran K — AI/ML Engineer | Human-Centered AI",
     template: "%s — Pragadeeswaran K",
   },
   description:
     "Pragadeeswaran K — AI/ML engineer building human-centered AI. Computer vision, deep learning and efficient ML systems. Portfolio of projects & research.",
   alternates: {
     canonical: "/",
-    languages: { "en-US": "/" },
+    languages: { en: "/" },
     types: {
       "text/markdown": "/index.md",
     },
@@ -90,7 +89,7 @@ export const metadata: Metadata = {
   category: "Portfolio",
   classification: "Technology Portfolio",
   openGraph: {
-    title: "Pragadeeswaran K — AI/ML Engineer Building Human-Centered AI",
+    title: "Pragadeeswaran K — AI/ML Engineer | Human-Centered AI",
     description:
       "Pragadeeswaran K — AI/ML engineer building human-centered AI. Computer vision, deep learning and efficient ML systems (CGPA 9.39/10).",
     url: siteUrl,
@@ -116,7 +115,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pragadeeswaran K — AI/ML Engineer Building Human-Centered AI",
+    title: "Pragadeeswaran K — AI/ML Engineer | Human-Centered AI",
     description:
       "Pragadeeswaran K — AI/ML engineer building human-centered AI. Computer vision, deep learning and efficient ML systems (CGPA 9.39/10).",
     images: [
@@ -282,8 +281,8 @@ export default function RootLayout({
               experience. Core content is still indexable without it.
             </p>
             <ul>
-              <li><a href="https://github.com/Pragadees15">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/pragadees15/">LinkedIn</a></li>
+              <li><a href="https://github.com/Pragadees15">GitHub — Pragadeeswaran K</a></li>
+              <li><a href="https://www.linkedin.com/in/pragadees15/">LinkedIn — Pragadeeswaran K</a></li>
               <li><Link href="/#contact">Contact form</Link></li>
             </ul>
           </div>
