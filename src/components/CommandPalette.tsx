@@ -189,8 +189,7 @@ export function CommandPalette() {
           setOpen(false);
           const ids = ["about", "interests", "skills", "education", "experience", "projects", "certifications", "honors", "leadership", "contact"];
           const id = ids[Math.floor(Math.random() * ids.length)];
-          const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          scrollToSection(id);
         },
       },
       {
@@ -411,6 +410,7 @@ export function CommandPalette() {
           <ul
             ref={listRef}
             id="command-palette-list"
+            tabIndex={-1}
             className="mt-3 max-h-[50vh] sm:max-h-72 overflow-y-auto overscroll-contain"
             role="listbox"
             aria-label="Commands"

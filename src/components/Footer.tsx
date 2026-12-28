@@ -285,6 +285,13 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <a
+              href="/privacy"
+              className="link-underline"
+              aria-label="Privacy note"
+            >
+              Privacy
+            </a>
+            <a
               href="/llms.txt"
               className="link-underline"
               aria-label="LLM-readable summary of this site"

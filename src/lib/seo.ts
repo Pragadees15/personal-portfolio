@@ -50,7 +50,9 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       {
         "@type": "EducationalOrganization",
         name: "Heriot-Watt University",
+        url: "https://www.hw.ac.uk/",
         sameAs: "https://www.hw.ac.uk/",
+        logo: `${siteUrl}/logos/heriot-watt.svg`,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Edinburgh",
@@ -61,7 +63,9 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
         "@type": "EducationalOrganization",
         name: "SRMIST",
         alternateName: "SRM Institute of Science and Technology",
+        url: "https://www.srmist.edu.in/",
         sameAs: "https://www.srmist.edu.in/",
+        logo: `${siteUrl}/logos/SRM.png`,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Chennai",

@@ -229,8 +229,9 @@ export default function ProjectsClient({
 
   useEffect(() => {
     const onFocus = () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("projects")?.scrollIntoView({
-        behavior: "smooth",
+        behavior: reduce ? "auto" : "smooth",
         block: "start",
       });
       setTimeout(() => inputRef.current?.focus(), 250);

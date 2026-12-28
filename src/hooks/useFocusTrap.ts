@@ -16,7 +16,10 @@ const FOCUSABLE_SELECTOR = [
 
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (el) => el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length > 0,
+    (el) =>
+      el.tabIndex >= 0 &&
+      el.getAttribute("aria-hidden") !== "true" &&
+      el.getClientRects().length > 0,
   );
 }
 
@@ -28,7 +31,9 @@ function getFocusable(container: HTMLElement): HTMLElement[] {
 export function useFocusTrap(
   containerRef: RefObject<HTMLElement | null>,
   active: boolean,
+  options?: { initialFocus?: RefObject<HTMLElement | null> },
 ) {
+  const initialFocusRef = options?.initialFocus;
   useEffect(() => {
     if (!active) return;
     const container = containerRef.current;
@@ -39,7 +44,7 @@ export function useFocusTrap(
         ? document.activeElement
         : null;
 
-    const initial = getFocusable(container)[0] ?? container;
+    const initial = initialFocusRef?.current ?? getFocusable(container)[0] ?? container;
     initial.focus({ preventScroll: true });
 
     function onKeyDown(e: KeyboardEvent) {
@@ -77,5 +82,5 @@ export function useFocusTrap(
         previouslyFocused.focus({ preventScroll: true });
       }
     };
-  }, [active, containerRef]);
+  }, [active, containerRef, initialFocusRef]);
 }

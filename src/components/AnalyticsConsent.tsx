@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ANALYTICS_CONSENT_KEY } from "@/lib/analytics";
 
@@ -77,6 +78,12 @@ export function AnalyticsConsent({ gaId }: { gaId?: string }) {
             >
               Decline
             </button>
+            <Link
+              href="/privacy"
+              className="link-underline ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
+            >
+              Privacy
+            </Link>
           </div>
         </aside>
       ) : null}

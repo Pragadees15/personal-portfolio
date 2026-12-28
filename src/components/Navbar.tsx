@@ -9,6 +9,7 @@ import { profile } from "@/data/resume";
 import { useAvatarUrl } from "@/hooks/useAvatarUrl";
 import { getGithubUsernameFromUrl } from "@/lib/github";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { cn } from "@/lib/utils";
 import { trackSocialLinkClick } from "@/lib/analytics";
 
@@ -34,6 +35,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  useFocusTrap(headerRef, isOpen, { initialFocus: toggleRef });
 
   const githubUsername = useMemo(
     () => getGithubUsernameFromUrl(profile.github),
@@ -133,6 +136,7 @@ export function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200",
         scrolled || isOpen

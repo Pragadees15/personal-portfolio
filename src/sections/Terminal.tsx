@@ -24,9 +24,10 @@ const COMMANDS = [
 
 function runInTerminal(cmd: string) {
   window.dispatchEvent(new CustomEvent("terminal:run", { detail: cmd }));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document
     .getElementById("terminal")
-    ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
 }
 
 export function Terminal() {
