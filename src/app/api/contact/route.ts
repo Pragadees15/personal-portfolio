@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import {
   asRetryAfterHeaders,
-  isAllowedOrigin,
+  isAllowedBrowserRequest,
   noStoreJsonHeaders,
   rateLimit,
   requireJson,
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     return json({ success: false, message: "Content-Type must be application/json" }, 415);
   }
 
-  if (!isAllowedOrigin(req)) {
+  if (!isAllowedBrowserRequest(req)) {
     return json({ success: false, message: "Forbidden" }, 403);
   }
 

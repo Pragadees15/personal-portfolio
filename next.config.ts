@@ -34,9 +34,17 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          // Lightweight CSP just to prevent framing; full CSP needs nonces and is app-specific.
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none';" },
+          // Lightweight CSP: blocks framing, plugins, base-tag hijacking and
+          // cross-origin form posts. A full script-src policy needs nonces and
+          // is app-specific.
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests",
+          },
           // Surface a sane Last-Modified so SEO crawlers don't think the page
           // was published in the past (some auditors flag a missing/wrong
           // server clock, aka the ":servertime" warning).

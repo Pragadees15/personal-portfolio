@@ -129,7 +129,7 @@ function LeadershipStory({
                 href={activity.link}
                 target={activity.link.startsWith("http") ? "_blank" : undefined}
                 rel={
-                  activity.link.startsWith("http") ? "noreferrer" : undefined
+                  activity.link.startsWith("http") ? "noopener noreferrer" : undefined
                 }
                 className="link-underline inline-flex min-h-6 shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground"
               >

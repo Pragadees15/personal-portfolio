@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import type { NextRequest } from "next/server";
@@ -11,6 +12,26 @@ export function isAllowedOrigin(req: NextRequest): boolean {
   const origin = req.headers.get("origin");
   if (!origin) return true; // allow server-to-server / curl; rely on rate limits
 
+  let originUrl: URL;
+  try {
+    originUrl = new URL(origin);
+  } catch {
+    return false;
+  }
+
+  // Same-origin with the host serving this request: covers the production
+  // domain, preview deployments and localhost without hardcoding hostnames.
+  const host = (req.headers.get("host") || req.headers.get("x-forwarded-host") || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  if (host && originUrl.host.toLowerCase() === host) {
+    if (originUrl.protocol === "https:") return true;
+    // Plain http is only acceptable for local development/testing hosts.
+    const hostname = originUrl.hostname.toLowerCase();
+    if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]") return true;
+  }
+
   const allow = new Set<string>();
   const siteUrl = getSiteUrl();
   if (siteUrl) {
@@ -20,16 +41,21 @@ export function isAllowedOrigin(req: NextRequest): boolean {
       // ignore
     }
   }
-
-  // Dev defaults
-  allow.add("http://localhost:3000");
-  allow.add("http://127.0.0.1:3000");
-
-  try {
-    return allow.has(new URL(origin).origin);
-  } catch {
-    return false;
+  if (process.env.VERCEL_URL) {
+    try {
+      allow.add(new URL(`https://${process.env.VERCEL_URL}`).origin);
+    } catch {
+      // ignore
+    }
   }
+
+  // Dev defaults only; production must match the deployed site origin.
+  if (process.env.NODE_ENV !== "production") {
+    allow.add("http://localhost:3000");
+    allow.add("http://127.0.0.1:3000");
+  }
+
+  return allow.has(originUrl.origin);
 }
 
 /**
@@ -45,6 +71,23 @@ export function isSameOriginBrowserFetch(req: NextRequest): boolean {
   if (mode !== "cors" && mode !== "same-origin") return false;
   if (dest && dest !== "empty") return false;
   return true;
+}
+
+/**
+ * For endpoints that only the site's own browser UI should call: requests
+ * carrying an Origin must match the site, and requests without one must still
+ * carry the browser's same-origin Fetch Metadata. Plain curl/server calls are
+ * rejected.
+ */
+export function isAllowedBrowserRequest(req: NextRequest): boolean {
+  if (req.headers.get("origin")) return isAllowedOrigin(req);
+  return (req.headers.get("sec-fetch-site") || "").toLowerCase() === "same-origin";
+}
+
+export function safeEqual(a: string, b: string): boolean {
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && timingSafeEqual(left, right);
 }
 
 export function requireJson(req: NextRequest): boolean {
@@ -142,10 +185,13 @@ function getUpstashLimiter(name: string, limit: number, windowSeconds: number): 
   return limiter;
 }
 
-export async function rateLimit(req: NextRequest, opts: { name: string; limit: number; windowMs: number }): Promise<RateLimitResult> {
-  const ip = getClientIp(req);
-  const ua = req.headers.get("user-agent") || "";
-  const key = `${opts.name}:${ip}:${ua.slice(0, 40)}`;
+export async function rateLimit(
+  req: NextRequest,
+  opts: { name: string; limit: number; windowMs: number; global?: boolean },
+): Promise<RateLimitResult> {
+  // Key by IP only: rotating the User-Agent must not reset the window.
+  // `global: true` shares one bucket across all callers (e.g. an upstream cost cap).
+  const key = opts.global ? `${opts.name}:global` : `${opts.name}:${getClientIp(req)}`;
 
   const windowSeconds = Math.max(1, Math.round(opts.windowMs / 1000));
   const limiter = getUpstashLimiter(opts.name, opts.limit, windowSeconds);

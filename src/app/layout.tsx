@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Instrument_Serif, Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { Background } from "@/components/Background";
 import HyperModeToggle from "@/components/HyperModeToggle";
 import CommandPalette from "@/components/CommandPalette";
@@ -297,8 +297,8 @@ export default function RootLayout({
             {children}
           </IconProvider>
         </ThemeProvider>
+        <AnalyticsConsent gaId={gaMeasurementId} />
       </body>
-      {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>
   );
 }

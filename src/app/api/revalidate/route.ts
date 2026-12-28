@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
-import { asRetryAfterHeaders, isAllowedOrigin, noStoreJsonHeaders, rateLimit, requireJson } from "@/lib/apiSecurity";
+import { asRetryAfterHeaders, isAllowedOrigin, noStoreJsonHeaders, rateLimit, requireJson, safeEqual } from "@/lib/apiSecurity";
 
 const schema = z.object({
   tag: z.enum(["projects"]),
@@ -22,6 +22,15 @@ export async function POST(req: NextRequest) {
     });
   }
 
+  // Limit before checking the secret so guessing attempts are throttled too.
+  const rl = await rateLimit(req, { name: "revalidate", limit: 10, windowMs: 60_000 });
+  if (!rl.ok) {
+    return new NextResponse(JSON.stringify({ error: "Too many requests" }), {
+      status: 429,
+      headers: noStoreJsonHeaders(asRetryAfterHeaders(rl.retryAfterSeconds)),
+    });
+  }
+
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) {
     return new NextResponse(JSON.stringify({ error: "Unauthorized" }), {
@@ -30,22 +39,12 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const provided =
-    req.headers.get("x-revalidate-secret") ||
-    new URL(req.url).searchParams.get("secret") ||
-    "";
-  if (provided !== secret) {
+  // Header only: secrets in query strings end up in logs and Referer headers.
+  const provided = req.headers.get("x-revalidate-secret") || "";
+  if (!provided || !safeEqual(provided, secret)) {
     return new NextResponse(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: noStoreJsonHeaders(),
-    });
-  }
-
-  const rl = await rateLimit(req, { name: "revalidate", limit: 10, windowMs: 60_000 });
-  if (!rl.ok) {
-    return new NextResponse(JSON.stringify({ error: "Too many requests" }), {
-      status: 429,
-      headers: noStoreJsonHeaders(asRetryAfterHeaders(rl.retryAfterSeconds)),
     });
   }
 
@@ -69,4 +68,3 @@ export async function POST(req: NextRequest) {
     });
   }
 }
-

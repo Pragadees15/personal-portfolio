@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { asRetryAfterHeaders, rateLimit } from "@/lib/apiSecurity";
 
 const GITHUB_OG_BASE = "https://opengraph.githubassets.com";
 
@@ -8,10 +9,15 @@ const GITHUB_OG_BASE = "https://opengraph.githubassets.com";
 
 function isSafeSegment(s: string): boolean {
     // Conservative allowlist for GitHub owner/repo segments.
-    // (GitHub has stricter rules, but this blocks pathological input.)
+    // Rejects ".", "..", leading dots and any ".." so the upstream URL path
+    // stays unambiguous.
     if (s.length < 1 || s.length > 100) return false;
-    return /^[A-Za-z0-9._-]+$/.test(s);
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s)) return false;
+    if (s.includes("..")) return false;
+    return true;
 }
+
+const VERSION_RE = /^[A-Za-z0-9_-]{1,32}$/;
 
 function timeoutSignal(ms: number): AbortSignal | undefined {
     if (typeof AbortSignal === "undefined") return undefined;
@@ -22,6 +28,14 @@ function timeoutSignal(ms: number): AbortSignal | undefined {
 }
 
 export async function GET(req: NextRequest) {
+    const rl = await rateLimit(req, { name: "github-og", limit: 60, windowMs: 60_000 });
+    if (!rl.ok) {
+        return new NextResponse("Too many requests", {
+            status: 429,
+            headers: asRetryAfterHeaders(rl.retryAfterSeconds),
+        });
+    }
+
     const url = new URL(req.url);
     const searchParams = url.searchParams;
 
@@ -33,7 +47,7 @@ export async function GET(req: NextRequest) {
     if (!owner || !repo) {
         return new NextResponse("Missing owner or repo", { status: 400 });
     }
-    if (!isSafeSegment(owner) || !isSafeSegment(repo) || v.length > 64) {
+    if (!isSafeSegment(owner) || !isSafeSegment(repo) || !VERSION_RE.test(v)) {
         return new NextResponse("Invalid parameters", { status: 400 });
     }
 
@@ -75,5 +89,3 @@ export async function GET(req: NextRequest) {
         return new NextResponse("Error fetching GitHub OG image", { status: 500 });
     }
 }
-
-
