@@ -129,7 +129,11 @@ export default function ResumePage() {
           <div className="rounded-lg border border-border bg-secondary/40 p-4 text-sm">
             <p>
               Interactive PDF rendering requires JavaScript. You can{" "}
-              <a href="/resume.pdf" className="underline font-medium">
+              <a
+                href="/resume.pdf"
+                download="Pragadeeswaran_K_Resume.pdf"
+                className="underline font-medium"
+              >
                 download the résumé PDF directly
               </a>{" "}
               or read the complete HTML summary below.
@@ -169,6 +173,7 @@ export default function ResumePage() {
             ·{" "}
             <TrackedResumeDownloadLink
               href="/resume.pdf"
+              download="Pragadeeswaran_K_Resume.pdf"
               location="resume_summary"
               className="underline"
             >

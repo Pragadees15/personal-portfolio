@@ -191,7 +191,7 @@ export function ResumeViewer({
           {/* Download */}
           <a
             href={pdfUrl}
-            download
+            download="Pragadeeswaran_K_Resume.pdf"
             className={buttonClass}
             aria-label="Download PDF"
             onClick={() => trackResumeDownload("resume_modal_toolbar")}
@@ -238,7 +238,7 @@ export function ResumeViewer({
             </a>
             <a
               href={pdfUrl}
-              download
+              download="Pragadeeswaran_K_Resume.pdf"
               className="btn-secondary flex-1"
               onClick={() => trackResumeDownload("resume_modal_mobile")}
             >

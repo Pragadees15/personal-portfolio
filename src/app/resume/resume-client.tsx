@@ -142,7 +142,7 @@ export default function ResumeClient() {
         </a>
         <a
           href={pdfUrl}
-          download
+          download="Pragadeeswaran_K_Resume.pdf"
           onClick={() => trackResumeDownload("resume_page_mobile")}
           className={cn(TOOLBAR_BTN, "px-3 py-2.5")}
         >
@@ -205,7 +205,7 @@ export default function ResumeClient() {
               </a>
               <a
                 href={pdfUrl}
-                download
+                download="Pragadeeswaran_K_Resume.pdf"
                 aria-label="Download résumé PDF"
                 onClick={() => trackResumeDownload("resume_page_toolbar")}
                 className={TOOLBAR_BTN}
