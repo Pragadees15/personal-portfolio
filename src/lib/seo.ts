@@ -55,7 +55,9 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
         logo: `${siteUrl}/logos/heriot-watt.svg`,
         address: {
           "@type": "PostalAddress",
+          streetAddress: "Riccarton",
           addressLocality: "Edinburgh",
+          postalCode: "EH14 4AS",
           addressCountry: "GB",
         },
       },
@@ -68,7 +70,10 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
         logo: `${siteUrl}/logos/SRM.png`,
         address: {
           "@type": "PostalAddress",
+          streetAddress: "SRM Nagar, Kattankulathur",
           addressLocality: "Chennai",
+          addressRegion: "Tamil Nadu",
+          postalCode: "603203",
           addressCountry: "IN",
         },
       },
