@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import {
   AirplaneTilt,
@@ -8,7 +6,7 @@ import {
   GithubLogo,
   LinkedinLogo,
   MapPin,
-} from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
 
 import {
   FEATURED_PROJECT_COUNT,
@@ -17,7 +15,7 @@ import {
   researchInterests,
 } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
-import { trackSocialLinkClick } from "@/lib/analytics";
+import { TrackedSocialLink } from "@/components/TrackedLinks";
 
 type AboutProps = {
   avatarUrl: string;
@@ -89,7 +87,7 @@ export function About({ avatarUrl }: AboutProps) {
             Open to work
           </span>
           <span className="chip-mono">
-            <MapPin className="h-3 w-3" />
+            <MapPin weight="bold" className="h-3 w-3" />
             Tamil Nadu ↔ Edinburgh
           </span>
         </div>
@@ -223,6 +221,7 @@ export function About({ avatarUrl }: AboutProps) {
               />
             </svg>
             <AirplaneTilt
+              weight="bold"
               aria-hidden
               className="absolute left-1/2 top-[38%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rotate-45 text-foreground/60"
             />
@@ -257,40 +256,30 @@ export function About({ avatarUrl }: AboutProps) {
             full-stack engineering — say hi.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-5">
-            <a
+            <TrackedSocialLink
               href={profile.github}
+              network="github"
+              location="about_connect"
               target="_blank"
               rel="noopener noreferrer me"
-              onClick={() =>
-                trackSocialLinkClick({
-                  network: "github",
-                  url: profile.github,
-                  location: "about_connect",
-                })
-              }
               aria-label={`Visit ${profile.name}'s GitHub profile`}
               className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
             >
-              <GithubLogo className="h-4 w-4" />
+              <GithubLogo weight="bold" className="h-4 w-4" />
               GitHub — open source
-            </a>
-            <a
+            </TrackedSocialLink>
+            <TrackedSocialLink
               href={profile.linkedin}
+              network="linkedin"
+              location="about_connect"
               target="_blank"
               rel="noopener noreferrer me"
-              onClick={() =>
-                trackSocialLinkClick({
-                  network: "linkedin",
-                  url: profile.linkedin,
-                  location: "about_connect",
-                })
-              }
               aria-label={`Visit ${profile.name}'s LinkedIn profile`}
               className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
             >
-              <LinkedinLogo className="h-4 w-4" />
+              <LinkedinLogo weight="bold" className="h-4 w-4" />
               LinkedIn — work history
-            </a>
+            </TrackedSocialLink>
           </div>
         </div>
 
@@ -300,12 +289,12 @@ export function About({ avatarUrl }: AboutProps) {
             download="pragadeeswaran.vcf"
             className="btn-primary"
           >
-            <DownloadSimple className="h-3.5 w-3.5" />
+            <DownloadSimple weight="bold" className="h-3.5 w-3.5" />
             Save Contact
           </a>
           <a href="#contact" className="btn-secondary">
             Send a message
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>

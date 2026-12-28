@@ -80,8 +80,8 @@ export async function GET(req: NextRequest) {
             status: 200,
             headers: {
                 "Content-Type": contentType,
-                // Cache for browsers and CDNs; Vercel will respect s-maxage for its edge cache
-                "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+                // Cache in browsers and at the CDN edge for a day.
+                "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
             },
         });
     } catch (error) {

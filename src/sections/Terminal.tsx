@@ -3,12 +3,15 @@
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { LazyMount } from "@/components/LazyMount";
+
+const TerminalSkeleton = () => (
+  <div className="mx-auto h-[440px] w-full max-w-3xl animate-pulse rounded-[22px] border border-border bg-secondary/40" />
+);
 
 const DevTerminal = dynamic(() => import("@/components/DevTerminal"), {
   ssr: false,
-  loading: () => (
-    <div className="mx-auto h-[440px] w-full max-w-3xl animate-pulse rounded-[22px] border border-border bg-secondary/40" />
-  ),
+  loading: TerminalSkeleton,
 });
 
 const COMMANDS = [
@@ -103,7 +106,9 @@ export function Terminal() {
           style={{ "--index": 1 } as React.CSSProperties}
           className="order-1 lg:order-2 lg:col-span-8"
         >
-          <DevTerminal />
+          <LazyMount fallback={<TerminalSkeleton />}>
+            <DevTerminal />
+          </LazyMount>
         </div>
       </div>
     </section>

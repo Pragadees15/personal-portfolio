@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import {
   Check,
@@ -26,6 +27,11 @@ const STAMP_NOTCH_RADIUS = 4;
 const STAMP_NOTCH_STEP = 12;
 
 function PostageStamp({ avatarUrl }: { avatarUrl?: string }) {
+  // SVG <image> bypasses next/image, so resolve the optimizer URL explicitly:
+  // a 256px WebP (~2KB) instead of the raw 512px GitHub PNG (~290KB).
+  const stampSrc = avatarUrl
+    ? getImageProps({ src: avatarUrl, alt: "", width: 256, height: 256, quality: 75 }).props.src
+    : undefined;
   const notches: { cx: number; cy: number }[] = [];
   for (let x = 6; x < STAMP_WIDTH; x += STAMP_NOTCH_STEP) {
     notches.push({ cx: x, cy: 0 });
@@ -70,9 +76,9 @@ function PostageStamp({ avatarUrl }: { avatarUrl?: string }) {
           stroke="var(--border-strong)"
           strokeWidth="0.75"
         />
-        {avatarUrl ? (
+        {stampSrc ? (
           <image
-            href={avatarUrl}
+            href={stampSrc}
             x="10"
             y="10"
             width={STAMP_WIDTH - 20}

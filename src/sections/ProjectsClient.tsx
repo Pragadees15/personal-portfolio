@@ -80,7 +80,6 @@ function ProjectImage({
         )}
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
-        unoptimized={isGithubOg}
         loading={loading}
       />
     </div>

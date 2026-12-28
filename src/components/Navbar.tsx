@@ -154,7 +154,6 @@ export function Navbar() {
               width={32}
               height={32}
               className="h-full w-full object-cover"
-              unoptimized
             />
           </span>
           <span className="hidden sm:flex flex-col leading-tight">

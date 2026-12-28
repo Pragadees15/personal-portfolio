@@ -1,156 +1,13 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
 import {
   Briefcase,
   CalendarBlank,
   MapPin,
-} from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
 
 import { experiences } from "@/data/resume";
+import { OrgLogo } from "@/components/OrgLogo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SimpleIcon } from "@/components/SimpleIcon";
-import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
-
-type LogoCandidate = {
-  src: string;
-  alt: string;
-  kind: "mask" | "plate";
-};
-
-function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
-  const titleLower = title.toLowerCase();
-  const orgLower = org.toLowerCase();
-
-  if (
-    titleLower.includes("internship") ||
-    titleLower.includes("virtual program") ||
-    titleLower.includes("internships") ||
-    titleLower.includes("virtual programs")
-  ) {
-    return [{ src: simpleIcon("amazonaws"), alt: "AWS", kind: "mask" }];
-  }
-  if (
-    titleLower.includes("ai/ml student researcher") ||
-    (titleLower.includes("ai/ml") && titleLower.includes("researcher"))
-  ) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
-  }
-  if (titleLower.includes("embedded firmware engineer")) {
-    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
-  }
-  if (orgLower.includes("srm")) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
-  }
-  if (orgLower.includes("protechme")) {
-    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
-  }
-  if (
-    orgLower.includes("independent") ||
-    orgLower.includes("open source") ||
-    orgLower.includes("open-source")
-  ) {
-    return [{ src: simpleIcon("github"), alt: "GitHub", kind: "mask" }];
-  }
-  if (orgLower.includes("aicte")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/aicte-india.org",
-        alt: "AICTE",
-        kind: "plate",
-      },
-    ];
-  }
-  if (orgLower.includes("android")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/android.com",
-        alt: "Android",
-        kind: "plate",
-      },
-    ];
-  }
-  if (orgLower.includes("altair")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/altair.com",
-        alt: "Altair",
-        kind: "plate",
-      },
-    ];
-  }
-  return [];
-}
-
-function OrgLogo({
-  title,
-  org,
-  size = 56,
-}: {
-  title: string;
-  org: string;
-  size?: number;
-}) {
-  const candidates = getOrgLogoCandidates(title, org);
-  const [index, setIndex] = useState(0);
-  const [exhausted, setExhausted] = useState(candidates.length === 0);
-  const boxStyle = { width: size, height: size };
-
-  if (exhausted) {
-    return (
-      <div
-        className="flex shrink-0 items-center justify-center rounded-lg border border-border bg-card"
-        style={boxStyle}
-      >
-        <Briefcase className="h-5 w-5 text-muted-foreground" />
-      </div>
-    );
-  }
-
-  const candidate = candidates[index];
-  if (candidate.kind === "mask") {
-    return (
-      <div
-        className="flex shrink-0 items-center justify-center rounded-lg border border-border bg-card"
-        style={boxStyle}
-      >
-        <SimpleIcon
-          src={candidate.src}
-          label={candidate.alt}
-          fallback={Briefcase}
-          className="text-foreground"
-          style={{ width: size * 0.5, height: size * 0.5 }}
-          onError={() => {
-            if (index + 1 < candidates.length) setIndex(index + 1);
-            else setExhausted(true);
-          }}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="logo-plate relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg p-2"
-      style={boxStyle}
-    >
-      <Image
-        src={candidate.src}
-        alt={candidate.alt}
-        width={size}
-        height={size}
-        className="h-full w-full object-contain"
-        onError={() => {
-          if (index + 1 < candidates.length) setIndex(index + 1);
-          else setExhausted(true);
-        }}
-        unoptimized
-      />
-    </div>
-  );
-}
 
 const MONTHS = [
   "jan",
@@ -320,13 +177,13 @@ function RoleEntry({
           <div className="flex flex-col gap-2 lg:pt-1">
             {(exp.start || exp.end) && (
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-                <CalendarBlank className="h-3 w-3 shrink-0" />
+                <CalendarBlank weight="bold" className="h-3 w-3 shrink-0" />
                 {[exp.start, exp.end].filter(Boolean).join(" — ")}
               </span>
             )}
             {exp.location && (
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                <MapPin className="h-3 w-3 shrink-0" />
+                <MapPin weight="bold" className="h-3 w-3 shrink-0" />
                 {exp.location}
               </span>
             )}
@@ -347,7 +204,7 @@ function RoleEntry({
                 <span className="italic">{exp.title}</span>
               </p>
               <p className="mt-2 inline-flex items-start gap-2 text-sm text-muted-foreground">
-                <Briefcase className="mt-1 h-3.5 w-3.5 shrink-0" />
+                <Briefcase weight="bold" className="mt-1 h-3.5 w-3.5 shrink-0" />
                 <span>{exp.org}</span>
               </p>
             </div>

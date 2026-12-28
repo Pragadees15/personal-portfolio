@@ -114,17 +114,38 @@ const nextConfig: NextConfig = {
           { key: "Last-Modified", value: buildDate },
         ],
       },
+      {
+        source: "/logos/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
+        source: "/icons/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
+        source: "/resume.pdf",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+        ],
+      },
     ];
   },
   images: {
     minimumCacheTTL: 60,
+    // Serve AVIF where supported (smaller than WebP), falling back to WebP.
+    formats: ["image/avif", "image/webp"],
 
     // Allow using local API routes (with query strings) as Image src,
     // e.g. /api/github-og?owner=...&repo=...
+    // `search` is an exact match in Next.js, so it is omitted for the OG route
+    // (its owner/repo/v params are validated by the route itself).
     localPatterns: [
       {
         pathname: "/api/github-og",
-        search: "?*",
       },
       {
         pathname: "/logos/**",

@@ -39,7 +39,7 @@ export function CertLogo({
       >
         <SimpleIcon
           src={simpleIcon(category === "AWS" ? "amazonaws" : "oracle")}
-          fallback={Medal}
+          fallback="medal"
           className="text-foreground"
           style={{ width: size * 0.5, height: size * 0.5 }}
         />
@@ -63,7 +63,6 @@ export function CertLogo({
             fill
             sizes={`${size}px`}
             className="object-contain"
-            unoptimized
           />
         </div>
       </div>

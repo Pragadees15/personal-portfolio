@@ -1,14 +1,11 @@
-"use client";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 
-import { useState } from "react";
-import { ArrowUpRight, Globe } from "@phosphor-icons/react";
-
+import { PlateImage } from "@/components/PlateImage";
 import { SimpleIcon } from "@/components/SimpleIcon";
+import { TrackedSocialLink } from "@/components/TrackedLinks";
 import { profile } from "@/data/resume";
-import { trackSocialLinkClick } from "@/lib/analytics";
 import { simpleIcon } from "@/lib/simpleIcons";
 import { cn } from "@/lib/utils";
-/* eslint-disable @next/next/no-img-element */
 
 type Entry = {
   alt: string;
@@ -111,33 +108,6 @@ const entries: Entry[] = [
   },
 ];
 
-function PlateImage({ src, alt }: { src: string | string[]; alt: string }) {
-  const sources = Array.isArray(src) ? src : [src];
-  const [index, setIndex] = useState(0);
-  const [hasError, setHasError] = useState(false);
-
-  return (
-    <span className="logo-plate inline-flex h-8 w-11 items-center justify-center overflow-hidden rounded-[4px] p-1 opacity-80 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0">
-      {hasError || index >= sources.length ? (
-        <span className="font-mono text-[8px] uppercase leading-tight tracking-[0.06em] text-foreground">
-          {alt}
-        </span>
-      ) : (
-        <img
-          src={sources[index]}
-          alt={alt}
-          loading="lazy"
-          className="h-full w-full object-contain"
-          onError={() => {
-            if (index + 1 < sources.length) setIndex(index + 1);
-            else setHasError(true);
-          }}
-        />
-      )}
-    </span>
-  );
-}
-
 export default function SocialProof() {
   return (
     <section className="relative !py-0">
@@ -164,60 +134,71 @@ export default function SocialProof() {
           </div>
 
           <div className="grid grid-cols-1 gap-x-0 border-b border-border sm:grid-cols-2">
-            {entries.map((entry, i) => (
-              <a
-                key={entry.alt}
-                href={entry.href}
-                target={entry.external ? "_blank" : undefined}
-                rel={entry.external ? "noopener noreferrer me" : undefined}
-                aria-label={entry.ariaLabel}
-                onClick={
-                  entry.external
-                    ? () =>
-                        trackSocialLinkClick({
-                          network: "github",
-                          url: profile.github,
-                          location: "social_proof",
-                        })
-                    : undefined
-                }
-                className={cn(
-                  "group flex items-center gap-4 border-t border-border py-4 transition-colors sm:px-5",
-                  i % 2 === 0 ? "sm:pl-0" : "sm:pr-0",
-                )}
-              >
-                <span className="flex h-10 w-12 shrink-0 items-center justify-center">
-                  {entry.kind === "mask" ? (
-                    <SimpleIcon
-                      src={entry.src as string}
-                      fallback={Globe}
-                      className="h-6 w-6 text-foreground/80 transition-colors group-hover:text-foreground"
-                    />
-                  ) : (
-                    <PlateImage src={entry.src} alt={entry.alt} />
-                  )}
-                </span>
+            {entries.map((entry, i) => {
+              const className = cn(
+                "group flex items-center gap-4 border-t border-border py-4 transition-colors sm:px-5",
+                i % 2 === 0 ? "sm:pl-0" : "sm:pr-0",
+              );
+              const content = (
+                <>
+                  <span className="flex h-10 w-12 shrink-0 items-center justify-center">
+                    {entry.kind === "mask" ? (
+                      <SimpleIcon
+                        src={entry.src as string}
+                        fallback="globe"
+                        className="h-6 w-6 text-foreground/80 transition-colors group-hover:text-foreground"
+                      />
+                    ) : (
+                      <PlateImage src={entry.src} alt={entry.alt} />
+                    )}
+                  </span>
 
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <span className="font-display text-lg leading-tight text-foreground">
-                      {entry.name}
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                      <span className="font-display text-lg leading-tight text-foreground">
+                        {entry.name}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
+                        {entry.tag}
+                      </span>
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground tabular-nums">
-                      {entry.tag}
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                      {entry.role}
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {entry.role}
-                  </span>
-                </span>
 
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
-                />
-              </a>
-            ))}
+                  <ArrowUpRight
+                    weight="bold"
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                  />
+                </>
+              );
+
+              return entry.external ? (
+                <TrackedSocialLink
+                  key={entry.alt}
+                  href={entry.href}
+                  network="github"
+                  location="social_proof"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label={entry.ariaLabel}
+                  className={className}
+                >
+                  {content}
+                </TrackedSocialLink>
+              ) : (
+                <a
+                  key={entry.alt}
+                  href={entry.href}
+                  aria-label={entry.ariaLabel}
+                  className={className}
+                >
+                  {content}
+                </a>
+              );
+            })}
           </div>
         </div>
 

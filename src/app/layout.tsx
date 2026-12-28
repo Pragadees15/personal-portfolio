@@ -232,8 +232,6 @@ export default function RootLayout({
           back into Core Web Vitals and SEO ranking signals.
         */}
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
         <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://opengraph.githubassets.com" />
         <link rel="dns-prefetch" href="https://logo.clearbit.com" />

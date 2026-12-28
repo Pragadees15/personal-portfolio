@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Globe, type Icon } from "@phosphor-icons/react";
+import { Briefcase, Code, Globe, Medal } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,11 +16,18 @@ type SimpleIconProps = {
   style?: CSSProperties;
   /** Accessible name. Leave undefined for decorative icons. */
   label?: string;
-  /** Phosphor icon shown when the SVG cannot be loaded. */
-  fallback?: Icon;
+  /** Glyph shown when the SVG cannot be loaded. Defaults to a globe. */
+  fallback?: "globe" | "code" | "medal" | "briefcase";
   /** Called when the SVG fails to load (for components that cycle logo candidates). */
   onError?: () => void;
 };
+
+const FALLBACK_ICONS = {
+  globe: Globe,
+  code: Code,
+  medal: Medal,
+  briefcase: Briefcase,
+} as const;
 
 // Shared probe per icon URL (result or in-flight) so repeated icons probe once.
 const probeCache = new Map<string, Promise<boolean>>();
@@ -44,9 +51,10 @@ export function SimpleIcon({
   className,
   style,
   label,
-  fallback: Fallback = Globe,
+  fallback = "globe",
   onError,
 }: SimpleIconProps) {
+  const FallbackIcon = FALLBACK_ICONS[fallback];
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const onErrorRef = useRef(onError);
 
@@ -55,8 +63,9 @@ export function SimpleIcon({
   });
 
   useEffect(() => {
-    // Inlined data URIs cannot fail; skip the network probe for them.
-    if (src.startsWith("data:")) return;
+    // Inlined data URIs and self-hosted icons cannot fail at the CDN; skip the
+    // probe (and its extra request) for them.
+    if (src.startsWith("data:") || src.startsWith("/icons/")) return;
     let cancelled = false;
 
     // Wait for the CSS mask request to reach the HTTP cache first, then verify
@@ -89,7 +98,7 @@ export function SimpleIcon({
         )}
         style={style}
       >
-        <Fallback className="h-full w-full" aria-hidden />
+        <FallbackIcon className="h-full w-full" aria-hidden />
       </span>
     );
   }

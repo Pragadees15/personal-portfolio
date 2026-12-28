@@ -52,12 +52,16 @@ export function PdfViewer({
     onLoadSuccessRef.current = onLoadSuccess;
   }, [onLoadSuccess]);
 
-  // Load react-pdf module once
+  // Load react-pdf module once, when the browser is idle after first paint, so
+  // the heavy PDF renderer never competes with initial render/hydration.
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     let isMounted = true;
-    (async () => {
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+
+    const load = async () => {
       try {
         const mod = await import("react-pdf");
         if (!isMounted) return;
@@ -76,9 +80,23 @@ export function PdfViewer({
         console.error("Failed to load react-pdf:", err);
         setModuleError("Unable to load PDF renderer.");
       }
-    })();
+    };
 
-    return () => { isMounted = false; };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      idleId = w.requestIdleCallback(() => { void load(); }, { timeout: 1500 });
+    } else {
+      timeoutId = window.setTimeout(() => { void load(); }, 200);
+    }
+
+    return () => {
+      isMounted = false;
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
   }, []);
 
   // Measure container dimensions

@@ -1,12 +1,10 @@
 /**
- * Brand marks are loaded from Simple Icons through jsDelivr.
+ * Brand marks are self-hosted from Simple Icons (CC0) in `public/icons/`.
  *
- * Always build the mask URL with `simpleIcon(slug)`; never hardcode a CDN URL.
- * The version is pinned on purpose: `@latest` resolves to different releases
- * per file (for example amazonaws -> 11.15.0 while huggingface -> 16.38.0),
- * and newer releases dropped several brand icons the site still uses.
- * Bump SIMPLE_ICONS_VERSION only after checking every slug returns HTTP 200 at
- * https://cdn.jsdelivr.net/npm/simple-icons@<version>/icons/<slug>.svg
+ * Always build the mask URL with `simpleIcon(slug)`; never hardcode a path.
+ * The SVGs were copied from the pinned releases below: most from 16.41.0, and
+ * the legacy slugs from the last releases that still shipped them (newer
+ * releases dropped several brand icons the site still uses).
  */
 export const SIMPLE_ICONS_VERSION = "16.41.0";
 
@@ -21,8 +19,12 @@ const LEGACY_ICON_VERSIONS: Record<string, string> = {
   visualstudiocode: "12.4.0",
 };
 
-/** Returns the SVG mask URL for a Simple Icons slug at its pinned release. */
+/** Returns the local SVG mask URL for a Simple Icons slug. */
 export function simpleIcon(slug: string): string {
-  const version = LEGACY_ICON_VERSIONS[slug] ?? SIMPLE_ICONS_VERSION;
-  return `https://cdn.jsdelivr.net/npm/simple-icons@${version}/icons/${slug}.svg`;
+  return `/icons/${slug}.svg`;
+}
+
+/** Source release a slug was copied from (for future updates). */
+export function simpleIconSourceVersion(slug: string): string {
+  return LEGACY_ICON_VERSIONS[slug] ?? SIMPLE_ICONS_VERSION;
 }

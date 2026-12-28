@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import {
   ArrowSquareOut,
@@ -13,13 +14,21 @@ import {
 import type { CertificationItem } from "@/data/resume";
 import { portfolioCertifications } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { CertificationViewer } from "@/components/CertificationViewer";
 import {
   CertLogo,
   getCertificationCategory,
   type CertificationCategory,
 } from "@/components/CertLogo";
 import { cn } from "@/lib/utils";
+
+// The viewer (and its PDF renderer) only loads when a certification is opened.
+const CertificationViewer = dynamic(
+  () =>
+    import("@/components/CertificationViewer").then(
+      (mod) => mod.CertificationViewer,
+    ),
+  { ssr: false },
+);
 
 const ALL_CERTIFICATIONS = portfolioCertifications.map((cert) => ({
   ...cert,

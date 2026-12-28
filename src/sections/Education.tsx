@@ -1,68 +1,12 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
 import {
   GraduationCap,
   MapPin,
   Sparkle,
-} from "@phosphor-icons/react";
+} from "@phosphor-icons/react/ssr";
 
 import { education } from "@/data/resume";
+import { InstitutionLogo } from "@/components/InstitutionLogo";
 import { SectionHeading } from "@/components/SectionHeading";
-
-type LogoCandidate = { src: string; alt: string };
-
-function getInstitutionLogoCandidates(name: string): LogoCandidate[] {
-  const k = name.toLowerCase();
-  if (k.includes("heriot-watt") || k.includes("heriot watt")) {
-    return [{ src: "/logos/heriot-watt.svg", alt: "Heriot-Watt University" }];
-  }
-  if (k.includes("srm")) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST" }];
-  }
-  return [];
-}
-
-function InstitutionLogo({ name, size = 56 }: { name: string; size?: number }) {
-  const candidates = getInstitutionLogoCandidates(name);
-  const [index, setIndex] = useState(0);
-  const [exhausted, setExhausted] = useState(candidates.length === 0);
-
-  if (exhausted) {
-    return (
-      <div
-        className="logo-plate flex items-center justify-center rounded-lg"
-        style={{ width: size, height: size }}
-      >
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
-          {name.slice(0, 2)}
-        </span>
-      </div>
-    );
-  }
-
-  const { src, alt } = candidates[index];
-  return (
-    <div
-      className="logo-plate relative overflow-hidden rounded-lg p-2"
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={`${size}px`}
-        className="object-contain"
-        unoptimized
-        onError={() => {
-          if (index + 1 < candidates.length) setIndex(index + 1);
-          else setExhausted(true);
-        }}
-      />
-    </div>
-  );
-}
 
 function getGradeInfo(meta?: string) {
   if (!meta) return null;
@@ -225,14 +169,14 @@ function EducationDiploma({
             </p>
             <p className="mt-2 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="h-3.5 w-3.5" />
+                <GraduationCap weight="bold" className="h-3.5 w-3.5" />
                 {item.institution}
               </span>
               {item.location && (
                 <>
                   <span aria-hidden>·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" />
+                    <MapPin weight="bold" className="h-3.5 w-3.5" />
                     {item.location}
                   </span>
                 </>
@@ -264,7 +208,7 @@ function EducationDiploma({
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <span className="chip-accent">
-                <Sparkle className="h-3 w-3" />
+                <Sparkle weight="bold" className="h-3 w-3" />
                 {isPursuing ? "Currently pursuing" : "Top decile"}
               </span>
             </div>
