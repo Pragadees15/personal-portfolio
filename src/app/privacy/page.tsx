@@ -95,7 +95,7 @@ export default function PrivacyPage() {
       <div className="max-w-2xl space-y-10 text-sm leading-relaxed text-muted-foreground">
         <p data-reveal className="text-base text-foreground/85">
           The short version: this is a personal portfolio. It doesn&apos;t sell
-          data, doesn&apos;t run ads, and doesn&apos;t load analytics unless you
+          data, doesn&apos;t run ads, and only loads Google Analytics if you
           allow it.
         </p>
 
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
             id="privacy-analytics"
             className="font-mono text-xs uppercase tracking-[0.18em] text-foreground"
           >
-            Analytics — only with your consent
+            Google Analytics — only with your consent
           </h2>
           <p>
             Google Analytics 4 loads only after you click{" "}
@@ -140,6 +140,35 @@ export default function PrivacyPage() {
             choice and reloads the page so the banner appears again:
           </p>
           <ConsentResetButton />
+        </section>
+
+        <section
+          data-reveal
+          aria-labelledby="privacy-vercel"
+          className="space-y-3"
+        >
+          <h2
+            id="privacy-vercel"
+            className="font-mono text-xs uppercase tracking-[0.18em] text-foreground"
+          >
+            Vercel Web Analytics &amp; Speed Insights
+          </h2>
+          <p>
+            These are cookieless and first-party — served from this domain, with
+            no cookies and nothing stored on your device. They record page views
+            and real-visitor Core Web Vitals (LCP, INP, CLS) using a
+            daily-rotating hash rather than a persistent identifier, so they
+            don&apos;t need consent and are always on. See{" "}
+            <a
+              href="https://vercel.com/legal/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              Vercel&apos;s privacy policy
+            </a>
+            .
+          </p>
         </section>
 
         <section

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Instrument_Serif, Geist, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
@@ -296,6 +298,8 @@ export default function RootLayout({
           </IconProvider>
         </ThemeProvider>
         <AnalyticsConsent gaId={gaMeasurementId} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
