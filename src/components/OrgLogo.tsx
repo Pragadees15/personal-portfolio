@@ -11,6 +11,7 @@ type LogoCandidate = {
   src: string;
   alt: string;
   kind: "mask" | "plate";
+  ratio?: number;
 };
 
 function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
@@ -29,16 +30,16 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
     titleLower.includes("ai/ml student researcher") ||
     (titleLower.includes("ai/ml") && titleLower.includes("researcher"))
   ) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
+    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate", ratio: 1 }];
   }
   if (titleLower.includes("embedded firmware engineer")) {
-    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
+    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate", ratio: 557 / 518 }];
   }
   if (orgLower.includes("srm")) {
-    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate" }];
+    return [{ src: "/logos/SRM.png", alt: "SRMIST", kind: "plate", ratio: 1 }];
   }
   if (orgLower.includes("protechme")) {
-    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate" }];
+    return [{ src: "/logos/Protechme.png", alt: "Protechme", kind: "plate", ratio: 557 / 518 }];
   }
   if (
     orgLower.includes("independent") ||
@@ -53,6 +54,7 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
         src: "https://logo.clearbit.com/aicte-india.org",
         alt: "AICTE",
         kind: "plate",
+        ratio: 1,
       },
     ];
   }
@@ -62,6 +64,7 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
         src: "https://logo.clearbit.com/android.com",
         alt: "Android",
         kind: "plate",
+        ratio: 1,
       },
     ];
   }
@@ -71,6 +74,7 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
         src: "https://logo.clearbit.com/altair.com",
         alt: "Altair",
         kind: "plate",
+        ratio: 1,
       },
     ];
   }
@@ -124,6 +128,10 @@ export function OrgLogo({
     );
   }
 
+  const inner = Math.max(1, size - 18);
+  const imageWidth = inner;
+  const imageHeight = Math.max(1, Math.round(inner / (candidate.ratio ?? 1)));
+
   return (
     <div
       className="logo-plate relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg p-2"
@@ -132,9 +140,9 @@ export function OrgLogo({
       <Image
         src={candidate.src}
         alt={candidate.alt}
-        width={size}
-        height={size}
-        className="h-full w-full object-contain"
+        width={imageWidth}
+        height={imageHeight}
+        className="h-auto w-auto max-h-full max-w-full object-contain"
         onError={() => {
           if (index + 1 < candidates.length) setIndex(index + 1);
           else setExhausted(true);

@@ -75,13 +75,13 @@ export function Faq() {
             </div>
 
             {/* Cards */}
-            {faqs.map((item, i) => (
+            {faqs.map((item, i) =>
+              i === active ? (
               <div
                 key={item.question}
                 role="tabpanel"
                 id={`faq-panel-${i}`}
                 aria-labelledby={`faq-tab-${i}`}
-                hidden={i !== active}
                 tabIndex={0}
                 className="relative flex min-h-[300px] animate-fade-in-up flex-col rounded-[6px] border border-border bg-card shadow-[0_14px_36px_-24px_rgba(0,0,0,0.22)] focus-visible:outline-offset-4 sm:min-h-[340px]"
               >
@@ -123,7 +123,8 @@ export function Faq() {
                   className="absolute bottom-3 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-border bg-background shadow-[inset_0_1px_2px_rgba(0,0,0,0.14)]"
                 />
               </div>
-            ))}
+              ) : null,
+            )}
           </div>
 
           {/* Controls */}

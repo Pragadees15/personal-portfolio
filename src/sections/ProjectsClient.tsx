@@ -450,7 +450,7 @@ export default function ProjectsClient({
                     Plate {numeral}
                   </span>
 
-                  <div className="relative aspect-[1200/630] overflow-hidden rounded-[2px] border border-border bg-secondary">
+                  <div className="relative aspect-[2/1] overflow-hidden rounded-[2px] border border-border bg-secondary">
                     <ProjectImage
                       src={project.image}
                       alt={`GitHub repository preview for ${project.title ?? project.repoName ?? "project"} — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}

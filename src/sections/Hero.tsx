@@ -340,10 +340,11 @@ export function Hero({ avatarUrl }: HeroProps) {
                 <Image
                   src={avatarUrl}
                   alt="Portrait of Pragadeeswaran K, AI/ML Engineer based in Edinburgh, UK"
-                  fill
+                  width={512}
+                  height={512}
                   priority
-                  sizes="(max-width: 1024px) calc(100vw - 2.5rem), 340px"
-                  className="object-cover grayscale-[0.2] contrast-[1.02] transition-[filter] duration-500 hover:grayscale-0"
+                  sizes="(max-width: 1024px) calc((100vw - 2.5rem) * 1.25), 480px"
+                  className="absolute left-1/2 top-1/2 h-full w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-cover grayscale-[0.2] contrast-[1.02] transition-[filter] duration-500 hover:grayscale-0"
                 />
               </div>
               <figcaption className="mt-3 flex items-baseline justify-between text-muted-foreground">

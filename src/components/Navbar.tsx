@@ -256,6 +256,7 @@ export function Navbar() {
             : "max-h-0 opacity-0 pointer-events-none overflow-hidden",
         )}
       >
+        {isOpen && (
         <div className="site-container py-10">
           <div className="grid gap-x-8 gap-y-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => {
@@ -329,6 +330,7 @@ export function Navbar() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </header>
   );

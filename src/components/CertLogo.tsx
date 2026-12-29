@@ -56,15 +56,13 @@ export function CertLogo({
         )}
         style={box}
       >
-        <div className="relative h-full w-full">
-          <Image
-            src="/logos/nptel.jpeg"
-            alt="NPTEL"
-            fill
-            sizes={`${size}px`}
-            className="object-contain"
-          />
-        </div>
+        <Image
+          src="/logos/nptel.jpeg"
+          alt="NPTEL"
+          width={19}
+          height={22}
+          className="h-auto w-auto max-h-full max-w-full object-contain"
+        />
       </div>
     );
   }
