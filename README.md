@@ -29,7 +29,7 @@
 
 ## ⚡ TL;DR
 
-- **Live**: `https://pragadeesportfolio.vercel.app`
+- **Live**: `https://pragadeeswaran.com`
 - **Aesthetic**: Editorial Engineering — warm paper/ink layout with numbered sections (`01`–`11`), hairline rules and muted pastel accents. The homepage reads like an issue of a magazine: a cover (Hero), a back cover/colophon (Footer), and a distinct editorial treatment for every section.
 - **Stack**: Next.js 16 (Turbopack) · React 19 · Tailwind CSS 4 · `react-pdf` · Phosphor icons · `next-themes`.
 - **Experiences**: Dual TN/Edinburgh live clocks, `60s Pitch` recruiter brief, `⌘K` command palette, interactive `$ help` terminal, "The Register" credentials table with a full-screen PDF viewer, "The Card Catalogue" FAQ, "A Letter to Me" contact form, and GitHub-synced project cards.
@@ -182,7 +182,7 @@ Local → Lint-clean → Type-check → Production build → Deploy
 
 | Variable | Purpose | Sample |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap & OG images | `https://pragadeesportfolio.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap & OG images | `https://pragadeeswaran.com` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional — Google Analytics 4 Measurement ID; analytics loads only when set | `G-XXXXXXXXXX` |
 | `GITHUB_TOKEN` | Optional token for higher GitHub API rate limits | `ghp_example` |
 | `GROQ_API_KEY` | Optional API key enabling AI answers in the dev terminal | `gsk_example` |
@@ -213,7 +213,7 @@ YANDEX_VERIFICATION=
 
 ### Google Analytics
 
-1. Create a Google Analytics 4 property and a Web data stream at [analytics.google.com](https://analytics.google.com/) for `https://pragadeesportfolio.vercel.app`.
+1. Create a Google Analytics 4 property and a Web data stream at [analytics.google.com](https://analytics.google.com/) for `https://pragadeeswaran.com`.
 2. Keep **Enhanced measurement** on so page views and client-side navigation are tracked.
 3. Copy the **Measurement ID** (starts with `G-`) from **Admin → Data streams → your web stream**.
 4. Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.local` and in Vercel → Project Settings → Environment Variables.

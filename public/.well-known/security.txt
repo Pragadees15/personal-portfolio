@@ -1,6 +1,6 @@
-Contact: https://pragadeesportfolio.vercel.app/#contact
+Contact: https://pragadeeswaran.com/#contact
 Contact: https://www.linkedin.com/in/pragadees15/
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
-Canonical: https://pragadeesportfolio.vercel.app/.well-known/security.txt
-Acknowledgments: https://pragadeesportfolio.vercel.app/#about
+Canonical: https://pragadeeswaran.com/.well-known/security.txt
+Acknowledgments: https://pragadeeswaran.com/#about

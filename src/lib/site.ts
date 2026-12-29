@@ -12,7 +12,7 @@ export function getSiteUrl(): string {
     productionHost ||
     previewHost ||
     (process.env.NODE_ENV === "production"
-      ? "https://pragadeesportfolio.vercel.app"
+      ? "https://pragadeeswaran.com"
       : "http://localhost:3000");
 
   if (!raw) {

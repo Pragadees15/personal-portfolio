@@ -30,7 +30,7 @@ type ShareTarget = {
   href: (url: string, title: string) => string;
 };
 
-const FALLBACK_URL = "https://pragadeesportfolio.vercel.app/";
+const FALLBACK_URL = "https://pragadeeswaran.com/";
 
 const subscribeToLocation = (cb: () => void) => {
   if (typeof window === "undefined") return () => {};

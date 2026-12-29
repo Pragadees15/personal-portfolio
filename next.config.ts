@@ -19,8 +19,20 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
+        has: [{ type: "host", value: "www.pragadeeswaran.com" }],
+        destination: "https://pragadeeswaran.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "pragadeesportfolio.vercel.app" }],
+        destination: "https://pragadeeswaran.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
         has: [{ type: "host", value: "www.pragadeesportfolio.vercel.app" }],
-        destination: "https://pragadeesportfolio.vercel.app/:path*",
+        destination: "https://pragadeeswaran.com/:path*",
         permanent: true,
       },
     ];
