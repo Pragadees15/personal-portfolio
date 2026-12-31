@@ -128,6 +128,11 @@ export default function PrivacyPage() {
           <h2 id="privacy-data" className={headingClass}>
             What I process, why and on what basis
           </h2>
+          <p>
+            For UK GDPR I rely on the lawful bases set out below; for India DPDP
+            I rely on the corresponding legitimate uses or your consent where
+            indicated.
+          </p>
           <ul className="list-disc space-y-3 pl-5">
             <li>
               <strong className="text-foreground">Contact form.</strong> If you
@@ -139,12 +144,13 @@ export default function PrivacyPage() {
               enquiry concerns a contract or potential contract, steps taken at
               your request before entering a contract. The message is relayed
               by Formspree to my email inbox, currently hosted by Google
-              (Gmail). Please don&apos;t include sensitive information.
+              (Gmail), and Formspree stores the submission in its dashboard
+              until I delete it. Please don&apos;t include sensitive information.
             </li>
             <li>
               <strong className="text-foreground">Google Analytics 4.</strong>{" "}
               Only after you click <strong className="text-foreground">Allow analytics</strong>,
-              Google Analytics sets first-party cookies (<code className={codeClass}>_ga</code>,{" "}
+              Google Analytics may set first-party cookies (such as <code className={codeClass}>_ga</code> and{" "}
               <code className={codeClass}>_ga_*</code>) and sends page views and
               interaction events (for example résumé downloads, project and
               social link clicks, and contact-form submissions) to Google. The
@@ -154,27 +160,27 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-foreground">Vercel Web Analytics &amp; Speed Insights.</strong>{" "}
               These are cookieless and first-party: they are served from this
-              domain and, in the current implementation, set no cookies and
-              store nothing on your device. They record page views and
-              Core Web Vitals (LCP, INP, CLS) using a daily-rotating hash rather
-              than a persistent identifier. The lawful basis is my legitimate
-              interests in understanding which pages are useful and keeping the
-              site fast and reliable. They are always on; you can object by
-              contacting me.
+              domain, set no cookies and, in the current implementation, store
+              nothing on your device. Vercel receives page URLs, referrer,
+              device and browser details, country and Core Web Vitals (LCP, INP,
+              CLS), identified only by a daily-rotating hash rather than a
+              persistent identifier. Because they do not store or access
+              information on your device, UK PECR consent is not required; the
+              lawful basis is my legitimate interests in understanding which
+              pages are useful and keeping the site fast and reliable. They are
+              always on; you can object by contacting me.
             </li>
             <li>
               <strong className="text-foreground">Developer terminal.</strong>{" "}
               Commands you type in the terminal are sent to a serverless API
               route and then to Groq&apos;s API to generate a reply. I don&apos;t
-              store prompts or replies. If Cloudflare Turnstile is enabled, a
-              verification token and IP address are also processed to prevent
-              automated abuse. The route applies rate limiting keyed by IP
-              address to prevent abuse; when Upstash Redis is configured, the
-              rate-limit keys (including an IP-derived key) are stored there for
-              the duration of the rate-limit window, otherwise they are held in
-              memory. The lawful basis is my legitimate interests in providing
-              the feature and preventing abuse. Please don&apos;t type sensitive
-              information into the terminal.
+              store prompts or replies, though Groq processes them under its own
+              privacy policy. If Cloudflare Turnstile is enabled, a verification
+              token and IP address are also processed to prevent automated
+              abuse. The route applies IP-keyed rate limiting (see spam
+              protection below). The lawful basis is my legitimate interests in
+              providing the feature and preventing abuse. Please don&apos;t type
+              sensitive information into the terminal.
             </li>
             <li>
               <strong className="text-foreground">Hosting and security logs.</strong>{" "}
@@ -187,8 +193,11 @@ export default function PrivacyPage() {
               <strong className="text-foreground">Spam protection (if enabled).</strong>{" "}
               If Cloudflare Turnstile is enabled, Cloudflare processes your IP
               address and browser challenge data to distinguish people from
-              bots. The lawful basis is my legitimate interests in preventing
-              spam and protecting the contact form and AI terminal.
+              bots. The contact and terminal endpoints also use IP-keyed rate
+              limiting; when Upstash Redis is configured, IP-derived rate-limit
+              keys are stored there for the duration of the window, otherwise
+              they are held in memory on the server instance. The lawful basis
+              is my legitimate interests in preventing spam and abuse.
             </li>
           </ul>
         </section>
@@ -220,7 +229,8 @@ export default function PrivacyPage() {
             international transfers (for example the UK International Data
             Transfer Addendum, UK extension to the EU-US Data Privacy Framework,
             or Standard Contractual Clauses) and their data processing terms.
-            Contact me if you would like more detail.
+            For India, cross-border transfers are subject to the restrictions in
+            the DPDP Act. Contact me if you would like more detail.
           </p>
         </section>
 
@@ -234,14 +244,17 @@ export default function PrivacyPage() {
               in my email inbox only as long as needed to respond and for
               reasonable follow-up or record-keeping, normally no longer than 24
               months after our correspondence ends, unless an ongoing
-              relationship or legal claim requires longer. You can ask me to
-              delete them sooner.
+              relationship or legal claim requires longer. Formspree also stores
+              submissions in its dashboard until I delete them; I delete them
+              periodically and no later than that 24-month period. You can ask me
+              to delete them sooner.
             </li>
             <li>
               <strong className="text-foreground">Google Analytics data</strong>{" "}
               is retained for the period configured in the Google Analytics
-              property; withdrawing consent stops further collection and clears
-              the stored choice.
+              property. Withdrawing consent stops further collection and clears
+              the stored choice and cookies set by this site, but does not affect
+              processing that already happened; you can ask me to delete it.
             </li>
             <li>
               <strong className="text-foreground">Vercel Analytics and Speed Insights</strong>{" "}
@@ -249,8 +262,10 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-foreground">Terminal prompts and replies</strong>{" "}
-              are not stored by this site. Rate-limit keys are kept only for the
-              rate-limit window (one minute, one day, or the global daily window).
+              are not stored by this site (Groq processes them under its own
+              policy). Rate-limit keys for the contact and terminal endpoints are
+              kept only for the rate-limit window (one minute, one day, or the
+              global daily window).
             </li>
             <li>
               <strong className="text-foreground">Hosting logs and Turnstile data</strong>{" "}
@@ -275,8 +290,11 @@ export default function PrivacyPage() {
           </p>
           <p>
             Once allowed, Google Analytics sets first-party cookies and sends
-            page views and interaction events to Google. Resetting clears the
-            stored choice and reloads the page so the banner appears again:
+            page views and interaction events to Google. Resetting removes the
+            stored choice and the Google Analytics cookies set by this site,
+            then reloads the page so the banner appears again. Withdrawing
+            consent stops further collection; it does not affect processing that
+            already happened.
           </p>
           <ConsentResetButton />
         </section>
@@ -291,7 +309,19 @@ export default function PrivacyPage() {
             and Speed Insights are cookieless and, in the current implementation,
             store nothing on your device. If Cloudflare Turnstile is enabled,
             Cloudflare may set strictly necessary challenge data to protect the
-            contact form.
+            contact form and terminal.
+          </p>
+          <p>
+            In your browser&apos;s local storage, this site keeps{" "}
+            <code className={codeClass}>analytics-consent</code> to remember your
+            Allow/Decline choice and{" "}
+            <code className={codeClass}>theme</code> to remember your light or
+            dark theme preference. Both are strictly necessary to provide the
+            choice or theme you asked for, so they are used without a separate
+            PECR consent prompt. Google Analytics is loaded only after you allow
+            it. You can clear both entries at any time through your browser
+            settings; clearing the theme entry resets the theme to your system
+            setting.
           </p>
         </section>
 
@@ -302,9 +332,10 @@ export default function PrivacyPage() {
           <p>
             <strong className="text-foreground">If you are in the UK or EEA:</strong>{" "}
             you have the right to access your personal data, have inaccurate
-            data corrected, have data erased, restrict or object to processing,
-            receive data you provided in a portable format, and withdraw consent
-            at any time (without affecting processing before withdrawal). You
+            data corrected, have data erased, restrict processing, object to
+            processing based on legitimate interests, receive data you provided
+            in a portable format, and withdraw consent at any time (without
+            affecting processing before withdrawal). You
             also have the right to complain to the UK Information
             Commissioner&apos;s Office (ICO) at{" "}
             <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -324,7 +355,8 @@ export default function PrivacyPage() {
               {profile.email}
             </a>{" "}
             with the subject &ldquo;Privacy request&rdquo;. I will acknowledge
-            and respond within the time required by applicable law.
+            and respond within the time required by applicable law. You can also
+            complain to the Data Protection Board of India.
           </p>
           <p>
             To exercise any right, email{" "}
@@ -347,7 +379,8 @@ export default function PrivacyPage() {
             where available. No method of transmission or storage is completely
             secure. This portfolio is intended for a professional audience and
             is not directed at children; I do not knowingly collect children&apos;s
-            personal data.
+            personal data. If you believe a child has sent me personal data,
+            contact me and I will delete it.
           </p>
         </section>
 

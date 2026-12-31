@@ -61,6 +61,10 @@ The Content-Security-Policy in `next.config.ts` already allows
 4. If nothing arrives, check Vercel function logs for `[contact]` errors and
    the `OPS_ALERT_WEBHOOK_URL` channel. The API only returns success after
    Formspree accepts the request; it cannot prove inbox placement.
+5. Formspree stores submissions in its dashboard until you delete them (the
+   Free dashboard shows the last 30 days, but older submissions are retained).
+   Delete them periodically, and no later than the 24-month retention period
+   stated in the privacy note.
 
 ## 4. DNS and email authentication
 
@@ -91,16 +95,20 @@ apex domain.
 
 ## 6. Legal review
 
-The privacy note now covers controller identity, purposes and lawful bases,
+The privacy note covers controller identity, purposes and lawful bases,
 recipients and international transfers, retention, UK GDPR/EEA rights, ICO
-complaints, India DPDP rights and grievance contact, cookies and consent. Have
-a UK/India-qualified adviser confirm it matches your actual arrangements,
-especially:
+complaints, India DPDP rights and grievance contact, cookies/local storage and
+consent. It was reviewed internally against the implementation (including the
+Formspree, Turnstile, Upstash, GA-consent and localStorage flows), but it is
+not legal advice. Have a UK/India-qualified adviser confirm it matches your
+actual arrangements, especially:
 
 - the providers that are actually enabled in Vercel (Upstash, Turnstile,
-  Gmail/Google Workspace, Groq),
-- whether the 24-month contact retention period is appropriate,
-- the PECR position for always-on, cookieless Vercel Analytics/Speed Insights,
+  Formspree, Gmail/Google Workspace, Groq),
+- whether the 24-month contact retention period (and periodic Formspree
+  submission deletion) is appropriate,
+- the PECR position for always-on, cookieless Vercel Analytics/Speed Insights
+  and the `theme`/`analytics-consent` localStorage entries,
 - any DPDP notice/consent formalities required for your audience.
 
 ## 7. Post-deploy verification checklist
