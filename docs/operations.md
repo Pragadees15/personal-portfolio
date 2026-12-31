@@ -11,7 +11,7 @@ and Preview as appropriate), then redeploy:
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin, e.g. `https://pragadeeswaran.com`. |
-| `CONTACT_EMAIL` | Required for contact form | Inbox that receives contact-form messages through FormSubmit. |
+| `WEB3FORMS_ACCESS_KEY` | Required for contact form | Web3Forms access key; get one at https://web3forms.com using the destination inbox. |
 | `TURNSTILE_SECRET_KEY` | Strongly recommended | Cloudflare Turnstile server secret; enables server-side token verification. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Strongly recommended | Cloudflare Turnstile public site key; renders the widget in the contact form and AI terminal. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended | Shared rate limiting across serverless instances. Also accepts the Vercel Marketplace names `KV_REST_API_URL` / `KV_REST_API_TOKEN`. Without it, limits fall back to per-instance memory. |
@@ -44,19 +44,21 @@ after adding the variables.
 The Content-Security-Policy in `next.config.ts` already allows
 `https://challenges.cloudflare.com` for scripts, frames and connections.
 
-## 3. FormSubmit and the contact-form test
+## 3. Web3Forms and the contact-form test
 
-1. The contact API posts to `https://formsubmit.co/ajax/{CONTACT_EMAIL}` with
-   `_replyto`, `_subject` and `_autoresponse`. FormSubmit normally requires the
-   receiving inbox to confirm activation on the first submission.
-2. From the live site, send one test message using an address you control and
+1. Go to https://web3forms.com, enter the destination inbox, and copy the
+   access key emailed to you. Set it as `WEB3FORMS_ACCESS_KEY` in Vercel
+   (Production, Preview and Development), then redeploy.
+2. The contact API posts to `https://api.web3forms.com/submit` with
+   `access_key`, `subject`, `from_name` and `replyto`. FormSubmit was removed
+   because its domain went offline in December 2026.
+3. From the live site, send one test message using an address you control and
    confirm:
-   - the message arrives in `CONTACT_EMAIL` (check spam too),
-   - replying goes to the sender's address,
-   - the sender receives the auto-response.
-3. If nothing arrives, check Vercel function logs for `[contact]` errors and
+   - the message arrives in the destination inbox (check spam too),
+   - replying goes to the sender's address.
+4. If nothing arrives, check Vercel function logs for `[contact]` errors and
    the `OPS_ALERT_WEBHOOK_URL` channel. The API only returns success after
-   FormSubmit accepts the request; it cannot prove inbox placement.
+   Web3Forms accepts the request; it cannot prove inbox placement.
 
 ## 4. DNS and email authentication
 
@@ -103,7 +105,7 @@ especially:
 
 - [ ] `npm run check` and `npm run test:e2e` pass in GitHub Actions.
 - [ ] Live `/privacy` shows the new sections and the contact form links to it.
-- [ ] Contact form shows the Turnstile widget and sends successfully.
+- [ ] Contact form shows the Turnstile widget and sends successfully through Web3Forms.
 - [ ] Terminal shows the Turnstile widget before an AI answer and responds after verification.
 - [ ] `curl -I https://pragadeeswaran.com/` shows the expanded CSP.
 - [ ] Lighthouse mobile/homepage and accessibility checks are re-run after deploy.

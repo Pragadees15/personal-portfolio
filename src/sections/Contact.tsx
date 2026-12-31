@@ -581,6 +581,17 @@ export function Contact({ avatarUrl }: ContactProps) {
               . Please don&apos;t include sensitive information.
             </p>
 
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              If the form fails, email{" "}
+              <a
+                href={`mailto:${profile.email}`}
+                className="link-underline text-foreground"
+              >
+                {profile.email}
+              </a>{" "}
+              directly.
+            </p>
+
             <p className="mt-6 text-right font-display text-xl italic text-muted-foreground">
               — talk soon.
             </p>

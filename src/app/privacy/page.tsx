@@ -138,7 +138,7 @@ export default function PrivacyPage() {
               legitimate interests in responding to messages and, where your
               enquiry concerns a contract or potential contract, steps taken at
               your request before entering a contract. The message is relayed
-              by FormSubmit to my email inbox, currently hosted by Google
+              by Web3Forms to my email inbox, currently hosted by Google
               (Gmail). Please don&apos;t include sensitive information.
             </li>
             <li>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
             (hosting, analytics and Speed Insights),{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>Google</a>{" "}
             (Google Analytics, if you consent, and Gmail for contact messages),{" "}
-            <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" className={linkClass}>FormSubmit</a>{" "}
+            <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>Web3Forms</a>{" "}
             (contact-form relay),{" "}
             <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className={linkClass}>Groq</a>{" "}
             (terminal AI replies),{" "}
