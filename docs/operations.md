@@ -12,8 +12,8 @@ and Preview as appropriate), then redeploy:
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin, e.g. `https://pragadeeswaran.com`. |
 | `FORMSPREE_FORM_ID` | Required for contact form | Formspree form ID; create a form at https://formspree.io and copy the ID from `https://formspree.io/f/<id>`. |
-| `TURNSTILE_SECRET_KEY` | Strongly recommended | Cloudflare Turnstile server secret; enables server-side token verification. |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Strongly recommended | Cloudflare Turnstile public site key; renders the widget in the contact form and AI terminal. |
+| `TURNSTILE_SECRET_KEY` | Strongly recommended | Cloudflare Turnstile server secret; enables server-side token verification for the AI terminal. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Strongly recommended | Cloudflare Turnstile public site key; renders the widget in the AI terminal. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended | Shared rate limiting across serverless instances. Also accepts the Vercel Marketplace names `KV_REST_API_URL` / `KV_REST_API_TOKEN`. Without it, limits fall back to per-instance memory. |
 | `OPS_ALERT_WEBHOOK_URL` | Recommended | Slack or Discord incoming webhook for contact/terminal failure alerts (no message bodies or prompts are sent). |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional | GA4 measurement ID; loads only after consent. |
@@ -28,18 +28,19 @@ create a database in the Upstash console and set
 `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` manually. Redeploy
 after adding the variables.
 
-## 2. Cloudflare Turnstile (contact form and AI terminal anti-spam)
+## 2. Cloudflare Turnstile (AI terminal anti-spam)
 
 1. In the Cloudflare dashboard, go to **Turnstile → Add widget**.
 2. Add hostnames `pragadeeswaran.com` and `www.pragadeeswaran.com` (and your
    preview hostname if you want the widget on previews).
 3. Copy the **Site Key** into `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the **Secret
    Key** into `TURNSTILE_SECRET_KEY` in Vercel.
-4. Redeploy and submit a test message from the live site. Set both keys
-   together: without both, the widget is not rendered and `/api/contact` and
-   `/api/terminal` skip verification, relying only on origin checks, the
-   honeypot and rate limiting. Setting only the secret causes requests to fail
-   verification.
+4. Redeploy and ask the terminal one question on the live site. Set both keys
+   together: without both, the widget is not rendered and `/api/terminal` skips
+   verification, relying only on origin checks and rate limiting. Setting only
+   the secret causes terminal requests to fail verification. The contact form
+   does not use Turnstile; it relies on same-origin checks, the honeypot,
+   IP-keyed rate limiting and Formspree's spam filtering.
 
 The Content-Security-Policy in `next.config.ts` already allows
 `https://challenges.cloudflare.com` for scripts, frames and connections.
@@ -115,7 +116,7 @@ actual arrangements, especially:
 
 - [ ] `npm run check` and `npm run test:e2e` pass in GitHub Actions.
 - [ ] Live `/privacy` shows the new sections and the contact form links to it.
-- [ ] Contact form shows the Turnstile widget and sends successfully through Formspree.
+- [ ] Contact form sends successfully through Formspree.
 - [ ] Terminal shows the Turnstile widget before an AI answer and responds after verification.
 - [ ] `curl -I https://pragadeeswaran.com/` shows the expanded CSP.
 - [ ] Lighthouse mobile/homepage and accessibility checks are re-run after deploy.

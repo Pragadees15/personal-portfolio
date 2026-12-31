@@ -7,7 +7,6 @@ import {
   requireJson,
 } from "@/lib/apiSecurity";
 import { notifyOps } from "@/lib/opsAlert";
-import { verifyTurnstile } from "@/lib/turnstile";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 120;
@@ -51,7 +50,6 @@ export async function POST(req: NextRequest) {
         email?: unknown;
         message?: unknown;
         _honey?: unknown;
-        turnstileToken?: unknown;
       }
     | null;
   if (!body) {
@@ -62,8 +60,6 @@ export async function POST(req: NextRequest) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const honey = typeof body._honey === "string" ? body._honey.trim() : "";
-  const turnstileToken =
-    typeof body.turnstileToken === "string" ? body.turnstileToken.trim() : "";
 
   // Bots that fill the hidden field get a quiet success and no email is sent.
   if (honey) {
@@ -79,16 +75,6 @@ export async function POST(req: NextRequest) {
     message.length > MAX_MESSAGE
   ) {
     return json({ success: false, message: "Please fill all fields correctly." }, 400);
-  }
-
-  if (!(await verifyTurnstile(req, turnstileToken))) {
-    return json(
-      {
-        success: false,
-        message: "Verification failed. Please complete the check and try again.",
-      },
-      400,
-    );
   }
 
   const rawFormId = process.env.FORMSPREE_FORM_ID?.trim();

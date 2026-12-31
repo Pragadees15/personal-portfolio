@@ -136,10 +136,9 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-3 pl-5">
             <li>
               <strong className="text-foreground">Contact form.</strong> If you
-              send a message, I process your name, email address and message,
-              plus a Cloudflare Turnstile verification token and IP address if
-              spam protection is enabled. The purpose is to reply to your
-              enquiry and manage our correspondence. The lawful basis is my
+              send a message, I process your name, email address and message.
+              The purpose is to reply to your enquiry and manage our
+              correspondence. The lawful basis is my
               legitimate interests in responding to messages and, where your
               enquiry concerns a contract or potential contract, steps taken at
               your request before entering a contract. The message is relayed
@@ -191,13 +190,16 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-foreground">Spam protection (if enabled).</strong>{" "}
-              If Cloudflare Turnstile is enabled, Cloudflare processes your IP
-              address and browser challenge data to distinguish people from
-              bots. The contact and terminal endpoints also use IP-keyed rate
-              limiting; when Upstash Redis is configured, IP-derived rate-limit
-              keys are stored there for the duration of the window, otherwise
-              they are held in memory on the server instance. The lawful basis
-              is my legitimate interests in preventing spam and abuse.
+              Cloudflare Turnstile protects the AI terminal: Cloudflare
+              processes your IP address and browser challenge data to
+              distinguish people from bots. The contact and terminal endpoints
+              also use IP-keyed rate limiting; when Upstash Redis is configured,
+              IP-derived rate-limit keys are stored there for the duration of
+              the window, otherwise they are held in memory on the server
+              instance. The contact form is additionally protected by a honeypot
+              field, same-origin checks and Formspree&apos;s spam filtering. The
+              lawful basis is my legitimate interests in preventing spam and
+              abuse.
             </li>
           </ul>
         </section>
@@ -220,7 +222,7 @@ export default function PrivacyPage() {
             <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>Upstash</a>{" "}
             (rate limiting, if configured), and{" "}
             <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className={linkClass}>Cloudflare</a>{" "}
-            (Turnstile spam protection, if enabled).
+            (Turnstile spam protection on the AI terminal, if enabled).
           </p>
           <p>
             Some of these providers process data outside the UK, European
@@ -309,7 +311,7 @@ export default function PrivacyPage() {
             and Speed Insights are cookieless and, in the current implementation,
             store nothing on your device. If Cloudflare Turnstile is enabled,
             Cloudflare may set strictly necessary challenge data to protect the
-            contact form and terminal.
+            terminal.
           </p>
           <p>
             In your browser&apos;s local storage, this site keeps{" "}

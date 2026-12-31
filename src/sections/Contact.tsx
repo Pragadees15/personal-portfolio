@@ -2,7 +2,7 @@
 
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   CircleNotch,
@@ -12,9 +12,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
-import { LazyMount } from "@/components/LazyMount";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { cn } from "@/lib/utils";
 import { trackContactFormSubmit, trackSocialLinkClick } from "@/lib/analytics";
 
@@ -129,15 +127,9 @@ export function Contact({ avatarUrl }: ContactProps) {
   const [tnTime, setTnTime] = useState<string>("");
   const [ediTime, setEdiTime] = useState<string>("");
   const [isWorkingHours, setIsWorkingHours] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
-  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
-  const handleTurnstileToken = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
 
   useEffect(() => {
     const updateTime = () => {
@@ -201,11 +193,6 @@ export function Contact({ avatarUrl }: ContactProps) {
       return;
     }
 
-    if (turnstileSiteKey && !turnstileToken) {
-      setStatus({ tone: "error", text: "Please complete the verification check." });
-      return;
-    }
-
     setIsSubmitting(true);
     try {
       const res = await fetch("/api/contact", {
@@ -219,7 +206,6 @@ export function Contact({ avatarUrl }: ContactProps) {
           email: trimmed.email,
           message: trimmed.message,
           _honey: honeypot || undefined,
-          turnstileToken: turnstileToken || undefined,
         }),
       });
       const data = (await res.json().catch(() => null)) as
@@ -249,10 +235,6 @@ export function Contact({ avatarUrl }: ContactProps) {
       setStatus({ tone: "error", text: "Network error. Please try again." });
     } finally {
       setIsSubmitting(false);
-      if (turnstileSiteKey) {
-        setTurnstileToken("");
-        setTurnstileResetKey((key) => key + 1);
-      }
     }
   }
 
@@ -520,18 +502,6 @@ export function Contact({ avatarUrl }: ContactProps) {
               </div>
             </div>
 
-            {turnstileSiteKey && (
-              <LazyMount
-                fallback={<div className="mt-4 h-[65px]" aria-hidden="true" />}
-              >
-                <TurnstileWidget
-                  key={turnstileResetKey}
-                  siteKey={turnstileSiteKey}
-                  onToken={handleTurnstileToken}
-                />
-              </LazyMount>
-            )}
-
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div
                 id="contact-form-status"
@@ -560,7 +530,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
               <button
                 type="submit"
-                disabled={isSubmitting || (!!turnstileSiteKey && !turnstileToken)}
+                disabled={isSubmitting}
                 aria-busy={isSubmitting}
                 className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
               >
