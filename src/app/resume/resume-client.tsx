@@ -204,7 +204,7 @@ export default function ResumeClient({
               <a
                 href={pdfUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Open résumé PDF in a new tab"
                 className={TOOLBAR_BTN}
               >

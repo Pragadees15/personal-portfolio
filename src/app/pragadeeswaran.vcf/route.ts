@@ -13,7 +13,7 @@ export function GET() {
     "END:VCARD",
   ].filter(Boolean);
 
-  return new Response(lines.join("\r\n"), {
+  return new Response(`${lines.join("\r\n")}\r\n`, {
     headers: {
       "Content-Type": "text/x-vcard; charset=utf-8",
       "Content-Disposition": 'attachment; filename="pragadeeswaran.vcf"',
