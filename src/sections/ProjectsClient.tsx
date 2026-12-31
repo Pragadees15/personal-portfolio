@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Cpu,
@@ -193,7 +194,13 @@ export default function ProjectsClient({
   }, [normalizedProjects]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const normalizeSearch = (text: string) =>
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    const q = normalizeSearch(query);
+    const qTokens = q.split(" ").filter((token) => token && !/^\d+$/.test(token));
     const sorter = (a: AnyProject, b: AnyProject) => {
       const an = (a.repoName ?? a.title ?? "").toLowerCase();
       const bn = (b.repoName ?? b.title ?? "").toLowerCase();
@@ -203,17 +210,25 @@ export default function ProjectsClient({
     const selectedTagsLower = selectedTags.map((t) => t.toLowerCase());
     return normalizedProjects
       .filter((p) => {
-        const name = [p.repoName, p.title]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
+        const searchable = normalizeSearch(
+          [
+            p.repoName,
+            p.title,
+            p.repo,
+            p.demo,
+            p.homepage,
+            ...(p.stack ?? []),
+            ...(p.bullets ?? []),
+          ]
+            .filter(Boolean)
+            .join(" "),
+        );
         const tags = (p.stack ?? []).map((t) => t.toLowerCase());
-        const descriptions = (p.bullets ?? []).map((b) => b.toLowerCase());
         const qMatch =
           !q ||
-          name.includes(q) ||
-          tags.some((t) => t.includes(q)) ||
-          descriptions.some((d) => d.includes(q));
+          searchable.includes(q) ||
+          (qTokens.length > 0 &&
+            qTokens.every((token) => searchable.includes(token)));
         const tMatch =
           !selectedTagsLower.length ||
           selectedTagsLower.every((t) => tags.includes(t));
@@ -542,16 +557,26 @@ export default function ProjectsClient({
       {filtered.length === 0 && (
         <div className="border-t border-border py-20 text-center">
           <p className="text-muted-foreground">No projects found.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setSelectedTags([]);
-            }}
-            className="mt-3 link-underline text-sm font-mono uppercase tracking-[0.12em]"
-          >
-            Reset Filters
-          </button>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedTags([]);
+              }}
+              className="link-underline text-sm font-mono uppercase tracking-[0.12em]"
+            >
+              Reset Filters
+            </button>
+            {query.trim() && (
+              <Link
+                href={`/projects?q=${encodeURIComponent(query.trim())}`}
+                className="link-underline text-sm font-mono uppercase tracking-[0.12em]"
+              >
+                Search all projects
+              </Link>
+            )}
+          </div>
         </div>
       )}
     </>
