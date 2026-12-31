@@ -228,14 +228,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/*
-          Preconnect / dns-prefetch — open the TCP+TLS handshake to external
-          CDNs early so brand icons and project previews render without a
-          visible delay. This also improves LCP on slow networks, which feeds
-          back into Core Web Vitals and SEO ranking signals.
-        */}
-        <link rel="dns-prefetch" href="https://opengraph.githubassets.com" />
-        <link rel="dns-prefetch" href="https://logo.clearbit.com" />
         <link rel="me" href={profile.github} />
         <link rel="me" href={profile.linkedin} />
         <link rel="author" href={`${siteUrl}/#person`} />

@@ -171,10 +171,6 @@ const nextConfig: NextConfig = {
         search: "",
       },
     ],
-    remotePatterns: [
-      { protocol: "https", hostname: "opengraph.githubassets.com" },
-      { protocol: "https", hostname: "logo.clearbit.com" },
-    ],
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 };

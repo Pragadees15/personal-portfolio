@@ -48,36 +48,6 @@ function getOrgLogoCandidates(title: string, org: string): LogoCandidate[] {
   ) {
     return [{ src: simpleIcon("github"), alt: "GitHub", kind: "mask" }];
   }
-  if (orgLower.includes("aicte")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/aicte-india.org",
-        alt: "AICTE",
-        kind: "plate",
-        ratio: 1,
-      },
-    ];
-  }
-  if (orgLower.includes("android")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/android.com",
-        alt: "Android",
-        kind: "plate",
-        ratio: 1,
-      },
-    ];
-  }
-  if (orgLower.includes("altair")) {
-    return [
-      {
-        src: "https://logo.clearbit.com/altair.com",
-        alt: "Altair",
-        kind: "plate",
-        ratio: 1,
-      },
-    ];
-  }
   return [];
 }
 

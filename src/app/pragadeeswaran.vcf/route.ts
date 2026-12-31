@@ -3,13 +3,17 @@ import { profile } from "@/data/resume";
 export const dynamic = "force-static";
 
 export function GET() {
+  const [givenName, ...familyParts] = profile.name.split(" ");
+  const familyName = familyParts.join(" ");
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
+    `N:${familyName};${givenName};;;`,
     `FN:${profile.name}`,
     `TITLE:${profile.role}`,
     `EMAIL:${profile.email}`,
     ...profile.phones.map((p) => `TEL;TYPE=CELL:${p.href.replace("tel:", "")}`),
+    `URL:https://pragadeeswaran.com`,
     "END:VCARD",
   ].filter(Boolean);
 
