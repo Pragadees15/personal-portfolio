@@ -172,6 +172,10 @@ const nextConfig: NextConfig = {
         pathname: "/logos/**",
         search: "",
       },
+      {
+        pathname: "/portrait.jpg",
+        search: "",
+      },
     ],
     remotePatterns: [
       { protocol: "https", hostname: "opengraph.githubassets.com" },
