@@ -168,7 +168,7 @@ export default function ProjectsPage() {
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
+          className="link-underline inline-flex min-h-6 items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
         >
           Browse all repositories
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
