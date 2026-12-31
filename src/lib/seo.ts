@@ -36,6 +36,8 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
     jobTitle: profile.role,
     description:
       "Pragadeeswaran K is an AI/ML engineer building human-centered AI — focused on computer vision, deep learning, reinforcement learning and efficient ML systems.",
+    disambiguatingDescription:
+      "Pragadeeswaran K (GitHub: Pragadees15), AI/ML engineer based in Edinburgh, UK and Tiruvannamalai, Tamil Nadu, India. This is his personal portfolio at pragadeeswaran.com.",
     url: siteUrl,
     email: `mailto:${profile.email}`,
     telephone: profile.phones[0]?.number,
@@ -193,7 +195,7 @@ export function getProfilePageSchema(siteUrl: string, avatarUrl: string) {
     name: `${profile.name} — ${profile.role}`,
     headline: `${profile.name} — ${profile.role} building human-centered AI`,
     description:
-      "Editorial portfolio of Pragadeeswaran K — selected AI/ML projects, research, certifications and ways to get in touch.",
+      "Editorial portfolio of Pragadeeswaran K (GitHub: Pragadees15), AI/ML engineer — selected AI/ML projects, research, certifications and ways to get in touch.",
     inLanguage: "en-US",
     dateModified: SITE_LAST_MODIFIED,
     datePublished: "2024-01-01T00:00:00.000Z",
