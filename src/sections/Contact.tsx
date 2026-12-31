@@ -29,7 +29,7 @@ const STAMP_NOTCH_STEP = 12;
 
 function PostageStamp({ avatarUrl }: { avatarUrl?: string }) {
   // SVG <image> bypasses next/image, so resolve the optimizer URL explicitly:
-  // a 256px WebP (~2KB) instead of the raw 512px GitHub PNG (~290KB).
+  // a 256px optimized rendition instead of the raw portrait file.
   const stampSrc = avatarUrl
     ? getImageProps({ src: avatarUrl, alt: "", width: 256, height: 256, quality: 75 }).props.src
     : undefined;
@@ -426,6 +426,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                   id="name"
                   name="name"
                   autoComplete="name"
+                  maxLength={120}
                   required
                   aria-required="true"
                   aria-invalid={invalid.name || undefined}
@@ -452,6 +453,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  maxLength={200}
                   required
                   aria-required="true"
                   aria-invalid={invalid.email || undefined}

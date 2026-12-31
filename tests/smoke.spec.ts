@@ -103,6 +103,29 @@ test("resume markdown separates certifications from hackathons", async ({ reques
   expect(body).toContain("## Hackathons (3)");
 });
 
+test("portrait is served and allowed through the image optimizer", async ({ request }) => {
+  const raw = await request.get("/portrait.jpg");
+  expect(raw.ok()).toBeTruthy();
+  expect(raw.headers()["content-type"]).toMatch(/image\/jpeg/);
+
+  const optimized = await request.get("/_next/image?url=%2Fportrait.jpg&w=640&q=75");
+  expect(optimized.status()).toBe(200);
+  expect(optimized.headers()["content-type"]).toMatch(/image\/(jpeg|webp|avif)/);
+});
+
+test("web manifest icons resolve to real images", async ({ request }) => {
+  const res = await request.get("/site.webmanifest");
+  expect(res.ok()).toBeTruthy();
+  const manifest = (await res.json()) as { icons?: Array<{ src: string; sizes: string; type: string }> };
+  expect(manifest.icons?.length).toBeGreaterThan(0);
+  for (const icon of manifest.icons ?? []) {
+    expect(icon.src).not.toMatch(/\/avatar\b/);
+    const iconRes = await request.get(icon.src);
+    expect(iconRes.status(), icon.src).toBe(200);
+    expect(iconRes.headers()["content-type"]).toContain(icon.type);
+  }
+});
+
 test("privacy page documents data rights", async ({ request }) => {
   const res = await request.get("/privacy");
   expect(res.ok()).toBeTruthy();

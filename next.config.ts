@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           // Static-compatible CSP. Next.js prerenders inline hydration/flight
           // scripts and JSON-LD, so script-src needs 'unsafe-inline' unless the
@@ -66,16 +66,13 @@ const nextConfig: NextConfig = {
               "upgrade-insecure-requests",
             ].join("; "),
           },
-          // Surface a sane Last-Modified so SEO crawlers don't think the page
-          // was published in the past (some auditors flag a missing/wrong
-          // server clock, aka the ":servertime" warning).
-          { key: "Last-Modified", value: buildDate },
           { key: "Link", value: '</llms.txt>; rel="describedby"' },
         ],
       },
       {
         source: "/",
         headers: [
+          { key: "Last-Modified", value: buildDate },
           {
             key: "Link",
             value: '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"',
@@ -85,6 +82,7 @@ const nextConfig: NextConfig = {
       {
         source: "/projects",
         headers: [
+          { key: "Last-Modified", value: buildDate },
           {
             key: "Link",
             value: '</projects.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"',
@@ -94,11 +92,16 @@ const nextConfig: NextConfig = {
       {
         source: "/resume",
         headers: [
+          { key: "Last-Modified", value: buildDate },
           {
             key: "Link",
             value: '</resume.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"',
           },
         ],
+      },
+      {
+        source: "/privacy",
+        headers: [{ key: "Last-Modified", value: buildDate }],
       },
       {
         source: "/llms.txt",
