@@ -1,7 +1,8 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/resume";
-import { fetchAvatarDataUrl } from "@/lib/avatarDataUrl";
-import { getGithubUsernameFromUrl } from "@/lib/github";
+import { PORTRAIT_PATH } from "@/lib/site";
 import { fetchGoogleFont } from "@/lib/ogFonts";
 /* eslint-disable @next/next/no-img-element */
 
@@ -41,19 +42,19 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
     throw new Error("Failed to load any fonts for social image");
   }
 
-  const githubUsername = getGithubUsernameFromUrl(profile.github);
-  const fallbackAvatar = `https://avatars.githubusercontent.com/${githubUsername}?size=400&v=4`;
-  const srcUrl = avatarOverride || fallbackAvatar;
-
+  const srcUrl = avatarOverride || PORTRAIT_PATH;
   let avatarDataUrl: string = srcUrl;
   try {
-    const fetched = await fetchAvatarDataUrl(srcUrl, {
-      headers: { "User-Agent": "Mozilla/5.0" },
-      next: { revalidate: 3600 },
-    });
-    if (fetched && fetched.startsWith("data:")) {
-      avatarDataUrl = fetched;
-    }
+    const localPath = path.join(
+      process.cwd(),
+      "public",
+      srcUrl.replace(/^\/+/, ""),
+    );
+    const bytes = await readFile(localPath);
+    const mime = localPath.toLowerCase().endsWith(".png")
+      ? "image/png"
+      : "image/jpeg";
+    avatarDataUrl = `data:${mime};base64,${bytes.toString("base64")}`;
   } catch {
     // keep direct URL as last resort
   }

@@ -15,7 +15,7 @@ import {
   portfolioLeadership,
 } from "@/data/portfolio";
 import { faqs } from "@/data/faq";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, PORTRAIT_PATH } from "@/lib/site";
 
 const SKILL_GROUP_LABELS: Record<keyof typeof skillsGrouped, string> = {
   languages: "Languages",
@@ -106,6 +106,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     `- Email: ${profile.email}`,
     `- Phone: ${profile.phones.map((p) => `${p.label} ${p.number}`).join(" | ")}`,
     link("Live site", `${siteUrl}/`, "Interactive HTML portfolio"),
+    link("Portrait", `${siteUrl}${PORTRAIT_PATH}`, "Profile photo (460×460 JPEG)"),
     link("GitHub", profile.github, "Open-source projects and experiments"),
     link("LinkedIn", profile.linkedin),
     "",

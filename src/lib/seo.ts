@@ -40,7 +40,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
     email: `mailto:${profile.email}`,
     telephone: profile.phones[0]?.number,
     mainEntityOfPage: { "@id": `${siteUrl}#profile-page` },
-    image: avatarUrl || `${siteUrl}/avatar`,
+    image: avatarUrl || `${siteUrl}/portrait.jpg`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tiruvannamalai",

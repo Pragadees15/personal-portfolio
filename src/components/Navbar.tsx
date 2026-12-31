@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Command, List, Lightning, X } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
-import { useAvatarUrl } from "@/hooks/useAvatarUrl";
-import { getGithubUsernameFromUrl } from "@/lib/github";
+import { PORTRAIT_PATH } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { cn } from "@/lib/utils";
@@ -38,11 +37,7 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   useFocusTrap(headerRef, isOpen, { initialFocus: toggleRef });
 
-  const githubUsername = useMemo(
-    () => getGithubUsernameFromUrl(profile.github),
-    [],
-  );
-  const avatarUrl = useAvatarUrl(githubUsername, 80);
+  const avatarUrl = PORTRAIT_PATH;
 
   useEffect(() => {
     if (!isOpen) return;

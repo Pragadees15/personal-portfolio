@@ -13,17 +13,14 @@ import { Experience } from "@/sections/Experience";
 import { Honors } from "@/sections/Honors";
 import { Leadership } from "@/sections/Leadership";
 import { Interests } from "@/sections/Interests";
-import { profile } from "@/data/resume";
-import { getGithubUsernameFromUrl } from "@/lib/github";
 import Terminal from "@/sections/Terminal";
 import SocialProof from "@/sections/SocialProof";
 import { Faq } from "@/sections/Faq";
 import { getFaqSchema, getProfilePageSchema } from "@/lib/seo";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, PORTRAIT_PATH } from "@/lib/site";
 
 export default function Home() {
-  const githubUsername = getGithubUsernameFromUrl(profile.github);
-  const avatarUrl = `https://avatars.githubusercontent.com/${githubUsername}?size=512&v=4`;
+  const avatarUrl = PORTRAIT_PATH;
   const siteUrl = getSiteUrl();
 
   return (
@@ -32,7 +29,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            getProfilePageSchema(siteUrl, `${siteUrl}/avatar`),
+            getProfilePageSchema(siteUrl, `${siteUrl}${PORTRAIT_PATH}`),
           ),
         }}
       />

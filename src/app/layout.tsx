@@ -13,7 +13,7 @@ import RecruiterModal from "@/components/RecruiterModal";
 import { profile } from "@/data/resume";
 import { IconProvider } from "@/components/IconProvider";
 import { RevealObserver } from "@/components/RevealObserver";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, PORTRAIT_PATH } from "@/lib/site";
 import { getPersonSchema, getWebsiteSchema } from "@/lib/seo";
 
 export const viewport = {
@@ -107,11 +107,11 @@ export const metadata: Metadata = {
         type: "image/png",
       },
       {
-        url: `${siteUrl}/avatar`,
-        width: 400,
-        height: 400,
+        url: `${siteUrl}${PORTRAIT_PATH}`,
+        width: 460,
+        height: 460,
         alt: "Pragadeeswaran K — Profile Picture",
-        type: "image/png",
+        type: "image/jpeg",
       },
     ],
   },
@@ -229,12 +229,10 @@ export default function RootLayout({
       <head>
         {/*
           Preconnect / dns-prefetch — open the TCP+TLS handshake to external
-          CDNs early so logos, GitHub avatars and brand icons render without a
+          CDNs early so brand icons and project previews render without a
           visible delay. This also improves LCP on slow networks, which feeds
           back into Core Web Vitals and SEO ranking signals.
         */}
-        <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://opengraph.githubassets.com" />
         <link rel="dns-prefetch" href="https://logo.clearbit.com" />
         <link rel="dns-prefetch" href="https://blogger.googleusercontent.com" />
@@ -247,7 +245,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getPersonSchema(siteUrl, `${siteUrl}/avatar`)),
+            __html: JSON.stringify(getPersonSchema(siteUrl, `${siteUrl}${PORTRAIT_PATH}`)),
           }}
         />
         <script
