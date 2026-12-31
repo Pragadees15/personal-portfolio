@@ -250,9 +250,11 @@ export function ResumeViewer({
             {hasMultiplePages && (
               <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
                 <button
+                  type="button"
                   onClick={() => setPageNumber((prev) => Math.max(1, prev - 1))}
                   disabled={pageNumber === 1}
                   className={compactButtonClass}
+                  aria-label="Previous page"
                 >
                   <CaretLeft className="h-3.5 w-3.5" />
                 </button>
@@ -260,9 +262,11 @@ export function ResumeViewer({
                   Page {pageNumber} / {numPages}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setPageNumber((prev) => Math.min(numPages, prev + 1))}
                   disabled={pageNumber === numPages}
                   className={compactButtonClass}
+                  aria-label="Next page"
                 >
                   <CaretRight className="h-3.5 w-3.5" />
                 </button>
@@ -270,17 +274,21 @@ export function ResumeViewer({
             )}
             <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
               <button
+                type="button"
                 onClick={() => setZoom((prev) => Math.max(MIN_ZOOM, parseFloat((prev - ZOOM_STEP).toFixed(2))))}
                 disabled={!canZoomOut}
                 className={compactButtonClass}
+                aria-label="Zoom out"
               >
                 <MagnifyingGlassMinus className="h-3.5 w-3.5" />
               </button>
               <span className="min-w-[3.5rem] text-center tabular-nums">{zoomDisplay}%</span>
               <button
+                type="button"
                 onClick={() => setZoom((prev) => Math.min(MAX_ZOOM, parseFloat((prev + ZOOM_STEP).toFixed(2))))}
                 disabled={!canZoomIn}
                 className={compactButtonClass}
+                aria-label="Zoom in"
               >
                 <MagnifyingGlassPlus className="h-3.5 w-3.5" />
               </button>

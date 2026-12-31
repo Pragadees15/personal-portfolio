@@ -37,6 +37,7 @@ export function PdfViewer({
   const [containerHeight, setContainerHeight] = useState<number | null>(null);
   const [numPages, setNumPages] = useState(1);
   const [reloadSeed, setReloadSeed] = useState(0);
+  const [moduleReloadSeed, setModuleReloadSeed] = useState(0);
   const [pdfModule, setPdfModule] = useState<ReactPdfModule | null>(null);
   const [moduleError, setModuleError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -97,7 +98,7 @@ export function PdfViewer({
       if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [moduleReloadSeed]);
 
   // Measure container dimensions
   useEffect(() => {
@@ -260,6 +261,7 @@ export function PdfViewer({
     if (moduleError) {
       setModuleError(null);
       setPdfModule(null);
+      setModuleReloadSeed((seed) => seed + 1);
     } else {
       setLoadError(null);
       setDocumentLoaded(false);

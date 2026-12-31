@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
 import { profile } from "@/data/resume";
 import { ArrowUpRight, Sparkle } from "@phosphor-icons/react";
 import { buildPassages, scoreQueryAgainstPassage } from "@/lib/knowledge";
@@ -10,9 +12,15 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-function scrollToSection(id: string) {
+function scrollToSection(
+  id: string,
+  push: (href: string) => void,
+) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    push(`/#${id}`);
+    return;
+  }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }
@@ -41,6 +49,8 @@ function useKey(handler: (e: KeyboardEvent) => void) {
 }
 
 export function CommandPalette() {
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
@@ -57,6 +67,7 @@ export function CommandPalette() {
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
       setQuery("");
+      setIndex(0);
     }
     window.addEventListener("open-command-palette", onOpen as EventListener);
     return () =>
@@ -80,7 +91,7 @@ export function CommandPalette() {
   const actions: Action[] = useMemo(() => {
     const jump = (id: string) => () => {
       setOpen(false);
-      scrollToSection(id);
+      scrollToSection(id, (href) => router.push(href));
     };
     return [
       {
@@ -106,8 +117,7 @@ export function CommandPalette() {
         keywords: "theme dark light",
         onRun: () => {
           setOpen(false);
-          const btn = document.querySelector<HTMLButtonElement>("button[data-theme-toggle]");
-          btn?.click();
+          setTheme(resolvedTheme === "dark" ? "light" : "dark");
         },
       },
       {
@@ -150,7 +160,14 @@ export function CommandPalette() {
         keywords: "search filter projects",
         onRun: () => {
           setOpen(false);
-          window.dispatchEvent(new Event("focus-projects-search"));
+          if (
+            document.getElementById("projects") ||
+            window.location.pathname === "/projects"
+          ) {
+            window.dispatchEvent(new Event("focus-projects-search"));
+          } else {
+            router.push("/projects");
+          }
         },
       },
       {
@@ -189,7 +206,7 @@ export function CommandPalette() {
           setOpen(false);
           const ids = ["about", "interests", "skills", "education", "experience", "projects", "certifications", "honors", "leadership", "contact"];
           const id = ids[Math.floor(Math.random() * ids.length)];
-          scrollToSection(id);
+          scrollToSection(id, (href) => router.push(href));
         },
       },
       {
@@ -198,20 +215,15 @@ export function CommandPalette() {
         keywords: "resume cv pdf",
         onRun: () => {
           setOpen(false);
-          window.dispatchEvent(new Event("open-resume-viewer"));
-        },
-      },
-      {
-        id: "random-project-preview",
-        label: "Open Random Project Preview",
-        keywords: "projects random preview",
-        onRun: () => {
-          setOpen(false);
-          window.dispatchEvent(new Event("open-random-project-preview"));
+          if (document.getElementById("hero")) {
+            window.dispatchEvent(new Event("open-resume-viewer"));
+          } else {
+            router.push("/resume");
+          }
         },
       },
     ];
-  }, []);
+  }, [resolvedTheme, router, setTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -258,7 +270,7 @@ export function CommandPalette() {
       if (!open) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setIndex((prev) => Math.min(prev + 1, filtered.length - 1));
+        setIndex((prev) => Math.min(prev + 1, Math.max(filtered.length - 1, 0)));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setIndex((prev) => Math.max(prev - 1, 0));
@@ -332,7 +344,10 @@ export function CommandPalette() {
               filtered[index] ? `cp-opt-${filtered[index].id}` : undefined
             }
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setIndex(0);
+            }}
             placeholder="Search actions…"
             className="w-full bg-transparent border-b border-input px-1 py-3 text-base sm:text-lg font-display italic text-foreground placeholder:text-muted-foreground focus:border-foreground focus-visible:outline-none focus-visible:shadow-[inset_0_-2px_0_var(--foreground)] transition-colors"
           />
@@ -389,7 +404,7 @@ export function CommandPalette() {
                         };
                         const prefix = passage.id.split("-")[0];
                         const sectionId = sectionMap[prefix] || "about";
-                        scrollToSection(sectionId);
+                        scrollToSection(sectionId, (href) => router.push(href));
                       }
                     }}
                     className="group block w-full cursor-pointer rounded-lg p-2.5 text-left transition-colors duration-150 hover:bg-card border border-border bg-card/60"
