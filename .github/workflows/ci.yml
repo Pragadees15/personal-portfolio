@@ -10,13 +10,13 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -36,7 +36,12 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://pragadeeswaran.com
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && break
+            if [ "$attempt" = "3" ]; then exit 1; fi
+            sleep 15
+          done
 
       - name: Smoke and API tests
         run: npm run test:e2e
