@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, ReactNode } from "react";
+import { useEffect, useRef, useState, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   CaretRight,
@@ -17,7 +17,6 @@ import {
   TerminalWindow,
 } from "@phosphor-icons/react";
 import { trackSocialLinkClick } from "@/lib/analytics";
-import { TurnstileWidget } from "@/components/TurnstileWidget";
 
 const COMMANDS = {
   help: { desc: "List available commands", icon: <Command size={14} /> },
@@ -108,28 +107,13 @@ export default function DevTerminal() {
   const [inputHistory, setInputHistory] = useState<string[]>([]);
   const [historyPointer, setHistoryPointer] = useState<number | null>(null);
   const [isThinking, setIsThinking] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
-  const [showVerification, setShowVerification] = useState(false);
-  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLFormElement>(null);
-  const pendingPromptRef = useRef<string | null>(null);
-  const handleCommandRef = useRef<
-    (cmd: string, tokenOverride?: string) => Promise<void>
-  >(async () => {});
-
-  const handleTurnstileToken = useCallback((token: string) => {
-    setTurnstileToken(token);
-    if (token && pendingPromptRef.current) {
-      const prompt = pendingPromptRef.current;
-      pendingPromptRef.current = null;
-      setShowVerification(false);
-      void handleCommandRef.current(prompt, token);
-    }
-  }, []);
+  const handleCommandRef = useRef<(cmd: string) => Promise<void>>(
+    async () => {},
+  );
 
   const scrollToBottom = () => {
     if (scrollRef.current) {
@@ -162,14 +146,11 @@ export default function DevTerminal() {
     return () => window.removeEventListener("terminal:run", onRun);
   }, []);
 
-  const askGroq = async (portfolioQuestion: string, token: string) => {
+  const askGroq = async (portfolioQuestion: string) => {
     const res = await fetch("/api/terminal", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        prompt: portfolioQuestion,
-        turnstileToken: token || undefined,
-      }),
+      body: JSON.stringify({ prompt: portfolioQuestion }),
     });
 
     type TerminalOk = { reply: string };
@@ -187,10 +168,9 @@ export default function DevTerminal() {
     return typeof data.reply === "string" ? data.reply : "";
   };
 
-  const handleCommand = async (cmd: string, tokenOverride?: string) => {
+  const handleCommand = async (cmd: string) => {
     const trimmedCmd = cmd.trim();
     if (!trimmedCmd) return;
-    const activeToken = tokenOverride ?? turnstileToken;
 
     const newEntry: Entry = {
       id: Math.random().toString(36).substr(2, 9),
@@ -316,16 +296,6 @@ export default function DevTerminal() {
         setHistory([]);
         return;
       default:
-        if (turnstileSiteKey && !activeToken) {
-          pendingPromptRef.current = trimmedCmd;
-          setShowVerification(true);
-          output = (
-            <span className="text-[#9df0b4]">
-              Complete the verification below to ask the AI terminal.
-            </span>
-          );
-          break;
-        }
         try {
           setIsThinking(true);
           output = <span className="text-[#6f9c7e]">Thinking…</span>;
@@ -341,7 +311,7 @@ export default function DevTerminal() {
             },
           ]);
 
-          const reply = await askGroq(trimmedCmd, activeToken);
+          const reply = await askGroq(trimmedCmd);
           const safe = reply?.trim() || "(no response)";
           setHistory((prev) =>
             prev.map((e) =>
@@ -358,10 +328,6 @@ export default function DevTerminal() {
           );
         } finally {
           setIsThinking(false);
-          if (turnstileSiteKey) {
-            setTurnstileToken("");
-            setTurnstileResetKey((k) => k + 1);
-          }
         }
     }
 
@@ -511,19 +477,6 @@ export default function DevTerminal() {
               ))}
             </div>
           </div>
-
-          {showVerification && turnstileSiteKey && (
-            <div className="relative z-10 shrink-0 border-t border-[#1c3324] bg-[#0b120d] px-3 py-2 [&_.text-muted-foreground]:text-[#f5a3a3] [&_a]:text-[#eafff0]">
-              <p className="font-mono text-[10px] text-[#9df0b4]">
-                Verification required for AI answers
-              </p>
-              <TurnstileWidget
-                key={turnstileResetKey}
-                siteKey={turnstileSiteKey}
-                onToken={handleTurnstileToken}
-              />
-            </div>
-          )}
 
           {/* Composer */}
           <form

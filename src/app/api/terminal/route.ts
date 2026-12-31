@@ -10,7 +10,6 @@ import {
   safeEqual,
 } from "@/lib/apiSecurity";
 import { notifyOps } from "@/lib/opsAlert";
-import { verifyTurnstile } from "@/lib/turnstile";
 
 function isAuthorized(req: NextRequest): boolean {
   const secret = process.env.TERMINAL_API_KEY;
@@ -98,25 +97,12 @@ export async function POST(req: NextRequest) {
 
   const prompt =
     body && typeof body === "object" ? (body as { prompt?: unknown }).prompt : undefined;
-  const turnstileToken =
-    body && typeof body === "object"
-      ? (body as { turnstileToken?: unknown }).turnstileToken
-      : undefined;
   const normalizedPrompt = typeof prompt === "string" ? prompt.trim() : "";
   if (!normalizedPrompt) {
     return jsonError("Missing 'prompt'", 400);
   }
   if (normalizedPrompt.length > 600) {
     return jsonError("Prompt too long", 413);
-  }
-
-  if (
-    !(await verifyTurnstile(
-      req,
-      typeof turnstileToken === "string" ? turnstileToken.trim() : "",
-    ))
-  ) {
-    return jsonError("Verification failed. Please complete the check and try again.", 400);
   }
 
   if (!process.env.GROQ_API_KEY) {

@@ -174,9 +174,7 @@ export default function PrivacyPage() {
               Commands you type in the terminal are sent to a serverless API
               route and then to Groq&apos;s API to generate a reply. I don&apos;t
               store prompts or replies, though Groq processes them under its own
-              privacy policy. If Cloudflare Turnstile is enabled, a verification
-              token and IP address are also processed to prevent automated
-              abuse. The route applies IP-keyed rate limiting (see spam
+              privacy policy. The route applies IP-keyed rate limiting (see spam
               protection below). The lawful basis is my legitimate interests in
               providing the feature and preventing abuse. Please don&apos;t type
               sensitive information into the terminal.
@@ -189,17 +187,14 @@ export default function PrivacyPage() {
               operating a secure and reliable site.
             </li>
             <li>
-              <strong className="text-foreground">Spam protection (if enabled).</strong>{" "}
-              Cloudflare Turnstile protects the AI terminal: Cloudflare
-              processes your IP address and browser challenge data to
-              distinguish people from bots. The contact and terminal endpoints
-              also use IP-keyed rate limiting; when Upstash Redis is configured,
-              IP-derived rate-limit keys are stored there for the duration of
-              the window, otherwise they are held in memory on the server
-              instance. The contact form is additionally protected by a honeypot
-              field, same-origin checks and Formspree&apos;s spam filtering. The
-              lawful basis is my legitimate interests in preventing spam and
-              abuse.
+              <strong className="text-foreground">Spam protection.</strong>{" "}
+              The contact and terminal endpoints use IP-keyed rate limiting;
+              when Upstash Redis is configured, IP-derived rate-limit keys are
+              stored there for the duration of the window, otherwise they are
+              held in memory on the server instance. The contact form is
+              additionally protected by a honeypot field, same-origin checks and
+              Formspree&apos;s spam filtering. The lawful basis is my legitimate
+              interests in preventing spam and abuse.
             </li>
           </ul>
         </section>
@@ -220,9 +215,7 @@ export default function PrivacyPage() {
             <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className={linkClass}>Groq</a>{" "}
             (terminal AI replies),{" "}
             <a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>Upstash</a>{" "}
-            (rate limiting, if configured), and{" "}
-            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className={linkClass}>Cloudflare</a>{" "}
-            (Turnstile spam protection on the AI terminal, if enabled).
+            (rate limiting, if configured).
           </p>
           <p>
             Some of these providers process data outside the UK, European
@@ -270,9 +263,8 @@ export default function PrivacyPage() {
               global daily window).
             </li>
             <li>
-              <strong className="text-foreground">Hosting logs and Turnstile data</strong>{" "}
-              are retained according to Vercel&apos;s and Cloudflare&apos;s
-              settings and policies.
+              <strong className="text-foreground">Hosting logs</strong> are
+              retained according to Vercel&apos;s settings and policies.
             </li>
           </ul>
         </section>
@@ -309,9 +301,7 @@ export default function PrivacyPage() {
             This site sets no cookies of its own. The only cookies come from
             Google Analytics and only after you allow it. Vercel Web Analytics
             and Speed Insights are cookieless and, in the current implementation,
-            store nothing on your device. If Cloudflare Turnstile is enabled,
-            Cloudflare may set strictly necessary challenge data to protect the
-            terminal.
+            store nothing on your device.
           </p>
           <p>
             In your browser&apos;s local storage, this site keeps{" "}

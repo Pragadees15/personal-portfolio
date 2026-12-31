@@ -176,9 +176,9 @@ Local → Lint-clean → Type-check → Production build → Deploy
    ✅        ✅            ✅              ✅            🚀
 ```
 
-External setup that lives outside the repo — Vercel env vars, Turnstile,
-Formspree, DMARC DNS, Search Console change of address and legal review — is
-documented in [`docs/operations.md`](docs/operations.md).
+External setup that lives outside the repo — Vercel env vars, Formspree,
+DMARC DNS, Search Console change of address and legal review — is documented in
+[`docs/operations.md`](docs/operations.md).
 
 ---
 
@@ -193,7 +193,6 @@ documented in [`docs/operations.md`](docs/operations.md).
 | `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.3-70b-versatile` |
 | `TERMINAL_API_KEY` | Optional shared secret for server-to-server terminal calls | `your-terminal-secret` |
 | `FORMSPREE_FORM_ID` | Formspree form ID for contact-form delivery | `your-form-id` |
-| `TURNSTILE_SECRET_KEY` / `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile server secret and public site key; enables token verification on the AI terminal | `0x…` / `0x…` |
 | `OPS_ALERT_WEBHOOK_URL` | Optional Slack/Discord webhook for contact and terminal failure alerts (no PII) | `https://hooks.slack.com/…` |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended Upstash Redis for distributed rate limiting; also accepts Vercel Marketplace `KV_REST_API_URL` / `KV_REST_API_TOKEN`; falls back to per-instance memory | `https://…` / `…` |
 | `REVALIDATE_SECRET` | Secret for `/api/revalidate` on-demand ISR endpoint | `your-random-secret` |
@@ -209,8 +208,6 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 GITHUB_TOKEN=ghp_example
 GROQ_API_KEY=gsk_example
 FORMSPREE_FORM_ID=your-form-id
-TURNSTILE_SECRET_KEY=
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 OPS_ALERT_WEBHOOK_URL=
 UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
