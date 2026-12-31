@@ -407,6 +407,9 @@ export function Contact({ avatarUrl }: ContactProps) {
               value={honeypot}
               onChange={(e) => setHoneypot(e.target.value)}
               className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
             />
 
             <p className="font-display text-2xl italic leading-tight sm:text-3xl">

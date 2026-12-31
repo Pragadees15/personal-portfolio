@@ -257,6 +257,7 @@ export function CommandPalette() {
         if (!open) {
           restoreFocusRef.current =
             document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setQuery("");
         }
         setOpen((v) => !v);
         setIndex(0);

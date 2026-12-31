@@ -523,7 +523,7 @@
 /* ============================================================
    Accessibility previews
    ============================================================ */
-html[data-contrast="1"] body {
+html[data-contrast="1"] {
   filter: contrast(1.12) saturate(1.04);
 }
 
@@ -537,7 +537,7 @@ html[data-rm="1"] *::after {
 }
 
 /* Hyper Mode — keeps the easter egg, restrained */
-html[data-hyper="1"] body {
+html[data-hyper="1"] {
   filter: contrast(1.04);
 }
 

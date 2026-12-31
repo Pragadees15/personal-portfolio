@@ -20,15 +20,31 @@ export function RecruiterModal() {
   const [open, setOpen] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
   useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     function onOpen() {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
       setOpen(true);
+      setAnimateIn(false);
+      requestAnimationFrame(() => setAnimateIn(true));
     }
     window.addEventListener("open-recruiter-mode", onOpen);
     return () => window.removeEventListener("open-recruiter-mode", onOpen);
   }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setAnimateIn(open));
@@ -56,7 +72,13 @@ export function RecruiterModal() {
 
   const close = () => {
     setAnimateIn(false);
-    setTimeout(() => setOpen(false), 150);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      setOpen(false);
+    }, 150);
   };
 
   return (

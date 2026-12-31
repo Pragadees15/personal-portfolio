@@ -284,6 +284,10 @@ export default function ResumePage() {
                   <dt className="inline font-medium text-foreground">Cloud &amp; DevOps: </dt>
                   <dd className="inline">{skillsGrouped.cloudDevops.join(", ")}</dd>
                 </div>
+                <div>
+                  <dt className="inline font-medium text-foreground">Tools &amp; Systems: </dt>
+                  <dd className="inline">{skillsGrouped.tools.join(", ")}</dd>
+                </div>
               </dl>
             </div>
 

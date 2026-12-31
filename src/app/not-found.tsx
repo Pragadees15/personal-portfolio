@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 
 import { CurrentYear } from "@/components/CurrentYear";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -50,9 +51,12 @@ export default function NotFound() {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to the homepage
           </Link>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground tabular-nums">
-            Line 26 · Service notice
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground tabular-nums sm:inline">
+              Line 26 · Service notice
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="mb-10 max-w-3xl">

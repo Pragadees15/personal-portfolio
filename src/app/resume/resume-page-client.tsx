@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react";
+import Link from "next/link";
+import { ArrowLeft, ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { trackResumeDownload } from "@/lib/analytics";
 
 const ResumeClient = dynamic(() => import("./resume-client"), {
@@ -49,6 +51,19 @@ export default function ResumePageClient() {
   return (
     <div className="bg-background text-foreground">
       <div className="site-container py-6 sm:py-8">
+        <nav
+          aria-label="Résumé navigation"
+          className="mb-6 flex items-center justify-between gap-4"
+        >
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:text-foreground active:scale-[0.98]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+            <span>Back to portfolio</span>
+          </Link>
+          <ThemeToggle />
+        </nav>
         <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-5 overflow-hidden rounded-xl border border-border bg-secondary/60 px-6 py-14 text-center md:min-h-[520px]">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             Curriculum Vitae · PDF
