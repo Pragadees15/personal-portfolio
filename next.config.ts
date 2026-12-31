@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     agentUpgrade: "security",
-    inlineCss: true,
   },
   async rewrites() {
     return [
@@ -30,12 +29,6 @@ const nextConfig: NextConfig = {
         destination: "https://pragadeeswaran.com/:path*",
         permanent: true,
       },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.pragadeesportfolio.vercel.app" }],
-        destination: "https://pragadeeswaran.com/:path*",
-        permanent: true,
-      },
     ];
   },
   async headers() {
@@ -50,13 +43,28 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          // Lightweight CSP: blocks framing, plugins, base-tag hijacking and
-          // cross-origin form posts. A full script-src policy needs nonces and
-          // is app-specific.
+          // Static-compatible CSP. Next.js prerenders inline hydration/flight
+          // scripts and JSON-LD, so script-src needs 'unsafe-inline' unless the
+          // whole site is switched to dynamic nonce rendering.
           {
             key: "Content-Security-Policy",
-            value:
-              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://challenges.cloudflare.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
+              "font-src 'self'",
+              "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://challenges.cloudflare.com",
+              "worker-src 'self' blob:",
+              "manifest-src 'self'",
+              "media-src 'self'",
+              "frame-src https://challenges.cloudflare.com",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'none'",
+              "upgrade-insecure-requests",
+            ].join("; "),
           },
           // Surface a sane Last-Modified so SEO crawlers don't think the page
           // was published in the past (some auditors flag a missing/wrong
@@ -130,13 +138,13 @@ const nextConfig: NextConfig = {
       {
         source: "/logos/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
         ],
       },
       {
         source: "/icons/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
         ],
       },
       {

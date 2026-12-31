@@ -23,7 +23,11 @@ const TOOLBAR_BTN =
 const STEPPER =
   "rounded-lg border border-border bg-card p-1.5 text-foreground hover:border-foreground/40 transition-colors duration-150 active:scale-[0.96] disabled:opacity-30 disabled:cursor-not-allowed";
 
-export default function ResumeClient() {
+export default function ResumeClient({
+  onBack: onBackOverride,
+}: {
+  onBack?: () => void;
+} = {}) {
   const router = useRouter();
   const isMobile = isMobileDevice();
   const [zoom, setZoom] = useState(1);
@@ -57,6 +61,10 @@ export default function ResumeClient() {
   }
 
   function onBack() {
+    if (onBackOverride) {
+      onBackOverride();
+      return;
+    }
     try {
       if (window.history.length > 1) {
         window.history.back();

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, SITE_LAST_MODIFIED } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const now = new Date();
+  const now = new Date(SITE_LAST_MODIFIED);
 
   return [
     {

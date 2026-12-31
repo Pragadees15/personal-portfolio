@@ -6,6 +6,8 @@ import {
   rateLimit,
   requireJson,
 } from "@/lib/apiSecurity";
+import { notifyOps } from "@/lib/opsAlert";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 120;
@@ -44,7 +46,13 @@ export async function POST(req: NextRequest) {
   }
 
   const body = (await req.json().catch(() => null)) as
-    | { name?: unknown; email?: unknown; message?: unknown; _honey?: unknown }
+    | {
+        name?: unknown;
+        email?: unknown;
+        message?: unknown;
+        _honey?: unknown;
+        turnstileToken?: unknown;
+      }
     | null;
   if (!body) {
     return json({ success: false, message: "Invalid request body" }, 400);
@@ -54,6 +62,8 @@ export async function POST(req: NextRequest) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const honey = typeof body._honey === "string" ? body._honey.trim() : "";
+  const turnstileToken =
+    typeof body.turnstileToken === "string" ? body.turnstileToken.trim() : "";
 
   // Bots that fill the hidden field get a quiet success and no email is sent.
   if (honey) {
@@ -71,10 +81,21 @@ export async function POST(req: NextRequest) {
     return json({ success: false, message: "Please fill all fields correctly." }, 400);
   }
 
+  if (!(await verifyTurnstile(req, turnstileToken))) {
+    return json(
+      {
+        success: false,
+        message: "Verification failed. Please complete the check and try again.",
+      },
+      400,
+    );
+  }
+
   // The inbox address is server-only so it never ships in the browser bundle.
   const inbox = process.env.CONTACT_EMAIL?.trim();
   if (!inbox || !EMAIL_RE.test(inbox)) {
     console.error("[contact] CONTACT_EMAIL is not configured");
+    void notifyOps("contact_not_configured");
     return json(
       {
         success: false,
@@ -95,6 +116,10 @@ export async function POST(req: NextRequest) {
         name,
         email,
         message,
+        _replyto: email,
+        _subject: `Portfolio contact from ${name}`,
+        _autoresponse:
+          "Thanks for reaching out — your message was received and I'll reply as soon as I can. — Pragadeeswaran",
         _captcha: "false",
       }),
       signal:
@@ -113,6 +138,7 @@ export async function POST(req: NextRequest) {
 
     if (!res.ok || !ok) {
       console.error("[contact] FormSubmit error", res.status);
+      void notifyOps("contact_formsubmit_error", { status: res.status });
       return json(
         { success: false, message: "Something went wrong. Please try again." },
         502,
@@ -121,10 +147,9 @@ export async function POST(req: NextRequest) {
 
     return json({ success: true }, 200);
   } catch (err) {
-    console.error(
-      "[contact] FormSubmit request failed",
-      err instanceof Error ? err.message : err,
-    );
+    const reason = err instanceof Error ? err.message : "unknown";
+    console.error("[contact] FormSubmit request failed", reason);
+    void notifyOps("contact_formsubmit_failed", { reason });
     return json(
       {
         success: false,

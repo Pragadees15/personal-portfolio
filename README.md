@@ -114,7 +114,7 @@ src/
 │  ├─ index.md/route.ts        // Markdown profile, interests, skills & education
 │  ├─ projects.md/route.ts     // Markdown featured (4) & archive (1) projects
 │  ├─ resume.md/route.ts       // Markdown CV (experience, education, certs, honors)
-│  ├─ sitemap.ts               // Native Next.js XML sitemap (/, /projects, /resume)
+│  ├─ sitemap.ts               // Native Next.js XML sitemap (/, /projects, /resume, /privacy)
 │  ├─ robots.ts                // Native crawl policy allowing search + AI crawlers
 │  ├─ opengraph-image.tsx      // Dynamic 1200×630 share cards (+ /projects & /resume OGs)
 │  └─ api/
@@ -127,7 +127,7 @@ src/
 ├─ components/                 // Navbar, CommandPalette, RecruiterModal, DevTerminal,
 │                              // Footer, CurrentYear, CertLogo, PdfViewer, ResumeViewer,
 │                              // CertificationViewer, ShareLinks, SectionHeading
-├─ data/                       // profile.ts, resume.ts & portfolio.ts (portfolio views)
+├─ data/                       // resume.ts (single source) & portfolio.ts (portfolio views)
 └─ lib/                        // github.ts, llmsTxt.ts, seo.ts, site.ts, apiSecurity.ts, utils.ts
 ```
 
@@ -149,11 +149,11 @@ src/
 | --- | --- | --- |
 | **Framework** | Next.js 16, React 19, App Router | Static/ISR rendering, React Compiler, native metadata & route handlers |
 | **Styling** | Tailwind CSS 4, `clsx`, `tailwind-merge` | OKLCH editorial tokens in `src/app/globals.css` |
-| **Content** | `src/data/resume.ts`, `src/data/profile.ts` | Single source of truth driving HTML sections, JSON-LD, and markdown routes |
+| **Content** | `src/data/resume.ts` | Single source of truth driving HTML sections, JSON-LD, markdown routes and `resume.tex` |
 | **Motion & Visuals** | CSS transitions/keyframes, `IntersectionObserver`, custom SVG | Scroll reveals, marquees, seals, postage stamp, barcode and trophy objects — no animation library |
 | **Docs & PDF** | `react-pdf`, `pdfjs-dist`, custom OG templates | Inline résumé and credential PDF viewers with keyboard & zoom controls |
 | **AI & SEO Discovery** | `llms.txt`, `*.md` routes, JSON-LD, `sitemap.ts`, `robots.ts` | Machine-readable profile, projects, and CV for search engines and AI agents |
-| **Quality & E2E** | TypeScript 5, ESLint 9, Playwright | Type safety, lint enforcement, and smoke tests (`tests/smoke.spec.ts`) |
+| **Quality & E2E** | TypeScript 5, ESLint 9, Playwright, GitHub Actions | CI runs lint, type-check, production build and smoke/API tests (`.github/workflows/ci.yml`) |
 | **Deploy** | Vercel | Edge headers, security headers in `next.config.ts`, and automatic preview builds |
 
 ---
@@ -176,6 +176,10 @@ Local → Lint-clean → Type-check → Production build → Deploy
    ✅        ✅            ✅              ✅            🚀
 ```
 
+External setup that lives outside the repo — Vercel env vars, Turnstile,
+FormSubmit activation, DMARC DNS, Search Console change of address and legal
+review — is documented in [`docs/operations.md`](docs/operations.md).
+
 ---
 
 ## 🔐 Environment Blueprint
@@ -189,7 +193,9 @@ Local → Lint-clean → Type-check → Production build → Deploy
 | `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.3-70b-versatile` |
 | `TERMINAL_API_KEY` | Optional shared secret for server-to-server terminal calls | `your-terminal-secret` |
 | `CONTACT_EMAIL` | Server-only inbox for the contact form (FormSubmit) | `you@example.com` |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis for distributed rate limiting | `https://…` / `…` |
+| `TURNSTILE_SECRET_KEY` / `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile server secret and public site key; enables token verification on the contact form and AI terminal | `0x…` / `0x…` |
+| `OPS_ALERT_WEBHOOK_URL` | Optional Slack/Discord webhook for contact and terminal failure alerts (no PII) | `https://hooks.slack.com/…` |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended Upstash Redis for distributed rate limiting; also accepts Vercel Marketplace `KV_REST_API_URL` / `KV_REST_API_TOKEN`; falls back to per-instance memory | `https://…` / `…` |
 | `REVALIDATE_SECRET` | Secret for `/api/revalidate` on-demand ISR endpoint | `your-random-secret` |
 | `GOOGLE_SITE_VERIFICATION` | Optional — Google Search Console verification token | `abc123…` |
 | `BING_SITE_VERIFICATION` | Optional — Bing Webmaster (`msvalidate.01`) token | `ABC123…` |
@@ -202,6 +208,12 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 GITHUB_TOKEN=ghp_example
 GROQ_API_KEY=gsk_example
+CONTACT_EMAIL=you@example.com
+TURNSTILE_SECRET_KEY=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+OPS_ALERT_WEBHOOK_URL=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 REVALIDATE_SECRET=your-random-secret
 # Optional search-engine verification (only rendered when set)
 GOOGLE_SITE_VERIFICATION=
@@ -226,7 +238,7 @@ Without the variable, the analytics script is not loaded.
 | Event | Fires when | Parameters |
 | --- | --- | --- |
 | `resume_download` | A résumé download link is clicked | `file_name`, `link_location` |
-| `contact_form_submit` | The contact form sends successfully | `form_name`, `form_location` |
+| `contact_form_submit` | The contact API accepts the submission (client-side; it does not prove inbox delivery) | `form_name`, `form_location` |
 | `project_link_click` | A project card or project source link is clicked | `project_name`, `link_type`, `link_url`, `link_location` |
 | `social_link_click` | A GitHub or LinkedIn profile link is clicked | `network`, `link_url`, `link_location` |
 

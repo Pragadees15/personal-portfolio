@@ -266,6 +266,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <AnalyticsConsent gaId={gaMeasurementId} />
         <noscript>
           <div style={{ padding: "2rem", fontFamily: "system-ui, sans-serif", maxWidth: "640px", margin: "0 auto" }}>
             <p style={{ fontSize: "1.5rem", fontWeight: 600 }}>
@@ -283,7 +284,8 @@ export default function RootLayout({
             <ul>
               <li><a href="https://github.com/Pragadees15">GitHub — Pragadeeswaran K</a></li>
               <li><a href="https://www.linkedin.com/in/pragadees15/">LinkedIn — Pragadeeswaran K</a></li>
-              <li><Link href="/#contact">Contact form</Link></li>
+              <li><Link href="/#contact">Contact form (requires JavaScript)</Link></li>
+              <li><a href={`mailto:${profile.email}`}>Email {profile.email}</a></li>
             </ul>
           </div>
         </noscript>
@@ -297,7 +299,6 @@ export default function RootLayout({
             {children}
           </IconProvider>
         </ThemeProvider>
-        <AnalyticsConsent gaId={gaMeasurementId} />
         <Analytics />
         <SpeedInsights />
       </body>

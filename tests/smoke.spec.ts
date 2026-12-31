@@ -64,3 +64,50 @@ test("revalidate api rejects missing secret", async ({ request }) => {
   expect(res.status()).toBe(401);
 });
 
+test("contact api rejects cross-origin requests", async ({ request }) => {
+  const res = await request.post("/api/contact", {
+    headers: {
+      "content-type": "application/json",
+      origin: "https://evil.example",
+    },
+    data: { name: "Test", email: "test@example.com", message: "Hello" },
+  });
+  expect(res.status()).toBe(403);
+});
+
+test("contact api honeypot succeeds without sending", async ({ request }) => {
+  const res = await request.post("/api/contact", {
+    headers: {
+      "content-type": "application/json",
+      origin: "http://127.0.0.1:3000",
+    },
+    data: { _honey: "bot" },
+  });
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toEqual({ success: true });
+});
+
+test("terminal api rejects requests without browser proof", async ({ request }) => {
+  const res = await request.post("/api/terminal", {
+    headers: { "content-type": "application/json" },
+    data: { prompt: "hello" },
+  });
+  expect(res.status()).toBe(401);
+});
+
+test("resume markdown separates certifications from hackathons", async ({ request }) => {
+  const res = await request.get("/resume.md");
+  expect(res.ok()).toBeTruthy();
+  const body = await res.text();
+  expect(body).toContain("## Certifications (8)");
+  expect(body).toContain("## Hackathons (3)");
+});
+
+test("privacy page documents data rights", async ({ request }) => {
+  const res = await request.get("/privacy");
+  expect(res.ok()).toBeTruthy();
+  const body = await res.text();
+  expect(body).toContain("Your rights");
+  expect(body).toContain("Digital Personal Data Protection Act");
+});
+

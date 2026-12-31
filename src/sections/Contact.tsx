@@ -1,7 +1,8 @@
 "use client";
 
 import { getImageProps } from "next/image";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Check,
   CircleNotch,
@@ -12,6 +13,7 @@ import {
 
 import { profile } from "@/data/resume";
 import { SectionHeading } from "@/components/SectionHeading";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { cn } from "@/lib/utils";
 import { trackContactFormSubmit, trackSocialLinkClick } from "@/lib/analytics";
 
@@ -126,6 +128,15 @@ export function Contact({ avatarUrl }: ContactProps) {
   const [tnTime, setTnTime] = useState<string>("");
   const [ediTime, setEdiTime] = useState<string>("");
   const [isWorkingHours, setIsWorkingHours] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
+  const handleTurnstileToken = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   useEffect(() => {
     const updateTime = () => {
@@ -183,6 +194,14 @@ export function Contact({ avatarUrl }: ContactProps) {
 
     if (!trimmed.name || !/.+@.+\..+/.test(trimmed.email) || !trimmed.message) {
       setStatus({ tone: "error", text: "Please fill all fields correctly." });
+      if (!trimmed.name) nameRef.current?.focus();
+      else if (!/.+@.+\..+/.test(trimmed.email)) emailRef.current?.focus();
+      else messageRef.current?.focus();
+      return;
+    }
+
+    if (turnstileSiteKey && !turnstileToken) {
+      setStatus({ tone: "error", text: "Please complete the verification check." });
       return;
     }
 
@@ -199,6 +218,7 @@ export function Contact({ avatarUrl }: ContactProps) {
           email: trimmed.email,
           message: trimmed.message,
           _honey: honeypot || undefined,
+          turnstileToken: turnstileToken || undefined,
         }),
       });
       const data = (await res.json().catch(() => null)) as
@@ -228,6 +248,10 @@ export function Contact({ avatarUrl }: ContactProps) {
       setStatus({ tone: "error", text: "Network error. Please try again." });
     } finally {
       setIsSubmitting(false);
+      if (turnstileSiteKey) {
+        setTurnstileToken("");
+        setTurnstileResetKey((key) => key + 1);
+      }
     }
   }
 
@@ -390,7 +414,7 @@ export function Contact({ avatarUrl }: ContactProps) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <span className="section-label">A letter to me</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              Straight to my inbox
+              Relayed to my inbox
             </span>
           </div>
 
@@ -415,9 +439,11 @@ export function Contact({ avatarUrl }: ContactProps) {
                   Your name
                 </label>
                 <input
+                  ref={nameRef}
                   id="name"
                   name="name"
                   autoComplete="name"
+                  required
                   aria-required="true"
                   aria-invalid={invalid.name || undefined}
                   aria-describedby={hasError ? "contact-form-status" : undefined}
@@ -438,10 +464,12 @@ export function Contact({ avatarUrl }: ContactProps) {
                   Email
                 </label>
                 <input
+                  ref={emailRef}
                   id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
+                  required
                   aria-required="true"
                   aria-invalid={invalid.email || undefined}
                   aria-describedby={hasError ? "contact-form-status" : undefined}
@@ -464,9 +492,11 @@ export function Contact({ avatarUrl }: ContactProps) {
                 Message
               </label>
               <textarea
+                ref={messageRef}
                 id="message"
                 name="message"
                 autoComplete="off"
+                required
                 aria-required="true"
                 aria-invalid={invalid.message || undefined}
                 aria-describedby={hasError ? "contact-form-status" : undefined}
@@ -488,6 +518,14 @@ export function Contact({ avatarUrl }: ContactProps) {
                 {form.message.length} / {messageLimit}
               </div>
             </div>
+
+            {turnstileSiteKey && (
+              <TurnstileWidget
+                key={turnstileResetKey}
+                siteKey={turnstileSiteKey}
+                onToken={handleTurnstileToken}
+              />
+            )}
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div
@@ -517,7 +555,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || (!!turnstileSiteKey && !turnstileToken)}
                 aria-busy={isSubmitting}
                 className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
               >
@@ -534,6 +572,14 @@ export function Contact({ avatarUrl }: ContactProps) {
                 )}
               </button>
             </div>
+
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+              By sending a message you agree to the{" "}
+              <Link href="/privacy" className="link-underline text-foreground">
+                privacy note
+              </Link>
+              . Please don&apos;t include sensitive information.
+            </p>
 
             <p className="mt-6 text-right font-display text-xl italic text-muted-foreground">
               — talk soon.

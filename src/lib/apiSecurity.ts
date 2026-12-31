@@ -64,12 +64,14 @@ export function isAllowedOrigin(req: NextRequest): boolean {
  * or change them, so a bare (spoofable) Origin header is not enough.
  */
 export function isSameOriginBrowserFetch(req: NextRequest): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin || !isAllowedOrigin(req)) return false;
   const site = (req.headers.get("sec-fetch-site") || "").toLowerCase();
   const mode = (req.headers.get("sec-fetch-mode") || "").toLowerCase();
   const dest = (req.headers.get("sec-fetch-dest") || "").toLowerCase();
   if (site !== "same-origin") return false;
   if (mode !== "cors" && mode !== "same-origin") return false;
-  if (dest && dest !== "empty") return false;
+  if (dest !== "empty") return false;
   return true;
 }
 
@@ -96,13 +98,17 @@ export function requireJson(req: NextRequest): boolean {
 }
 
 export function getClientIp(req: NextRequest): string {
+  // Prefer headers set by the hosting edge over a client-supplied XFF chain.
+  const edge = req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-real-ip");
+  if (edge) {
+    const first = edge.split(",")[0]?.trim();
+    if (first) return first;
+  }
   const xff = req.headers.get("x-forwarded-for");
   if (xff) {
     const first = xff.split(",")[0]?.trim();
     if (first) return first;
   }
-  const xrip = req.headers.get("x-real-ip");
-  if (xrip) return xrip;
   return "0.0.0.0";
 }
 
@@ -157,8 +163,9 @@ async function memoryRateLimit(key: string, limit: number, windowMs: number): Pr
 }
 
 const upstash = (() => {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   if (!url || !token) return null;
   try {
     const redis = new Redis({ url, token });

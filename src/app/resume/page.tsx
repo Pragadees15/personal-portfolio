@@ -8,6 +8,7 @@ import {
   skillsGrouped,
 } from "@/data/resume";
 import { getSiteUrl } from "@/lib/site";
+import { portfolioCertifications } from "@/data/portfolio";
 import {
   TrackedResumeDownloadLink,
   TrackedSocialLink,
@@ -107,6 +108,7 @@ const breadcrumbSchema = {
 };
 
 export default function ResumePage() {
+  const hackathonCount = certifications.length - portfolioCertifications.length;
   return (
     <main id="main-content" tabIndex={-1} className="min-h-[100dvh] bg-background text-foreground focus:outline-none">
       <script
@@ -287,7 +289,9 @@ export default function ResumePage() {
 
             <div className="space-y-3">
               <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                Credentials &amp; Honors ({certifications.length} total)
+                Credentials &amp; Honors ({portfolioCertifications.length} certifications
+                {hackathonCount > 0 ? ` · ${hackathonCount} hackathons` : ""} ·{" "}
+                {honors.length} honors)
               </h2>
               <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
                 {honors.map((h) => (

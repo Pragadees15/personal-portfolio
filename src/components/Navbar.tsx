@@ -149,12 +149,11 @@ export function Navbar() {
         <Link
           href="#hero"
           className="group inline-flex items-center gap-3"
-          aria-label="Pragadeeswaran K — back to top"
         >
           <span className="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-border">
             <Image
               src={avatarUrl}
-              alt="Pragadeeswaran K"
+              alt=""
               width={32}
               height={32}
               className="h-full w-full object-cover"
@@ -168,6 +167,7 @@ export function Navbar() {
               <span className="sr-only">— </span>AI/ML Engineer
             </span>
           </span>
+          <span className="sr-only"> — back to top</span>
         </Link>
 
         {/* Active section indicator */}
@@ -195,7 +195,7 @@ export function Navbar() {
               window.dispatchEvent(new Event("open-recruiter-mode"))
             }
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 sm:px-3 h-10 sm:h-9 font-mono text-[11px] uppercase tracking-[0.08em] text-foreground transition-colors duration-150 hover:border-foreground/40 active:scale-[0.98]"
-            aria-label="Open 60-second recruiter brief"
+            aria-label="60s Pitch — open 60-second recruiter brief"
             title="60-second summary for hiring managers"
           >
             <Lightning className="h-3.5 w-3.5 text-[var(--pastel-green-fg)]" />
@@ -208,7 +208,7 @@ export function Navbar() {
               window.dispatchEvent(new Event("open-command-palette"))
             }
             className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 h-10 sm:h-9 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-150 hover:border-foreground/40 hover:text-foreground active:scale-[0.98]"
-            aria-label="Open command palette"
+            aria-label="Open command palette (K)"
           >
             <Command className="h-3.5 w-3.5" />
             <span className="kbd">K</span>
@@ -302,10 +302,10 @@ export function Navbar() {
                     location: "navigation_menu",
                   })
                 }
-                aria-label={`${profile.name} on GitHub (opens in new tab)`}
                 className="link-underline py-1"
               >
                 GitHub — code &amp; repos
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
               <a
                 href={profile.linkedin}
@@ -318,10 +318,10 @@ export function Navbar() {
                     location: "navigation_menu",
                   })
                 }
-                aria-label={`${profile.name} on LinkedIn (opens in new tab)`}
                 className="link-underline py-1"
               >
                 LinkedIn — connect
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             </div>
             <div className="flex items-center gap-2">

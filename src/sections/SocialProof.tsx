@@ -16,7 +16,6 @@ type Entry = {
   tag: string;
   href: string;
   external?: boolean;
-  ariaLabel: string;
 };
 
 const entries: Entry[] = [
@@ -28,8 +27,6 @@ const entries: Entry[] = [
     role: "M.Sc. Applied Data Science · Edinburgh",
     tag: "2026—27",
     href: "#education",
-    ariaLabel:
-      "Heriot-Watt University — M.Sc. Applied Data Science, Edinburgh, 2026 to 2027 (see education)",
   },
   {
     alt: "SRMIST",
@@ -39,8 +36,6 @@ const entries: Entry[] = [
     role: "B.Tech Artificial Intelligence · Chennai",
     tag: "2022—26",
     href: "#education",
-    ariaLabel:
-      "SRM Institute of Science and Technology — B.Tech Artificial Intelligence, Chennai, 2022 to 2026 (see education)",
   },
   {
     alt: "AWS",
@@ -50,8 +45,6 @@ const entries: Entry[] = [
     role: "Cloud & ML certifications",
     tag: "2023",
     href: "#certifications",
-    ariaLabel:
-      "Amazon Web Services — Cloud and machine learning certifications, 2023 (see certifications)",
   },
   {
     alt: "Oracle",
@@ -61,8 +54,6 @@ const entries: Entry[] = [
     role: "OCI AI certifications",
     tag: "2024—25",
     href: "#certifications",
-    ariaLabel:
-      "Oracle — OCI AI certifications, 2024 to 2025 (see certifications)",
   },
   {
     alt: "NPTEL",
@@ -72,8 +63,6 @@ const entries: Entry[] = [
     role: "Computer science coursework",
     tag: "2023—24",
     href: "#certifications",
-    ariaLabel:
-      "NPTEL — computer science coursework, 2023 to 2024 (see certifications)",
   },
   {
     alt: "Google",
@@ -83,7 +72,6 @@ const entries: Entry[] = [
     role: "Android Developer program",
     tag: "Program",
     href: "#experience",
-    ariaLabel: "Google — Android Developer program (see experience)",
   },
   {
     alt: "GitHub",
@@ -94,7 +82,6 @@ const entries: Entry[] = [
     tag: "Open source",
     href: profile.github,
     external: true,
-    ariaLabel: "GitHub — open-source work (opens profile in a new tab)",
   },
   {
     alt: "Vercel",
@@ -104,7 +91,6 @@ const entries: Entry[] = [
     role: "Deployment for this portfolio",
     tag: "Deployment",
     href: "#projects",
-    ariaLabel: "Vercel — deployment for selected work (see projects)",
   },
 ];
 
@@ -172,6 +158,9 @@ export default function SocialProof() {
                     aria-hidden="true"
                     className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
                   />
+                  {entry.external && (
+                    <span className="sr-only"> (opens in new tab)</span>
+                  )}
                 </>
               );
 
@@ -183,7 +172,6 @@ export default function SocialProof() {
                   location="social_proof"
                   target="_blank"
                   rel="noopener noreferrer me"
-                  aria-label={entry.ariaLabel}
                   className={className}
                 >
                   {content}
@@ -192,7 +180,6 @@ export default function SocialProof() {
                 <a
                   key={entry.alt}
                   href={entry.href}
-                  aria-label={entry.ariaLabel}
                   className={className}
                 >
                   {content}

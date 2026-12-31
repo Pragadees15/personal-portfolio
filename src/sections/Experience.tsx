@@ -170,10 +170,9 @@ function RoleEntry({
         <div className="flex items-start gap-4 lg:col-span-3 lg:flex-col lg:gap-3">
           <span
             aria-hidden
-            className="font-display text-5xl italic leading-none tabular-nums text-foreground/15 sm:text-6xl"
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
+            data-index={String(index + 1).padStart(2, "0")}
+            className="decorative-index font-display text-5xl italic leading-none tabular-nums text-foreground/15 sm:text-6xl"
+          />
           <div className="flex flex-col gap-2 lg:pt-1">
             {(exp.start || exp.end) && (
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">

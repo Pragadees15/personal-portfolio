@@ -1,6 +1,7 @@
 import { profile } from "@/data/resume";
-import { portfolioCertifications, portfolioHonors } from "@/data/portfolio";
+import { portfolioCertifications } from "@/data/portfolio";
 import { faqs } from "@/data/faq";
+import { SITE_LAST_MODIFIED } from "@/lib/site";
 
 const PERSON_ID_FRAGMENT = "#person";
 
@@ -46,9 +47,10 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
-    alumniOf: [
+    // Current study belongs in affiliation; alumniOf is only for completed study.
+    affiliation: [
       {
-        "@type": "EducationalOrganization",
+        "@type": "CollegeOrUniversity",
         name: "Heriot-Watt University",
         url: "https://www.hw.ac.uk/",
         sameAs: "https://www.hw.ac.uk/",
@@ -61,8 +63,10 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
           addressCountry: "GB",
         },
       },
+    ],
+    alumniOf: [
       {
-        "@type": "EducationalOrganization",
+        "@type": "CollegeOrUniversity",
         name: "SRMIST",
         alternateName: "SRM Institute of Science and Technology",
         url: "https://www.srmist.edu.in/",
@@ -92,18 +96,7 @@ export function getPersonSchema(siteUrl: string, avatarUrl: string) {
       occupationalCategory: "15-2051.00 Data Scientists",
       skills: KNOWS_ABOUT.join(", "),
     },
-    // Surface honors/awards as first-class signals.
-    award: portfolioHonors.map((h) => h.title),
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "degree",
-        name: "M.Sc. Applied Data Science",
-        recognizedBy: {
-          "@type": "Organization",
-          name: "Heriot-Watt University",
-        },
-      },
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "degree",
@@ -183,7 +176,6 @@ export function getFaqSchema(siteUrl: string) {
 }
 
 export function getProfilePageSchema(siteUrl: string, avatarUrl: string) {
-  const now = new Date().toISOString();
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -194,7 +186,7 @@ export function getProfilePageSchema(siteUrl: string, avatarUrl: string) {
     description:
       "Editorial portfolio of Pragadeeswaran K — selected AI/ML projects, research, certifications and ways to get in touch.",
     inLanguage: "en-US",
-    dateModified: now,
+    dateModified: SITE_LAST_MODIFIED,
     datePublished: "2024-01-01T00:00:00.000Z",
     primaryImageOfPage: {
       "@type": "ImageObject",

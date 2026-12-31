@@ -1,6 +1,5 @@
 import { NextRequest } from "next/server";
 import * as Resume from "@/data/resume";
-import * as Site from "@/data/profile";
 import {
   asRetryAfterHeaders,
   isAllowedOrigin,
@@ -10,6 +9,8 @@ import {
   requireJson,
   safeEqual,
 } from "@/lib/apiSecurity";
+import { notifyOps } from "@/lib/opsAlert";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 function isAuthorized(req: NextRequest): boolean {
   const secret = process.env.TERMINAL_API_KEY;
@@ -27,10 +28,10 @@ function isAuthorized(req: NextRequest): boolean {
     }
   }
 
-  // Browser calls from the site need no shared secret (client-side code would
-  // make it public), but they must carry the Fetch Metadata headers that
-  // browsers attach to the site's own fetch() calls. Page scripts cannot set
-  // Sec-Fetch-* headers, so an Origin header alone is not accepted.
+  // Browser calls from the site use a same-origin Fetch Metadata signal as
+  // CSRF protection. It is not authentication: cost protection relies on the
+  // per-IP/daily/global rate limits below, which should use Upstash in
+  // production so limits are shared across serverless instances.
   return isSameOriginBrowserFetch(req);
 }
 
@@ -97,12 +98,25 @@ export async function POST(req: NextRequest) {
 
   const prompt =
     body && typeof body === "object" ? (body as { prompt?: unknown }).prompt : undefined;
+  const turnstileToken =
+    body && typeof body === "object"
+      ? (body as { turnstileToken?: unknown }).turnstileToken
+      : undefined;
   const normalizedPrompt = typeof prompt === "string" ? prompt.trim() : "";
   if (!normalizedPrompt) {
     return jsonError("Missing 'prompt'", 400);
   }
   if (normalizedPrompt.length > 600) {
     return jsonError("Prompt too long", 413);
+  }
+
+  if (
+    !(await verifyTurnstile(
+      req,
+      typeof turnstileToken === "string" ? turnstileToken.trim() : "",
+    ))
+  ) {
+    return jsonError("Verification failed. Please complete the check and try again.", 400);
   }
 
   if (!process.env.GROQ_API_KEY) {
@@ -119,32 +133,24 @@ export async function POST(req: NextRequest) {
   // Build concise portfolio context for grounded answers
   const contextParts: string[] = [];
   try {
-    const name = Resume.profile?.name || Site.profile?.name;
-    const title = Resume.profile?.role || Site.profile?.title;
-    const summary = Resume.profile?.summary || Site.profile?.summary;
-    const github = Resume.profile?.github || Site.profile?.github;
-    const linkedin = Resume.profile?.linkedin || Site.profile?.linkedin;
-    const resumeSkills = Array.isArray(Resume.skillsGrouped?.languages)
-      ? [
-        ...(Resume.skillsGrouped.languages ?? []),
-        ...(Resume.skillsGrouped.aiMl ?? []),
-        ...(Resume.skillsGrouped.web ?? []),
-      ]
-      : [];
-    const fallbackSkills = Array.isArray(Site.skills) ? Site.skills : [];
-    const skills = resumeSkills.length ? resumeSkills : fallbackSkills;
-    const projects = (Resume.projects || []).map((p) => p.title).slice(0, 6);
-    const expTitles = (Resume.experiences || []).map((e) => `${e.title} @ ${e.org}`).slice(0, 5);
-    const edu = (Resume.education || []).map((e) => `${e.degree} — ${e.institution}`).slice(0, 3);
+    const name = Resume.profile.name;
+    const title = Resume.profile.role;
+    const summary = Resume.profile.summary;
+    const github = Resume.profile.github;
+    const linkedin = Resume.profile.linkedin;
+    const skills = Object.values(Resume.skillsGrouped).flat();
+    const projects = Resume.projects.map((p) => p.title).slice(0, 6);
+    const expTitles = Resume.experiences.map((e) => `${e.title} @ ${e.org}`).slice(0, 5);
+    const edu = Resume.education.map((e) => `${e.degree} — ${e.institution}`).slice(0, 3);
 
     contextParts.push(`Name: ${name}`);
     if (title) contextParts.push(`Title: ${title}`);
     if (summary) contextParts.push(`Summary: ${summary}`);
     contextParts.push(`Contact: use the contact form on this site, GitHub ${github}, LinkedIn ${linkedin}`);
-    if (skills?.length) contextParts.push(`Skills: ${skills.slice(0, 20).join(", ")}`);
-    if (projects?.length) contextParts.push(`Projects: ${projects.join("; ")}`);
-    if (expTitles?.length) contextParts.push(`Experience: ${expTitles.join("; ")}`);
-    if (edu?.length) contextParts.push(`Education: ${edu.join("; ")}`);
+    if (skills.length) contextParts.push(`Skills: ${skills.slice(0, 24).join(", ")}`);
+    if (projects.length) contextParts.push(`Projects: ${projects.join("; ")}`);
+    if (expTitles.length) contextParts.push(`Experience: ${expTitles.join("; ")}`);
+    if (edu.length) contextParts.push(`Education: ${edu.join("; ")}`);
   } catch { }
 
   const portfolioContext = contextParts.join("\n");
@@ -179,6 +185,7 @@ export async function POST(req: NextRequest) {
     });
     if (!res.ok) {
       console.error("[terminal] Groq API error", res.status);
+      void notifyOps("terminal_groq_error", { status: res.status });
       return jsonError("Service unavailable", 503);
     }
     type GroqResponse = {
@@ -193,7 +200,9 @@ export async function POST(req: NextRequest) {
       { headers: noStoreJsonHeaders() }
     );
   } catch (err: unknown) {
-    console.error("[terminal] request failed", err instanceof Error ? err.message : err);
+    const reason = err instanceof Error ? err.message : "unknown";
+    console.error("[terminal] request failed", reason);
+    void notifyOps("terminal_failed", { reason });
     return jsonError("Service unavailable", 503);
   }
 }

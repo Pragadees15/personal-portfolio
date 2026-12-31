@@ -5,18 +5,18 @@
 \moderncvstyle{banking}
 \moderncvcolor{black}
 
-\usepackage[top=1.3cm, bottom=1.3cm, left=1.4cm, right=1.4cm]{geometry}
+\usepackage[top=1.2cm, bottom=1.2cm, left=1.35cm, right=1.35cm]{geometry}
 \usepackage{fontawesome5}
 \usepackage{enumitem}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 
-\setlist[itemize]{leftmargin=*, itemsep=1.2pt, topsep=0.8pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=*, itemsep=1.1pt, topsep=0.7pt, parsep=0pt, partopsep=0pt}
 
 % Personal information
 \name{Pragadeeswaran}{K}
-\title{AI/ML Engineer \& Applied Data Scientist}
+\title{AI/ML Engineer}
 \address{Edinburgh, United Kingdom \textbar\ Tiruvannamalai, India}
 \email{pragadees1323@gmail.com}
 \phone[mobile]{+44~7344733803 \textbar\ +91~9943692130}
@@ -29,12 +29,12 @@
 \vspace{-1.4em}
 
 \section{Professional Summary}
-AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt University, Edinburgh, with a first-class B.Tech in Artificial Intelligence from SRMIST (CGPA 9.39/10). Proven track record across computer vision, deep reinforcement learning, and GPU-accelerated ML pipelines (RAPIDS, PyTorch, TensorFlow). Passionate about turning research into scalable, reliable production software and open-source tooling.
+AI/ML engineer passionate about turning research into reliable, usable products. I work across computer vision, deep learning, reinforcement learning, and agentic AI, with a focus on efficient training, clean reproducible pipelines, and shipping usable products. Currently pursuing an M.Sc. in Applied Data Science at Heriot-Watt University (2026--2027); B.Tech in Artificial Intelligence from SRMIST (CGPA 9.39/10).
 
 \section{Education}
-\cventry{2026 -- 2027}{M.Sc. in Applied Data Science}{Heriot-Watt University}{Edinburgh, UK}{1-Year Programme \textbar\ Started Sep 2026}{Focus: Machine Learning, Statistical Modelling, Big Data Analytics, and Distributed Data Systems}
-\cventry{2022 -- 2026}{B.Tech in Artificial Intelligence}{SRM Institute of Science and Technology}{Chennai, India}{CGPA 9.39/10.0 \textbar\ Graduated May 2026}{Coursework: Deep Learning, Computer Vision, RL, Data Structures, DBMS, Operating Systems, Cloud \& Data Engineering}
-\cventry{2020 -- 2022}{Higher Secondary Education (Class XII)}{Jeeva Velu International School}{Tiruvannamalai, India}{Score: 81.8\%}{Computer Science stream}
+\cventry{2026 -- 2027}{M.Sc. Applied Data Science}{Heriot-Watt University}{Edinburgh, UK}{1-Year Programme \textbar\ Started Sep 2026}{Expected graduation 2027. Focus: Machine Learning, Statistical Modelling, Big Data Analytics, and Distributed Data Systems.}
+\cventry{2022 -- 2026}{B.Tech, Artificial Intelligence}{SRM Institute of Science and Technology}{Chennai, India}{CGPA 9.39/10.0 \textbar\ Graduated May 2026}{Coursework: Deep Learning, Computer Vision, RL, Data Structures, DBMS, Operating Systems, Cloud \& Data Engineering.}
+\cventry{2020 -- 2022}{Higher Secondary Education (Class XII)}{Jeeva Velu International School}{Tiruvannamalai, India}{Score: 81.8\%}{Computer Science stream.}
 \cventry{2018 -- 2020}{Secondary Education (Class X)}{Sri Siksha Kendra International School}{Tiruvannamalai, India}{Score: 83.4\%}{}
 
 \section{Technical Skills}
@@ -48,43 +48,28 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
 \section{Professional Experience \& Research}
 \cventry{Feb 2025 -- Feb 2026}{Embedded Firmware Engineer}{Linucare / Protechme \textperiodcentered\ SRMIST}{Remote (Denmark)}{Part-time, alongside B.Tech}{
 \begin{itemize}
-  \item Engineered ESP32 firmware modules covering peripheral drivers, device communications, and OTA readiness.
-  \item Reduced active power budgets by 28\% via smart task scheduling, deep sleep profiling, and hardware-state tuning.
-  \item Improved sensor data acquisition paths and documented core architecture decisions for connected healthcare devices.
+  \item Developed ESP32 firmware modules for communication logic, peripheral control, and device telemetry.
+  \item Optimized power budgets through task scheduling, sleep-state strategies, and hardware-level tuning.
+  \item Improved signal acquisition, data handling, and system responsiveness for low-power connected devices.
+  \item Drove power profiling efforts and contributed to core firmware documentation and architecture decisions.
 \end{itemize}}
 
-\cventry{Jun 2023 -- May 2026}{AI/ML Student Researcher}{SRMIST}{Chennai, India}{Self-Directed Study}{
+\cventry{Jun 2023 -- May 2026}{AI/ML Student Researcher}{Self-Directed Study and Coursework, SRMIST}{Chennai, India}{}{
 \begin{itemize}
-  \item Designed reproducible ML experiments with rigorous ablation studies and literature-grounded baselines.
-  \item Applied statistical methods (hypothesis testing, regression, correlation) to health datasets using Python and SPSS.
-  \item Mentored 40+ junior peers on ML fundamentals, PyTorch workflows, and reproducible scientific tooling.
+  \item Designed and executed ML experiments with reproducible pipelines and ablation studies.
+  \item Conducted statistical analysis with Python and SPSS covering hypothesis tests, correlation, and regression.
+  \item Completed baseline replications and literature reviews, presenting findings and mentoring peers.
 \end{itemize}}
 
-\cventry{Jan 2024 -- Present}{Technical Projects \& Open Source}{Independent}{Remote}{}{
+\cventry{Jan 2024 -- Present}{Technical Projects \& Open Source}{Independent Work}{Remote}{}{
 \begin{itemize}
-  \item Built Acadion Mobile (React Native + TypeScript) with offline-first local synchronization and encrypted storage.
-  \item Built and shipped personal portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.
+  \item Built Acadion Mobile and portfolio with Next.js 16, Tailwind CSS, CI/CD, and automated testing workflows.
   \item Contributed to open-source repositories including Seat Finder, Acadion Mobile, and Raspberry Pi Security Camera.
 \end{itemize}}
 
 \newpage
 
 \section{Selected Projects}
-\cventry{}{GPU-Accelerated Fake News Detection System}{RAPIDS, cuDF, cuML, Python}{}{}{
-\begin{itemize}
-  \item Built text classification with GPU-accelerated preprocessing and training, achieving 95\%+ accuracy and 15x faster processing than CPU baselines.
-\end{itemize}}
-
-\cventry{}{Self-Driving Car (Deep Q-Learning Simulation)}{PyTorch, Pygame, RL}{}{}{
-\begin{itemize}
-  \item PyTorch Deep Q-Learning autonomous driving simulation with 9 ray-cast sensors, GPU-accelerated training at 200+ episodes/min, and 60+ FPS Pygame telemetry.
-\end{itemize}}
-
-\cventry{}{Diabetes Health Indicators Analysis}{Python, SPSS, Scikit-learn}{}{}{
-\begin{itemize}
-  \item Evaluated public health metrics using chi-square tests, correlation matrices, and predictive regression models.
-\end{itemize}}
-
 \cventry{}{Acadion Mobile}{TypeScript, React Native, TanStack Query}{}{}{
 \begin{itemize}
   \item Offline-first React Native campus companion with local state caching, encrypted token storage, and 60fps Reanimated UI across 8+ academic modules.
@@ -95,25 +80,40 @@ AI/ML Engineer and Applied Data Science postgraduate student at Heriot-Watt Univ
   \item Flask AI study studio integrating PyTesseract + vision OCR, web scraping, and local Ollama inference across 5 interactive study modules.
 \end{itemize}}
 
-\cventry{}{Stock Price Prediction Multi-Model Ensemble}{LSTM, RNN, HMM, Python}{}{}{
+\cventry{}{Seat Finder}{TypeScript, Next.js, Parallel Scraping}{}{}{
 \begin{itemize}
-  \item Benchmarked sequence models with unified financial feature pipelines, automated backtesting, and diagnostic charts.
+  \item Next.js exam seat locator using parallel fan-out scraping to resolve SRMIST venue, room, and seat allocations in seconds with PNG/PDF export.
+\end{itemize}}
+
+\cventry{}{Self-Driving Car}{Python, PyTorch, Reinforcement Learning}{}{}{
+\begin{itemize}
+  \item PyTorch Deep Q-Learning autonomous driving simulation with 9 ray-cast sensors, GPU-accelerated training at 200+ episodes/min, and 60+ FPS Pygame telemetry.
+\end{itemize}}
+
+\cventry{}{GPU-Accelerated Fake News Detection System}{RAPIDS, cuDF, cuML, Python}{}{}{
+\begin{itemize}
+  \item Built text classification with GPU-accelerated preprocessing and training achieving 95\%+ accuracy and 15x faster processing than CPU baselines.
 \end{itemize}}
 
 \section{Virtual Internships \& Industry Programs}
-\cvitem{AWS Academy / AICTE}{AWS AI/ML Foundations, Cloud Foundations, and Data Engineering Virtual Internship}
-\cvitem{Google Android Developer}{Material Design UI, Architecture Components, and Kotlin-based App Lifecycle Management}
-\cvitem{Altair Data Science}{Mastering Data Analytics, Exploratory Data Visualization, and Applied Statistical Modeling}
+\cvitem{AWS Academy / AICTE}{AWS AI/ML Virtual Internship covering SageMaker workflows, deployment, and MLOps; AWS Data Engineering track covering data pipelines, ETL workflows, and warehousing.}
+\cvitem{Google Android Developer}{Android Developer program covering Material Design and architecture components.}
+\cvitem{Altair Data Science}{Data Science Master track covering analytics, visualization, and predictive modeling.}
 
-\section{Certifications}
-\cvitem{Cloud \& AI}{Oracle Cloud Infrastructure 2024 Generative AI Certified Professional (expired Jul 2026); Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate (valid until Feb 2027); AWS Academy Machine Learning Foundations}
-\cvitem{Data \& Engineering}{AWS Academy Data Engineering; AWS Academy Cloud Foundations; NPTEL Database Management Systems}
-\cvitem{Computer Science}{NPTEL Programming in Java; NPTEL Computer Architecture}
-\cvitem{Hackathons}{CINTEL Digithon 2.0 (Feb 2025); Hackstreet 3.0 \& Webathon 2.0 --- First Prize, Pentathon 2.0 (Mar 2025)}
+\section{Certifications (8)}
+\cvitem{Cloud \& AI}{Oracle Cloud Infrastructure 2024 Generative AI Certified Professional (expired Jul 2026); Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate (valid until Feb 2027); AWS Academy Machine Learning Foundations.}
+\cvitem{Data \& Engineering}{AWS Academy Data Engineering; AWS Academy Cloud Foundations; NPTEL Database Management Systems.}
+\cvitem{Computer Science}{NPTEL Programming in Java; NPTEL Computer Architecture.}
+
+\section{Hackathons (3)}
+\cvitem{2025}{CINTEL Digithon (Feb 2025); Hackstreet 3.0 \& Webathon 2.0 --- First Prize, Pentathon 2.0 (Mar 2025).}
 
 \section{Honours \& Leadership}
-\cvitem{Academic Distinction}{Graduated in top academic decile (CGPA 9.39/10.0) in B.Tech Artificial Intelligence at SRMIST.}
-\cvitem{Mentorship \& Community}{Peer mentor in Python and ML algorithms; hackathon pod lead --- First Prize at Pentathon 2.0 (Hackstreet 3.0 \& Webathon 2.0, 2025).}
+\cvitem{Top Decile CGPA --- 9.39/10}{Ranked in the top decile with a 9.39 CGPA while completing AI core labs, electives, and research project work (SRMIST, 2022--2026).}
+\cvitem{Multi-cloud \& NPTEL Certification Streak}{Earned 11 credentials (8 certifications + 3 hackathons), 10 currently valid; Oracle GenAI Professional expired Jul 2026.}
+\cvitem{First Prize --- Pentathon 2.0 \& CINTEL Digithon}{Awarded first prize in Pentathon 2.0 (Hackstreet 3.0 \& Webathon 2.0) and delivered a working prototype at CINTEL Digithon within 24--36 hour sprints.}
+\cvitem{Open-Source Maintainer \& Docs Steward}{Packaged personal builds with quick-start guides and architecture walkthroughs; 4 featured builds and 28 public repositories.}
+\cvitem{Peer AI/ML Mentor}{Mentored 40+ fellow undergraduates through ML fundamentals, PyTorch model debugging, and reproducible research workflows (2023--2025).}
 
 \section{Languages \& Core Competencies}
 \cvitem{Languages}{English (Fluent / Professional Working Proficiency), Tamil (Native)}

@@ -250,6 +250,10 @@ export function buildResumeMd(
   const certSource = options.portfolio
     ? portfolioCertifications
     : certifications;
+  const isHackathon = (title: string) =>
+    /hackathon|hackstreet|webathon|digithon|pentathon|cintel/i.test(title);
+  const certList = certSource.filter((cert) => !isHackathon(cert.title));
+  const hackathonList = certSource.filter((cert) => isHackathon(cert.title));
   const honorSource = options.portfolio ? portfolioHonors : honors;
   const leadershipSource = options.portfolio
     ? portfolioLeadership
@@ -275,27 +279,27 @@ export function buildResumeMd(
     })
     .join("\n\n");
 
-  const certs = certSource
-    .map((cert) => {
-      const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
-      const expiryLabel = cert.expires
-        ? cert.expires.toLowerCase() === "no expiry"
-          ? "No expiry"
-          : cert.expired
-            ? `Expired ${cert.expires}`
-            : `Valid until ${cert.expires}`
-        : "";
-      const dates = [
-        cert.issued ? `Issued ${cert.issued}` : "",
-        expiryLabel,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      const dateStr = dates ? ` (${dates})` : "";
-      const href = cert.link ? ` ([credential](${abs(siteUrl, cert.link)}))` : "";
-      return `- ${cert.title}${issuer}${dateStr}${href}`;
-    })
-    .join("\n");
+  const formatCertification = (cert: (typeof certSource)[number]) => {
+    const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+    const expiryLabel = cert.expires
+      ? cert.expires.toLowerCase() === "no expiry"
+        ? "No expiry"
+        : cert.expired
+          ? `Expired ${cert.expires}`
+          : `Valid until ${cert.expires}`
+      : "";
+    const dates = [
+      cert.issued ? `Issued ${cert.issued}` : "",
+      expiryLabel,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const dateStr = dates ? ` (${dates})` : "";
+    const href = cert.link ? ` ([credential](${abs(siteUrl, cert.link)}))` : "";
+    return `- ${cert.title}${issuer}${dateStr}${href}`;
+  };
+  const certs = certList.map(formatCertification).join("\n");
+  const hackathons = hackathonList.map(formatCertification).join("\n");
 
   const honorBlock = honorSource
     .map((honor) => {
@@ -370,9 +374,12 @@ export function buildResumeMd(
         ]
       : []),
     "",
-    "## Certifications",
+    `## Certifications (${certList.length})`,
     "",
     certs,
+    ...(hackathonList.length
+      ? ["", `## Hackathons (${hackathonList.length})`, "", hackathons]
+      : []),
     "",
     "## Honors",
     "",

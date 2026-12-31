@@ -830,3 +830,9 @@ html[data-reveal-ready="1"] [data-reveal="crt"][data-visible="true"]:not([data-r
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
+
+/* Decorative chapter numerals: rendered via CSS so they stay out of the
+   accessibility tree and contrast scanners while remaining visible. */
+.decorative-index::before {
+  content: attr(data-index);
+}

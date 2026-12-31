@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
+import { ArrowSquareOut, DownloadSimple } from "@phosphor-icons/react";
+import { trackResumeDownload } from "@/lib/analytics";
 
 const ResumeClient = dynamic(() => import("./resume-client"), {
   ssr: false,
@@ -37,5 +40,58 @@ const ResumeClient = dynamic(() => import("./resume-client"), {
 });
 
 export default function ResumePageClient() {
-  return <ResumeClient />;
+  const [showViewer, setShowViewer] = useState(false);
+
+  if (showViewer) {
+    return <ResumeClient onBack={() => setShowViewer(false)} />;
+  }
+
+  return (
+    <div className="bg-background text-foreground">
+      <div className="site-container py-6 sm:py-8">
+        <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-5 overflow-hidden rounded-xl border border-border bg-secondary/60 px-6 py-14 text-center md:min-h-[520px]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            Curriculum Vitae · PDF
+          </span>
+          <p className="font-display text-4xl italic leading-none sm:text-5xl">
+            Résumé
+          </p>
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            Load the interactive PDF viewer on demand, or read the full
+            plain-text summary below. The PDF opens in a new tab if you prefer.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowViewer(true)}
+              className="btn-primary"
+            >
+              Open PDF viewer
+            </button>
+            <a
+              href="/resume.pdf"
+              download="Pragadeeswaran_K_Resume.pdf"
+              onClick={() => trackResumeDownload("resume_page_preview")}
+              className="btn-secondary"
+            >
+              <DownloadSimple className="h-3.5 w-3.5" />
+              Download PDF
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <ArrowSquareOut className="h-3.5 w-3.5" />
+              Open in new tab
+            </a>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            Interactive viewer loads only when requested
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -374,9 +374,6 @@ export default function ProjectsClient({
                 href,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                "aria-label": `Open project ${
-                  project.title ?? project.repoName ?? "repository"
-                }${project.repo ? " on GitHub" : ""}`,
                 onClick: () =>
                   trackProjectLinkClick({
                     projectName,
@@ -532,6 +529,7 @@ export default function ProjectsClient({
                         className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
+                      {href && <span className="sr-only"> (opens in new tab)</span>}
                     </span>
                   </div>
                 </div>

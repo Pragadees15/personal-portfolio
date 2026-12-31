@@ -1,3 +1,7 @@
+// Update this when portfolio content changes. Used for structured data and
+// sitemap freshness instead of render/build timestamps.
+export const SITE_LAST_MODIFIED = "2026-12-31T00:00:00.000Z";
+
 export function getSiteUrl(): string {
   const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`

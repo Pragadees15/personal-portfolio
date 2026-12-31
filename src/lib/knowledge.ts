@@ -9,7 +9,6 @@ import {
   honors,
   leadership,
 } from "@/data/resume";
-import { profile as basicProfile } from "@/data/profile";
 import type { ProjectLinkType } from "@/lib/analytics";
 
 export type Passage = {
@@ -196,7 +195,7 @@ export function buildPassages(): Passage[] {
   items.push({
     id: "location",
     title: "Location",
-    text: basicProfile.location,
+    text: resumeProfile.location,
   });
 
   return items;
