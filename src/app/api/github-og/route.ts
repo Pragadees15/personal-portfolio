@@ -10,9 +10,9 @@ const GITHUB_OG_BASE = "https://opengraph.githubassets.com";
 function isSafeSegment(s: string): boolean {
     // Conservative allowlist for GitHub owner/repo segments.
     // Rejects ".", "..", leading dots and any ".." so the upstream URL path
-    // stays unambiguous.
+    // stays unambiguous. Leading hyphens/underscores are valid in repo names.
     if (s.length < 1 || s.length > 100) return false;
-    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s)) return false;
+    if (!/^[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(s)) return false;
     if (s.includes("..")) return false;
     return true;
 }

@@ -275,6 +275,106 @@ export const projects: ProjectItem[] = [
     tags: ["AI/ML", "NLP", "GPU"],
     featured: false,
   },
+  {
+    title: "Sign Language Detection",
+    stack: ["TensorFlow", "Keras", "CNN"],
+    bullets: [
+      "Built a TensorFlow/Keras CNN for Indian Sign Language recognition with image augmentation, batch normalization, dropout, and saved-model inference.",
+    ],
+    repo: "https://github.com/Pragadees15/-Sign-Language-Detection-Using-Deep-Learning",
+    tags: ["AI/ML", "Computer Vision", "Deep Learning"],
+    featured: false,
+  },
+  {
+    title: "Image Captioning",
+    stack: ["Python", "Flask", "PyTorch", "BLIP"],
+    bullets: [
+      "Flask web app using a BLIP vision-language model in PyTorch to generate captions from uploaded images, with drag-and-drop input and GPU-accelerated inference when CUDA is available.",
+    ],
+    repo: "https://github.com/Pragadees15/image-captioning",
+    tags: ["AI/ML", "Computer Vision", "Flask"],
+    featured: false,
+  },
+  {
+    title: "Raspberry Pi Security Camera",
+    stack: ["Python", "OpenCV", "Flask", "Raspberry Pi"],
+    bullets: [
+      "Motion-activated Raspberry Pi 4 camera system with OpenCV background subtraction, automatic recording and screenshots, a live Flask dashboard, media gallery, and SMTP email alerts.",
+    ],
+    repo: "https://github.com/Pragadees15/raspberry-pi-security-camera",
+    tags: ["IoT", "Computer Vision", "Flask"],
+    featured: false,
+  },
+  {
+    title: "AdSmart Targeted Ad Display",
+    stack: ["Python", "OpenCV", "Caffe", "DNN"],
+    bullets: [
+      "Real-time OpenCV DNN pipeline that detects faces, classifies age group and gender with pre-trained Caffe models, and maps detections to targeted advertisement images from webcam or still input.",
+    ],
+    repo: "https://github.com/Pragadees15/AdSmart-Age-Gender-Based-Advertisement-Display",
+    tags: ["Computer Vision", "OpenCV", "Deep Learning"],
+    featured: false,
+  },
+  {
+    title: "Fruit Quality Detection",
+    stack: ["Python", "TensorFlow", "Keras", "Transfer Learning"],
+    bullets: [
+      "Transfer-learning image classifier built on InceptionResNetV2 over 14,700+ FruitNet images across six Indian fruits, with normalization, augmentation, and confusion-matrix evaluation.",
+    ],
+    repo: "https://github.com/Pragadees15/Fruit-quality-detection",
+    tags: ["AI/ML", "Computer Vision", "Transfer Learning"],
+    featured: false,
+  },
+  {
+    title: "Customer Churn Prediction",
+    stack: ["Python", "Scikit-learn", "Jupyter", "CHAID"],
+    bullets: [
+      "End-to-end reproducible churn pipeline comparing logistic regression with an interpretable CHAID-style decision tree, with ROC-AUC, gains/lift reporting, persisted encoders, and batch CLI prediction.",
+    ],
+    repo: "https://github.com/Pragadees15/ispa-inferential-predictive-churn",
+    tags: ["Data Science", "Machine Learning", "Scikit-learn"],
+    featured: false,
+  },
+  {
+    title: "Diabetes Health Indicators Analysis",
+    stack: ["Python", "Pandas", "SPSS", "Hypothesis Testing"],
+    bullets: [
+      "Statistical study of 253,680 diabetes health records using t-tests, one-way ANOVA, and Tukey HSD in Python, SPSS, and Excel to quantify BMI differences across sex and health groups.",
+    ],
+    repo: "https://github.com/Pragadees15/diabetes-health-indicators-analysis",
+    tags: ["Data Science", "Statistics", "Health Analytics"],
+    featured: false,
+  },
+  {
+    title: "Power BI SuperStore Analytics",
+    stack: ["Power BI", "DAX", "Python", "Scikit-learn"],
+    bullets: [
+      "Four-page Power BI analytics workspace with DAX KPIs for sales, profit, customers, and retention, paired with Python forecasting scripts and what-if scenario slicers.",
+    ],
+    repo: "https://github.com/Pragadees15/powerbi-superstore-analytics",
+    tags: ["Data Analytics", "Power BI", "Forecasting"],
+    featured: false,
+  },
+  {
+    title: "EduSimplify",
+    stack: ["Python", "Streamlit", "Gemini API"],
+    bullets: [
+      "Streamlit application that scrapes educational web pages, cleans the extracted content, and uses the Gemini API to produce plain-language summaries with raw-content inspection.",
+    ],
+    repo: "https://github.com/Pragadees15/EduSimplify",
+    tags: ["GenAI", "Streamlit", "Web Scraping"],
+    featured: false,
+  },
+  {
+    title: "Stock Price Prediction",
+    stack: ["Python", "TensorFlow", "LSTM", "HMM"],
+    bullets: [
+      "Time-series forecasting study on NIFTY 50 data comparing HMM pattern recognition with LSTM and RNN models, evaluated across APE, AAE, ARPE, and RMSE metrics.",
+    ],
+    repo: "https://github.com/Pragadees15/Stock-Price-Prediction",
+    tags: ["AI/ML", "Time Series", "TensorFlow"],
+    featured: false,
+  },
 ];
 
 export const FEATURED_PROJECT_COUNT = projects.filter((p) => p.featured).length;

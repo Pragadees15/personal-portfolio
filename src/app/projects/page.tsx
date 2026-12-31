@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/ssr";
+import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/ssr";
 
 import { ShareLinks } from "@/components/ShareLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     absolute: "Selected Work — AI/ML & Full-Stack | Pragadeeswaran K",
   },
   description:
-    "Selected AI/ML and full-stack projects by Pragadeeswaran K — computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile and edge ML.",
+    "Selected AI/ML, data science, and full-stack projects by Pragadeeswaran K — computer vision, deep learning, analytics, embedded IoT, mobile, and edge ML.",
   alternates: {
     canonical: "/projects",
     types: { "text/markdown": "/projects.md" },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Selected Work — Pragadeeswaran K",
     description:
-      "Curated AI/ML and full-stack projects by Pragadeeswaran K, with the stack and outcomes for each build.",
+      "Curated AI/ML, data science, and full-stack projects by Pragadeeswaran K, with the stack and outcomes for each build.",
     url: "/projects",
     type: "website",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Selected Work — Pragadeeswaran K",
     description:
-      "Curated AI/ML and full-stack projects by Pragadeeswaran K.",
+      "Curated AI/ML, data science, and full-stack projects by Pragadeeswaran K.",
   },
 };
 
@@ -41,9 +41,9 @@ const itemListSchema = {
   "@id": `${siteUrl}/projects#collection`,
   url: `${siteUrl}/projects`,
   name: "Selected Work — Pragadeeswaran K",
-  headline: "Selected AI/ML and full-stack projects by Pragadeeswaran K",
+  headline: "Selected AI/ML, data science, and full-stack projects by Pragadeeswaran K",
   description:
-    "Curated AI/ML and full-stack projects by Pragadeeswaran K — computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile and edge ML.",
+    "Curated AI/ML, data science, and full-stack projects by Pragadeeswaran K — computer vision, deep learning, analytics, embedded IoT, mobile, and edge ML.",
   inLanguage: "en-US",
   isPartOf: { "@id": `${siteUrl}#website` },
   breadcrumb: { "@id": `${siteUrl}/projects#breadcrumb` },
@@ -157,10 +157,29 @@ export default function ProjectsPage() {
       <h2 className="sr-only">All projects</h2>
       <ProjectsClient projects={projects} eagerAboveFold />
 
+      <div
+        data-reveal
+        className="mt-12 flex flex-wrap items-center justify-between gap-3"
+      >
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          More experiments, coursework, and prototypes live on GitHub.
+        </p>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
+        >
+          Browse all repositories
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="sr-only"> (opens in new tab)</span>
+        </a>
+      </div>
+
       <div data-reveal className="mt-20 border-t border-border pt-10">
         <ShareLinks
           title="Selected Work — Pragadeeswaran K"
-          description="Curated AI/ML and full-stack projects by Pragadeeswaran K."
+          description="Curated AI/ML, data science, and full-stack projects by Pragadeeswaran K."
         />
       </div>
     </main>

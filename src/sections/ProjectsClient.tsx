@@ -105,11 +105,11 @@ function getRemoteProjectImage(project: AnyProject): string | undefined {
       const url = new URL(candidateUrl);
       const parts = url.pathname.split("/").filter(Boolean);
       if (parts.length >= 2)
-        return `/api/github-og?owner=${parts[0]}&repo=${parts[1]}`;
+        return `/api/github-og?owner=${encodeURIComponent(parts[0])}&repo=${encodeURIComponent(parts[1])}`;
     } catch {}
   }
   if (project.repoName) {
-    return `/api/github-og?owner=Pragadees15&repo=${project.repoName}`;
+    return `/api/github-og?owner=Pragadees15&repo=${encodeURIComponent(project.repoName)}`;
   }
   return undefined;
 }
@@ -153,6 +153,66 @@ const ARCH_PIPELINES: Record<string, string[]> = {
     "NVIDIA cuDF Tokenizer",
     "cuML Classifier",
     "GPU Inference",
+  ],
+  "Sign Language Detection": [
+    "Image Input",
+    "Augmentation",
+    "TensorFlow CNN",
+    "Sign Prediction",
+  ],
+  "Image Captioning": [
+    "Image Upload",
+    "BLIP Processor",
+    "PyTorch Inference",
+    "Caption UI",
+  ],
+  "Raspberry Pi Security Camera": [
+    "Pi Camera Feed",
+    "OpenCV Motion",
+    "Record + Snapshot",
+    "Flask + Email Alert",
+  ],
+  "AdSmart Targeted Ad Display": [
+    "Webcam / Image",
+    "Face Detection",
+    "Age + Gender DNN",
+    "Targeted Ad",
+  ],
+  "Fruit Quality Detection": [
+    "FruitNet Images",
+    "InceptionResNetV2",
+    "Transfer Learning",
+    "Quality Class",
+  ],
+  "Customer Churn Prediction": [
+    "Telco Dataset",
+    "Preprocessing",
+    "LR + CHAID Tree",
+    "ROC / Lift Reports",
+  ],
+  "Diabetes Health Indicators Analysis": [
+    "253K Records",
+    "t-Test + ANOVA",
+    "Tukey HSD",
+    "BMI Insights",
+  ],
+  "Power BI SuperStore Analytics": [
+    "SuperStore CSV",
+    "Semantic Model",
+    "DAX KPIs",
+    "Forecast + What-If",
+  ],
+  EduSimplify: [
+    "URL Scraper",
+    "Content Cleaning",
+    "Gemini API",
+    "Plain-Language Summary",
+  ],
+  "Stock Price Prediction": [
+    "NIFTY 50 Data",
+    "HMM / LSTM / RNN",
+    "Forecast Comparison",
+    "Error Metrics",
   ],
 };
 
@@ -459,7 +519,9 @@ export default function ProjectsClient({
                       src={project.image}
                       alt={`GitHub repository preview for ${project.title ?? project.repoName ?? "project"} — built with ${(project.stack ?? []).slice(0, 3).join(", ") || "modern tooling"}`}
                       loading={
-                        eagerAboveFold || eagerImages ? "eager" : "lazy"
+                        (eagerAboveFold || eagerImages) && i < 2
+                          ? "eager"
+                          : "lazy"
                       }
                     />
 

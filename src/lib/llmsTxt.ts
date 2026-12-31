@@ -140,7 +140,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     ...faqLines,
     "## Pages",
     link("About", `${siteUrl}/index.md`, "Profile, research interests, skills, and contact"),
-    link("Selected Work", `${siteUrl}/projects.md`, "Featured AI/ML and full-stack projects"),
+    link("Selected Work", `${siteUrl}/projects.md`, "Selected AI/ML, data science, and full-stack projects"),
     link("Résumé", `${siteUrl}/resume.md`, "Full CV in markdown"),
     link("Full text", `${siteUrl}/llms-full.txt`, "Single-file dump of all portfolio content for pasting into an agent"),
     "",
@@ -223,7 +223,7 @@ export function buildProjectsMd(siteUrl = getSiteUrl()): string {
   return [
     `# Selected Work — ${profile.name}`,
     "",
-    `> Curated AI/ML and full-stack projects (${featuredProjects.length} featured / ${projects.length} total): computer vision, deep reinforcement learning, GPU-accelerated NLP, mobile, and edge ML.`,
+    `> Curated AI/ML, data science, and full-stack projects (${featuredProjects.length} featured / ${projects.length} total): computer vision, deep learning, analytics, embedded IoT, mobile, and edge ML.`,
     "",
     `## Featured Projects (${featuredProjects.length})`,
     "",
