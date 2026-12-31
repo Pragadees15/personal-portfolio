@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl, SITE_LAST_MODIFIED } from "@/lib/site";
+import { getSiteUrl, PORTRAIT_PATH, SITE_LAST_MODIFIED } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       // Surface the share image to Google Images / image search.
-      images: [`${siteUrl}/opengraph-image`],
+      images: [`${siteUrl}${PORTRAIT_PATH}`, `${siteUrl}/opengraph-image`],
     },
     {
       url: `${siteUrl}/projects`,
