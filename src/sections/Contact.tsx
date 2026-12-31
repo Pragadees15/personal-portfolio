@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
+import { LazyMount } from "@/components/LazyMount";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { cn } from "@/lib/utils";
@@ -520,11 +521,15 @@ export function Contact({ avatarUrl }: ContactProps) {
             </div>
 
             {turnstileSiteKey && (
-              <TurnstileWidget
-                key={turnstileResetKey}
-                siteKey={turnstileSiteKey}
-                onToken={handleTurnstileToken}
-              />
+              <LazyMount
+                fallback={<div className="mt-4 h-[65px]" aria-hidden="true" />}
+              >
+                <TurnstileWidget
+                  key={turnstileResetKey}
+                  siteKey={turnstileSiteKey}
+                  onToken={handleTurnstileToken}
+                />
+              </LazyMount>
             )}
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
