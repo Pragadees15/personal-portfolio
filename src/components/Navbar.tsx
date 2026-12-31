@@ -6,11 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { Command, List, Lightning, X } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
-import { PORTRAIT_PATH } from "@/lib/site";
+import { PORTRAIT_PATH, SITE_LAST_MODIFIED } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { cn } from "@/lib/utils";
-import { SITE_LAST_MODIFIED } from "@/lib/site";
 import { CurrentYear } from "@/components/CurrentYear";
 import { trackSocialLinkClick } from "@/lib/analytics";
 

@@ -109,6 +109,7 @@ src/
 │  ├─ layout.tsx               // Instrument Serif / Geist / JetBrains Mono, metadata, JSON-LD
 │  ├─ projects/page.tsx        // Dedicated /projects CollectionPage route
 │  ├─ resume/page.tsx          // /resume PDF viewer + crawlable SSR static HTML summary
+│  ├─ privacy/page.tsx         // Privacy notice, consent controls and data-rights information
 │  ├─ llms.txt/route.ts        // Concise LLM-readable site index (text/plain)
 │  ├─ llms-full.txt/route.ts   // Complete single-file portfolio & CV dump (text/plain)
 │  ├─ index.md/route.ts        // Markdown profile, interests, skills & education
@@ -118,6 +119,7 @@ src/
 │  ├─ robots.ts                // Native crawl policy allowing search + AI crawlers
 │  ├─ opengraph-image.tsx      // Dynamic 1200×630 share cards (+ /projects & /resume OGs)
 │  └─ api/
+│     ├─ contact/route.ts      // Formspree contact relay with validation, honeypot & rate limits
 │     ├─ github-og/route.ts    // Cached GitHub repository OG preview proxy
 │     ├─ revalidate/route.ts   // On-demand ISR revalidation endpoint (secret-protected)
 │     └─ terminal/route.ts     // Origin-gated & rate-limited Groq AI terminal endpoint
@@ -149,7 +151,7 @@ src/
 | --- | --- | --- |
 | **Framework** | Next.js 16, React 19, App Router | Static/ISR rendering, React Compiler, native metadata & route handlers |
 | **Styling** | Tailwind CSS 4, `clsx`, `tailwind-merge` | OKLCH editorial tokens in `src/app/globals.css` |
-| **Content** | `src/data/resume.ts` | Single source of truth driving HTML sections, JSON-LD, markdown routes and `resume.tex` |
+| **Content** | `src/data/resume.ts` | Single source of truth driving HTML sections, JSON-LD, markdown routes and `llms-full.txt`; `resume.tex` is the LaTeX source for `public/resume.pdf` |
 | **Motion & Visuals** | CSS transitions/keyframes, `IntersectionObserver`, custom SVG | Scroll reveals, marquees, seals, postage stamp, barcode and trophy objects — no animation library |
 | **Docs & PDF** | `react-pdf`, `pdfjs-dist`, custom OG templates | Inline résumé and credential PDF viewers with keyboard & zoom controls |
 | **AI & SEO Discovery** | `llms.txt`, `*.md` routes, JSON-LD, `sitemap.ts`, `robots.ts` | Machine-readable profile, projects, and CV for search engines and AI agents |
@@ -190,7 +192,7 @@ DMARC DNS, Search Console change of address and legal review — is documented i
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional — Google Analytics 4 Measurement ID; analytics loads only when set | `G-XXXXXXXXXX` |
 | `GITHUB_TOKEN` | Optional token for higher GitHub API rate limits | `ghp_example` |
 | `GROQ_API_KEY` | Optional API key enabling AI answers in the dev terminal | `gsk_example` |
-| `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.3-70b-versatile` |
+| `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.1-8b-instant` |
 | `TERMINAL_API_KEY` | Optional shared secret for server-to-server terminal calls | `your-terminal-secret` |
 | `FORMSPREE_FORM_ID` | Formspree form ID for contact-form delivery | `your-form-id` |
 | `OPS_ALERT_WEBHOOK_URL` | Optional Slack/Discord webhook for contact and terminal failure alerts (no PII) | `https://hooks.slack.com/…` |

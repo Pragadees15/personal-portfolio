@@ -236,7 +236,6 @@ export default function RootLayout({
         */}
         <link rel="dns-prefetch" href="https://opengraph.githubassets.com" />
         <link rel="dns-prefetch" href="https://logo.clearbit.com" />
-        <link rel="dns-prefetch" href="https://blogger.googleusercontent.com" />
         <link rel="me" href={profile.github} />
         <link rel="me" href={profile.linkedin} />
         <link rel="author" href={`${siteUrl}/#person`} />
