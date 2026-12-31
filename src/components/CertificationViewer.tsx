@@ -158,7 +158,7 @@ export function CertificationViewer({
       className="fixed inset-0 z-[100] flex flex-col bg-background outline-none animate-fade-in"
     >
       {/* Top bar */}
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <span className="section-label hidden sm:inline">Certificate</span>
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
@@ -259,7 +259,7 @@ export function CertificationViewer({
             <X className="h-4 w-4" />
           </button>
         </div>
-      </header>
+      </div>
 
       {/* Body */}
       <div className="flex min-h-0 flex-1">
@@ -407,7 +407,7 @@ export function CertificationViewer({
       </div>
 
       {/* Mobile footer */}
-      <footer className="shrink-0 border-t border-border bg-background lg:hidden">
+      <div className="shrink-0 border-t border-border bg-background lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
             <p className="truncate font-display text-base italic leading-tight">
@@ -456,7 +456,7 @@ export function CertificationViewer({
             </button>
           ))}
         </div>
-      </footer>
+      </div>
     </div>,
     document.body,
   );

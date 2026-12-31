@@ -3,7 +3,13 @@
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { getSkillIconUrl } from "@/lib/skillIcons";
 
-export function SkillItem({ skill }: { skill: string }) {
+export function SkillItem({
+  skill,
+  clickable = true,
+}: {
+  skill: string;
+  clickable?: boolean;
+}) {
   const filterProjects = () => {
     window.dispatchEvent(
       new CustomEvent<string>("projects:set-query", { detail: skill }),
@@ -16,6 +22,20 @@ export function SkillItem({ skill }: { skill: string }) {
       block: "start",
     });
   };
+
+  if (!clickable) {
+    return (
+      <span className="inline-flex items-center gap-2 py-1 text-left font-mono text-xs uppercase tracking-[0.08em] text-foreground/65">
+        <SimpleIcon
+          src={getSkillIconUrl(skill)}
+          fallback="code"
+          className="text-muted-foreground/80"
+          style={{ width: 14, height: 14 }}
+        />
+        <span>{skill}</span>
+      </span>
+    );
+  }
 
   return (
     <button

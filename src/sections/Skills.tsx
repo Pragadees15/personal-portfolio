@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { SimpleIcon } from "@/components/SimpleIcon";
 import { SkillItem } from "@/components/SkillItem";
 import { getSkillIconUrl } from "@/lib/skillIcons";
+import { projectMatchesQuery } from "@/lib/projectSearch";
 import { cn } from "@/lib/utils";
 
 function SkillIcon({ skill, size = 14 }: { skill: string; size?: number }) {
@@ -116,6 +117,13 @@ export function Skills() {
     ...skillsGrouped.cloudDevops,
     ...skillsGrouped.tools,
   ];
+  const clickableSkills = new Set(
+    layers
+      .flatMap((layer) => layer.skills)
+      .filter((skill) =>
+        projects.some((project) => projectMatchesQuery(project, skill)),
+      ),
+  );
 
   return (
     <section id="skills" className="site-container scroll-mt-24 overflow-hidden">
@@ -130,8 +138,8 @@ export function Skills() {
       >
         <p className="lg:col-span-7 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
           {totalSkills} tools across {layers.length} layers — from data
-          wrangling and model training to interfaces and deployment. Click any
-          tool to see the work it shipped in.
+          wrangling and model training to interfaces and deployment. Click a
+          linked tool to see the work it shipped in.
         </p>
 
         <dl className="lg:col-span-5 flex flex-wrap items-end gap-x-8 gap-y-4 lg:justify-end">
@@ -189,7 +197,11 @@ export function Skills() {
 
             <div className="lg:col-span-9 lg:border-l lg:border-border lg:pl-8 flex flex-wrap content-start gap-x-6 gap-y-2.5">
               {layer.skills.map((skill) => (
-                <SkillItem key={skill} skill={skill} />
+                <SkillItem
+                  key={skill}
+                  skill={skill}
+                  clickable={clickableSkills.has(skill)}
+                />
               ))}
             </div>
           </div>

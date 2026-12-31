@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Cpu,
@@ -21,6 +22,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { trackProjectLinkClick } from "@/lib/analytics";
+import { projectMatchesQuery } from "@/lib/projectSearch";
 
 type AnyProject = {
   title?: string;
@@ -158,6 +160,9 @@ export default function ProjectsClient({
   projects,
   eagerAboveFold = false,
 }: ProjectsClientProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const isProjectsPage = pathname === "/projects";
   const [query, setQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sortAsc, setSortAsc] = useState(true);
@@ -194,41 +199,19 @@ export default function ProjectsClient({
   }, [normalizedProjects]);
 
   const filtered = useMemo(() => {
-    const normalizeSearch = (text: string) =>
-      text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim();
-    const q = normalizeSearch(query);
-    const qTokens = q.split(" ").filter((token) => token && !/^\d+$/.test(token));
     const sorter = (a: AnyProject, b: AnyProject) => {
       const an = (a.repoName ?? a.title ?? "").toLowerCase();
       const bn = (b.repoName ?? b.title ?? "").toLowerCase();
       return sortAsc ? an.localeCompare(bn) : bn.localeCompare(an);
     };
-    if (!q && !selectedTags.length) return [...normalizedProjects].sort(sorter);
+    if (!query.trim() && !selectedTags.length) {
+      return [...normalizedProjects].sort(sorter);
+    }
     const selectedTagsLower = selectedTags.map((t) => t.toLowerCase());
     return normalizedProjects
       .filter((p) => {
-        const searchable = normalizeSearch(
-          [
-            p.repoName,
-            p.title,
-            p.repo,
-            p.demo,
-            p.homepage,
-            ...(p.stack ?? []),
-            ...(p.bullets ?? []),
-          ]
-            .filter(Boolean)
-            .join(" "),
-        );
         const tags = (p.stack ?? []).map((t) => t.toLowerCase());
-        const qMatch =
-          !q ||
-          searchable.includes(q) ||
-          (qTokens.length > 0 &&
-            qTokens.every((token) => searchable.includes(token)));
+        const qMatch = projectMatchesQuery(p, query);
         const tMatch =
           !selectedTagsLower.length ||
           selectedTagsLower.every((t) => tags.includes(t));
@@ -253,7 +236,16 @@ export default function ProjectsClient({
     };
     const onSetQuery = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
-      if (typeof detail === "string") setQuery(detail);
+      if (typeof detail !== "string") return;
+      setQuery(detail);
+      if (
+        window.location.pathname !== "/projects" &&
+        !normalizedProjects.some((project) =>
+          projectMatchesQuery(project, detail),
+        )
+      ) {
+        router.push(`/projects?q=${encodeURIComponent(detail)}`);
+      }
     };
     window.addEventListener("focus-projects-search", onFocus);
     window.addEventListener("projects:set-query", onSetQuery);
@@ -261,7 +253,7 @@ export default function ProjectsClient({
       window.removeEventListener("focus-projects-search", onFocus);
       window.removeEventListener("projects:set-query", onSetQuery);
     };
-  }, []);
+  }, [normalizedProjects, router]);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("q");
@@ -568,7 +560,7 @@ export default function ProjectsClient({
             >
               Reset Filters
             </button>
-            {query.trim() && (
+            {query.trim() && !isProjectsPage && (
               <Link
                 href={`/projects?q=${encodeURIComponent(query.trim())}`}
                 className="link-underline text-sm font-mono uppercase tracking-[0.12em]"

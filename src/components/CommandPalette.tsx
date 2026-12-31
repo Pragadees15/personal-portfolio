@@ -431,20 +431,18 @@ export function CommandPalette() {
             aria-label="Commands"
           >
             {filtered.map((a, i) => (
-              <li
-                key={a.id}
-                id={`cp-opt-${a.id}`}
-                role="option"
-                aria-selected={i === index}
-              >
+              <li key={a.id} role="presentation">
                 <button
                   ref={(el) => {
                     itemRefs.current[i] = el;
                   }}
+                  id={`cp-opt-${a.id}`}
+                  role="option"
+                  aria-selected={i === index}
                   tabIndex={-1}
                   onClick={a.onRun}
                   className={
-                    "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-foreground transition-colors duration-100 outline-none touch-manipulation border border-transparent " +
+                    "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-foreground transition-colors duration-100 outline-none touch-manipulation border border-transparent " +
                     (i === index
                       ? "bg-secondary border-border"
                       : "hover:bg-secondary/60")
