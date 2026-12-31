@@ -79,6 +79,10 @@ export function Hero({ avatarUrl }: HeroProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [tnTime, setTnTime] = useState("");
   const [ediTime, setEdiTime] = useState("");
+  const [calendar, setCalendar] = useState(() => {
+    const now = new Date();
+    return { year: now.getFullYear(), season: getSeason(now.getMonth()) };
+  });
 
   useEffect(() => {
     const onResize = () => setIsMobile(isMobileDevice());
@@ -102,6 +106,13 @@ export function Hero({ avatarUrl }: HeroProps) {
           hour12: true,
         }).format(now),
       );
+      const year = now.getFullYear();
+      const season = getSeason(now.getMonth());
+      setCalendar((prev) =>
+        prev.year === year && prev.season === season
+          ? prev
+          : { year, season },
+      );
     };
 
     const raf = requestAnimationFrame(() => {
@@ -121,9 +132,7 @@ export function Hero({ avatarUrl }: HeroProps) {
   }, []);
 
   const [first, ...rest] = profile.name.split(" ");
-  const now = new Date();
-  const year = now.getFullYear();
-  const season = getSeason(now.getMonth());
+  const { year, season } = calendar;
 
   return (
     <section

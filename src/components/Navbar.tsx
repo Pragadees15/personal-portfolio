@@ -10,6 +10,8 @@ import { PORTRAIT_PATH } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { cn } from "@/lib/utils";
+import { SITE_LAST_MODIFIED } from "@/lib/site";
+import { CurrentYear } from "@/components/CurrentYear";
 import { trackSocialLinkClick } from "@/lib/analytics";
 
 type Item = { id: string; label: string; index: string };
@@ -321,7 +323,12 @@ export function Navbar() {
             </div>
             <div className="flex items-center gap-2">
               <span className="status-dot" />
-              <span suppressHydrationWarning>Available · {new Date().getFullYear()}</span>
+              <span>
+                Available ·{" "}
+                <CurrentYear
+                  fallback={new Date(SITE_LAST_MODIFIED).getFullYear()}
+                />
+              </span>
             </div>
           </div>
         </div>
