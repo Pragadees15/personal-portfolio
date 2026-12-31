@@ -8,7 +8,31 @@ type CurrentYearProps = {
   className?: string;
 };
 
-const subscribe = () => () => {};
+function msUntilNextLocalMidnight() {
+  const now = new Date();
+  const next = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
+  );
+  return Math.max(1_000, next.getTime() - now.getTime());
+}
+
+const subscribe = (listener: () => void) => {
+  let timer: number | undefined;
+
+  const schedule = () => {
+    timer = window.setTimeout(() => {
+      listener();
+      schedule();
+    }, msUntilNextLocalMidnight());
+  };
+
+  schedule();
+  return () => {
+    if (timer !== undefined) window.clearTimeout(timer);
+  };
+};
 
 export function CurrentYear({
   fallback,
