@@ -170,6 +170,7 @@ export function buildIndexMd(siteUrl = getSiteUrl()): string {
     `- Phone: ${profile.phones.map((p) => `${p.label} ${p.number}`).join(" | ")}`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
+    `- Portrait: ${siteUrl}${PORTRAIT_PATH}`,
     "",
     "## Research interests",
     "",
