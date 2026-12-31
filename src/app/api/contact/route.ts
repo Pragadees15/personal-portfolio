@@ -91,10 +91,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // The access key is server-only so it never ships in the browser bundle.
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!accessKey) {
-    console.error("[contact] WEB3FORMS_ACCESS_KEY is not configured");
+  const rawFormId = process.env.FORMSPREE_FORM_ID?.trim();
+  const formId = rawFormId
+    ?.replace(/^https?:\/\/formspree\.io\/f\//i, "")
+    .replace(/\/+$/, "");
+  if (!formId || !/^[A-Za-z0-9]+$/.test(formId)) {
+    console.error("[contact] FORMSPREE_FORM_ID is not configured");
     void notifyOps("contact_not_configured");
     return json(
       {
@@ -106,20 +108,18 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
-        access_key: accessKey,
         name,
         email,
         message,
-        subject: `Portfolio contact from ${name}`,
-        from_name: "Portfolio contact",
-        replyto: email,
+        _subject: `Portfolio contact from ${name}`,
+        _replyto: email,
       }),
       signal:
         typeof AbortSignal !== "undefined" && "timeout" in AbortSignal
@@ -128,12 +128,12 @@ export async function POST(req: NextRequest) {
     });
 
     const data = (await res.json().catch(() => null)) as
-      | { success?: boolean; message?: string }
+      | { ok?: boolean; error?: string }
       | null;
 
-    if (!res.ok || data?.success !== true) {
-      console.error("[contact] Web3Forms error", res.status);
-      void notifyOps("contact_web3forms_error", { status: res.status });
+    if (!res.ok || data?.ok !== true) {
+      console.error("[contact] Formspree error", res.status);
+      void notifyOps("contact_formspree_error", { status: res.status });
       return json(
         { success: false, message: "Something went wrong. Please try again." },
         502,
@@ -143,8 +143,8 @@ export async function POST(req: NextRequest) {
     return json({ success: true }, 200);
   } catch (err) {
     const reason = err instanceof Error ? err.message : "unknown";
-    console.error("[contact] Web3Forms request failed", reason);
-    void notifyOps("contact_web3forms_failed", { reason });
+    console.error("[contact] Formspree request failed", reason);
+    void notifyOps("contact_formspree_failed", { reason });
     return json(
       {
         success: false,

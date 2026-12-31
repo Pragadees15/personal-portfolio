@@ -137,7 +137,7 @@ src/
                        └──▶ Markdown endpoints (src/lib/llmsTxt.ts → /llms.txt, /*.md)
 
 [GitHub API] ──▶ src/lib/github.ts ──▶ src/sections/Projects.tsx ──▶ /api/github-og
-[Contact Form] ──▶ Web3Forms API ──▶ Inbox
+[Contact Form] ──▶ Formspree API ──▶ Inbox
 [Terminal Prompt] ──▶ /api/terminal (rate-limited) ──▶ Groq API
 ```
 
@@ -177,7 +177,7 @@ Local → Lint-clean → Type-check → Production build → Deploy
 ```
 
 External setup that lives outside the repo — Vercel env vars, Turnstile,
-Web3Forms, DMARC DNS, Search Console change of address and legal review — is
+Formspree, DMARC DNS, Search Console change of address and legal review — is
 documented in [`docs/operations.md`](docs/operations.md).
 
 ---
@@ -192,7 +192,7 @@ documented in [`docs/operations.md`](docs/operations.md).
 | `GROQ_API_KEY` | Optional API key enabling AI answers in the dev terminal | `gsk_example` |
 | `GROQ_MODEL` | Optional override for the terminal's Groq model | `llama-3.3-70b-versatile` |
 | `TERMINAL_API_KEY` | Optional shared secret for server-to-server terminal calls | `your-terminal-secret` |
-| `WEB3FORMS_ACCESS_KEY` | Server-only Web3Forms access key for contact-form delivery | `your-web3forms-key` |
+| `FORMSPREE_FORM_ID` | Formspree form ID for contact-form delivery | `your-form-id` |
 | `TURNSTILE_SECRET_KEY` / `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile server secret and public site key; enables token verification on the contact form and AI terminal | `0x…` / `0x…` |
 | `OPS_ALERT_WEBHOOK_URL` | Optional Slack/Discord webhook for contact and terminal failure alerts (no PII) | `https://hooks.slack.com/…` |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended Upstash Redis for distributed rate limiting; also accepts Vercel Marketplace `KV_REST_API_URL` / `KV_REST_API_TOKEN`; falls back to per-instance memory | `https://…` / `…` |
@@ -208,7 +208,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 GITHUB_TOKEN=ghp_example
 GROQ_API_KEY=gsk_example
-WEB3FORMS_ACCESS_KEY=your-web3forms-key
+FORMSPREE_FORM_ID=your-form-id
 TURNSTILE_SECRET_KEY=
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 OPS_ALERT_WEBHOOK_URL=

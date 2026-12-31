@@ -11,7 +11,7 @@ and Preview as appropriate), then redeploy:
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin, e.g. `https://pragadeeswaran.com`. |
-| `WEB3FORMS_ACCESS_KEY` | Required for contact form | Web3Forms access key; get one at https://web3forms.com using the destination inbox. |
+| `FORMSPREE_FORM_ID` | Required for contact form | Formspree form ID; create a form at https://formspree.io and copy the ID from `https://formspree.io/f/<id>`. |
 | `TURNSTILE_SECRET_KEY` | Strongly recommended | Cloudflare Turnstile server secret; enables server-side token verification. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Strongly recommended | Cloudflare Turnstile public site key; renders the widget in the contact form and AI terminal. |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Strongly recommended | Shared rate limiting across serverless instances. Also accepts the Vercel Marketplace names `KV_REST_API_URL` / `KV_REST_API_TOKEN`. Without it, limits fall back to per-instance memory. |
@@ -44,21 +44,23 @@ after adding the variables.
 The Content-Security-Policy in `next.config.ts` already allows
 `https://challenges.cloudflare.com` for scripts, frames and connections.
 
-## 3. Web3Forms and the contact-form test
+## 3. Formspree and the contact-form test
 
-1. Go to https://web3forms.com, enter the destination inbox, and copy the
-   access key emailed to you. Set it as `WEB3FORMS_ACCESS_KEY` in Vercel
+1. Create a form at https://formspree.io using the destination inbox, verify
+   the email address, and copy the form ID from its endpoint
+   `https://formspree.io/f/<id>`. Set it as `FORMSPREE_FORM_ID` in Vercel
    (Production, Preview and Development), then redeploy.
-2. The contact API posts to `https://api.web3forms.com/submit` with
-   `access_key`, `subject`, `from_name` and `replyto`. FormSubmit was removed
-   because its domain went offline in December 2026.
+2. The contact API posts to `https://formspree.io/f/<id>` with `name`,
+   `email`, `message`, `_subject` and `_replyto`. FormSubmit was removed
+   because its domain went offline in December 2026; Web3Forms was rejected
+   because its API returns a Cloudflare challenge to server-side requests.
 3. From the live site, send one test message using an address you control and
    confirm:
    - the message arrives in the destination inbox (check spam too),
    - replying goes to the sender's address.
 4. If nothing arrives, check Vercel function logs for `[contact]` errors and
    the `OPS_ALERT_WEBHOOK_URL` channel. The API only returns success after
-   Web3Forms accepts the request; it cannot prove inbox placement.
+   Formspree accepts the request; it cannot prove inbox placement.
 
 ## 4. DNS and email authentication
 
@@ -105,7 +107,7 @@ especially:
 
 - [ ] `npm run check` and `npm run test:e2e` pass in GitHub Actions.
 - [ ] Live `/privacy` shows the new sections and the contact form links to it.
-- [ ] Contact form shows the Turnstile widget and sends successfully through Web3Forms.
+- [ ] Contact form shows the Turnstile widget and sends successfully through Formspree.
 - [ ] Terminal shows the Turnstile widget before an AI answer and responds after verification.
 - [ ] `curl -I https://pragadeeswaran.com/` shows the expanded CSP.
 - [ ] Lighthouse mobile/homepage and accessibility checks are re-run after deploy.
