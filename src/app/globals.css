@@ -669,11 +669,6 @@ html[data-reveal-ready="1"] [data-reveal="crt"][data-visible="true"]:not([data-r
   to { opacity: 1; clip-path: inset(-0.25em -0.25em -0.25em -0.25em); transform: translate3d(0, 0, 0); }
 }
 
-@keyframes wipe-in {
-  from { opacity: 1; clip-path: inset(0 100% 0 0); transform: scale(1.03); }
-  to { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
-}
-
 @keyframes rule-x {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -719,10 +714,6 @@ html[data-reveal-ready="1"] [data-reveal="crt"][data-visible="true"]:not([data-r
 
 .animate-mask-up {
   animation: mask-up 0.85s var(--ease-out) both;
-}
-
-.animate-wipe-in {
-  animation: wipe-in 0.9s var(--ease-out) both;
 }
 
 .animate-rule-x {

@@ -340,10 +340,7 @@ export function Hero({ avatarUrl }: HeroProps) {
           </div>
 
           {/* Portrait */}
-          <div
-            className="lg:col-span-4 animate-wipe-in"
-            style={{ animationDelay: "220ms" }}
-          >
+          <div className="lg:col-span-4">
             <figure className="w-full max-w-sm lg:ml-auto">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-secondary">
                 <Image
