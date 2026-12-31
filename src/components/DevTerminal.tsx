@@ -100,7 +100,13 @@ function Prompt({ className = "" }: { className?: string }) {
   );
 }
 
-export default function DevTerminal() {
+export default function DevTerminal({
+  pendingCommand = null,
+  onPendingCommandHandled,
+}: {
+  pendingCommand?: string | null;
+  onPendingCommandHandled?: () => void;
+} = {}) {
   const [history, setHistory] = useState<Entry[]>([]);
   const [input, setInput] = useState("");
   const [isMaximized, setIsMaximized] = useState(false);
@@ -138,6 +144,7 @@ export default function DevTerminal() {
     const onRun = (e: Event) => {
       const cmd = (e as CustomEvent<string>).detail;
       if (typeof cmd === "string" && cmd.trim()) {
+        e.preventDefault();
         void handleCommandRef.current(cmd);
         inputRef.current?.focus({ preventScroll: true });
       }
@@ -347,6 +354,12 @@ export default function DevTerminal() {
   useEffect(() => {
     handleCommandRef.current = handleCommand;
   });
+
+  useEffect(() => {
+    if (!pendingCommand) return;
+    void handleCommandRef.current(pendingCommand);
+    onPendingCommandHandled?.();
+  }, [pendingCommand, onPendingCommandHandled]);
 
   const submitCommand = (e: React.FormEvent) => {
     e.preventDefault();

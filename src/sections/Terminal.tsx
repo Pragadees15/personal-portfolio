@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { LazyMount } from "@/components/LazyMount";
@@ -22,15 +23,22 @@ const COMMANDS = [
   { cmd: "clear", desc: "Clear screen" },
 ];
 
-function runInTerminal(cmd: string) {
-  window.dispatchEvent(new CustomEvent("terminal:run", { detail: cmd }));
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document
-    .getElementById("terminal")
-    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
-}
-
 export function Terminal() {
+  const [pendingCommand, setPendingCommand] = useState<string | null>(null);
+
+  const runInTerminal = (cmd: string) => {
+    const event = new CustomEvent("terminal:run", {
+      detail: cmd,
+      cancelable: true,
+    });
+    const unhandled = window.dispatchEvent(event);
+    if (unhandled) setPendingCommand(cmd);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById("terminal")
+      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  };
+
   return (
     <section id="terminal" className="site-container scroll-mt-24">
       <SectionHeading number="—" subtitle="Console — A nostalgic detour">
@@ -108,7 +116,10 @@ export function Terminal() {
           className="order-1 lg:order-2 lg:col-span-8"
         >
           <LazyMount fallback={<TerminalSkeleton />}>
-            <DevTerminal />
+            <DevTerminal
+              pendingCommand={pendingCommand}
+              onPendingCommandHandled={() => setPendingCommand(null)}
+            />
           </LazyMount>
         </div>
       </div>

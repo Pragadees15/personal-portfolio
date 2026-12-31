@@ -151,7 +151,6 @@ export function CommandPalette() {
           const root = document.documentElement;
           const isOn = root.dataset.rm === "1";
           root.dataset.rm = isOn ? "0" : "1";
-          window.dispatchEvent(new Event("motion-preview:toggle"));
         },
       },
       {
