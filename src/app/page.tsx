@@ -18,10 +18,14 @@ import SocialProof from "@/sections/SocialProof";
 import { Faq } from "@/sections/Faq";
 import { getFaqSchema, getProfilePageSchema } from "@/lib/seo";
 import { getSiteUrl, PORTRAIT_PATH } from "@/lib/site";
+import { getSeason } from "@/lib/calendar";
 
 export default function Home() {
   const avatarUrl = PORTRAIT_PATH;
   const siteUrl = getSiteUrl();
+  const now = new Date();
+  const fallbackYear = now.getFullYear();
+  const fallbackSeason = getSeason(now.getMonth());
 
   return (
     <div className="font-sans">
@@ -42,7 +46,11 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="relative focus:outline-none">
-        <Hero avatarUrl={avatarUrl} />
+        <Hero
+          avatarUrl={avatarUrl}
+          fallbackYear={fallbackYear}
+          fallbackSeason={fallbackSeason}
+        />
         <SocialProof />
         <Terminal />
         <About avatarUrl={avatarUrl} />

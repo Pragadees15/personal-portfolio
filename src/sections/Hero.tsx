@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { profile } from "@/data/resume";
+import { getCalendarSnapshot } from "@/lib/calendar";
 import Modal from "@/components/Modal";
 import { isMobileDevice } from "@/lib/utils";
 import { trackProjectLinkClick } from "@/lib/analytics";
@@ -25,6 +26,8 @@ const ResumeViewer = dynamic(
 
 type HeroProps = {
   avatarUrl: string;
+  fallbackYear: number;
+  fallbackSeason: string;
 };
 
 const ROLES = [
@@ -67,22 +70,25 @@ const COVER_LINES = [
   },
 ];
 
-function getSeason(month: number) {
-  if (month >= 2 && month <= 4) return "Spring";
-  if (month >= 5 && month <= 7) return "Summer";
-  if (month >= 8 && month <= 10) return "Autumn";
-  return "Winter";
+function subscribeToCalendar(onChange: () => void) {
+  const id = window.setInterval(onChange, 10_000);
+  return () => window.clearInterval(id);
 }
 
-export function Hero({ avatarUrl }: HeroProps) {
+export function Hero({ avatarUrl, fallbackYear, fallbackSeason }: HeroProps) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [tnTime, setTnTime] = useState("");
   const [ediTime, setEdiTime] = useState("");
-  const [calendar, setCalendar] = useState(() => {
-    const now = new Date();
-    return { year: now.getFullYear(), season: getSeason(now.getMonth()) };
-  });
+  const fallbackCalendar = useMemo(
+    () => ({ year: fallbackYear, season: fallbackSeason }),
+    [fallbackYear, fallbackSeason],
+  );
+  const { year, season } = useSyncExternalStore(
+    subscribeToCalendar,
+    getCalendarSnapshot,
+    () => fallbackCalendar,
+  );
 
   useEffect(() => {
     const onResize = () => setIsMobile(isMobileDevice());
@@ -106,13 +112,6 @@ export function Hero({ avatarUrl }: HeroProps) {
           hour12: true,
         }).format(now),
       );
-      const year = now.getFullYear();
-      const season = getSeason(now.getMonth());
-      setCalendar((prev) =>
-        prev.year === year && prev.season === season
-          ? prev
-          : { year, season },
-      );
     };
 
     const raf = requestAnimationFrame(() => {
@@ -132,7 +131,6 @@ export function Hero({ avatarUrl }: HeroProps) {
   }, []);
 
   const [first, ...rest] = profile.name.split(" ");
-  const { year, season } = calendar;
 
   return (
     <section

@@ -130,7 +130,7 @@ export async function renderSocialImage(opts: SocialImageOptions = {}) {
             </span>
             <span>{sectionLabel}</span>
             <span style={{ opacity: 0.4 }}>—</span>
-            <span>2026</span>
+            <span>{new Date().getFullYear()}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <span>Pragadees15</span>
