@@ -171,131 +171,250 @@ export function About({ avatarUrl }: AboutProps) {
         </div>
       </div>
 
-      {/* Between two cities */}
-      <div data-reveal className="mt-14 border-y border-border py-8">
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="section-label">Between two cities</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-            ~8,300 km arc
-          </span>
-        </div>
-        <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_auto_1fr] sm:gap-8">
-          <div>
-            <p className="font-display text-2xl italic leading-tight sm:text-3xl">
-              Tiruvannamalai
-            </p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              Tamil Nadu, IN
-            </p>
-            <p className="mt-1 font-mono text-[10px] text-muted-foreground tabular-nums">
-              12.22°N, 79.07°E · IST
-            </p>
-          </div>
-
-          <div className="relative flex items-center justify-center">
-            <svg
-              className="h-12 w-44 text-foreground/50 sm:w-56"
-              viewBox="0 0 224 48"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M 8 38 Q 112 2 216 38"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray="3 4"
-              />
-              <circle cx="8" cy="38" r="3" className="fill-foreground" />
-              <circle
-                cx="216"
-                cy="38"
-                r="3"
-                className="fill-[var(--pastel-green-fg)]"
-              />
-              <circle
-                cx="216"
-                cy="38"
-                r="7"
-                strokeWidth="1"
-                className="stroke-[var(--pastel-green-fg)] fill-none opacity-50"
-              />
-            </svg>
-            <AirplaneTilt
-              weight="bold"
-              aria-hidden
-              className="absolute left-1/2 top-[38%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rotate-45 text-foreground/60"
-            />
-          </div>
-
-          <div className="sm:text-right">
-            <p className="font-display text-2xl italic leading-tight sm:text-3xl">
-              Edinburgh
-            </p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              United Kingdom
-            </p>
-            <p className="mt-1 font-mono text-[10px] text-muted-foreground tabular-nums">
-              55.95°N, 3.19°W · GMT/BST
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Connect */}
+      {/* Between two cities + reply card */}
       <div
         data-reveal
-        className="mt-14 grid grid-cols-1 items-center gap-x-10 gap-y-8 lg:grid-cols-12"
+        className="relative mt-14 overflow-hidden rounded-xl border border-border bg-card"
       >
-        <div className="lg:col-span-7">
-          <span className="section-label">Connect</span>
-          <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl">
-            Want to <em className="italic">build</em> something?
-          </p>
-          <p className="mt-3 max-w-md text-muted-foreground">
-            I&apos;m open to AI/ML projects, research collaborations and
-            full-stack engineering — say hi.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-5">
-            <TrackedSocialLink
-              href={profile.github}
-              network="github"
-              location="about_connect"
-              target="_blank"
-              rel="noopener noreferrer me"
-              aria-label={`Visit ${profile.name}'s GitHub profile`}
-              className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
-            >
-              <GithubLogo weight="bold" className="h-4 w-4" />
-              GitHub — open source
-            </TrackedSocialLink>
-            <TrackedSocialLink
-              href={profile.linkedin}
-              network="linkedin"
-              location="about_connect"
-              target="_blank"
-              rel="noopener noreferrer me"
-              aria-label={`Visit ${profile.name}'s LinkedIn profile`}
-              className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
-            >
-              <LinkedinLogo weight="bold" className="h-4 w-4" />
-              LinkedIn — work history
-            </TrackedSocialLink>
+        {/* Dispatch header */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border px-5 py-3 sm:px-7">
+          <span className="section-label">Between two cities</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+            Intercontinental dispatch · ~8,300 km
+          </span>
+        </div>
+
+        {/* Route spread */}
+        <div className="relative px-5 py-7 sm:px-7 sm:py-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+              maskImage:
+                "radial-gradient(ellipse at center, black 20%, transparent 78%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse at center, black 20%, transparent 78%)",
+            }}
+          />
+
+          <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(170px,280px)_minmax(0,1fr)] sm:items-center sm:gap-5">
+            {/* Origin */}
+            <div className="min-w-0">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                01 / Origin
+              </span>
+              <p className="mt-2 font-display text-3xl italic leading-[0.95] sm:text-[2.25rem]">
+                Tiruvannamalai
+              </p>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                Tamil Nadu, India · IST
+              </p>
+              <p className="mt-1 font-mono text-[10px] tabular-nums text-muted-foreground">
+                12.22°N, 79.07°E
+              </p>
+              <p className="mt-3 flex items-start gap-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-foreground/75">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 h-1 w-1 shrink-0 rounded-full bg-foreground/50"
+                />
+                <span>B.Tech AI · SRMIST · 2022—26</span>
+              </p>
+            </div>
+
+            {/* Route */}
+            <div className="relative flex items-center justify-center py-1">
+              <svg
+                viewBox="0 0 320 110"
+                fill="none"
+                aria-hidden="true"
+                className="h-auto w-full max-w-[320px] text-foreground/45"
+              >
+                <line
+                  x1="14"
+                  y1="94"
+                  x2="306"
+                  y2="94"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  opacity="0.5"
+                />
+                {[14, 50, 86, 122, 158, 194, 230, 266, 302].map((x) => (
+                  <line
+                    key={x}
+                    x1={x}
+                    y1="90"
+                    x2={x}
+                    y2="98"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    opacity="0.5"
+                  />
+                ))}
+                <path
+                  d="M 14 78 Q 160 4 306 78"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeDasharray="2 5"
+                  strokeLinecap="round"
+                />
+                <circle cx="14" cy="78" r="3" className="fill-foreground" />
+                <circle
+                  cx="14"
+                  cy="78"
+                  r="7"
+                  className="fill-none stroke-foreground/25"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="306"
+                  cy="78"
+                  r="3"
+                  className="fill-[var(--pastel-green-fg)]"
+                />
+                <circle
+                  cx="306"
+                  cy="78"
+                  r="7"
+                  className="fill-none stroke-[var(--pastel-green-fg)] opacity-50"
+                  strokeWidth="1"
+                />
+                <circle cx="110" cy="45" r="1.75" className="fill-foreground/60" />
+                <line
+                  x1="110"
+                  y1="45"
+                  x2="110"
+                  y2="90"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="1 4"
+                  opacity="0.4"
+                />
+                <circle cx="207" cy="45" r="1.75" className="fill-foreground/60" />
+                <line
+                  x1="207"
+                  y1="45"
+                  x2="207"
+                  y2="90"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="1 4"
+                  opacity="0.4"
+                />
+              </svg>
+              <div className="absolute left-1/2 top-[37%] flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background shadow-sm">
+                <AirplaneTilt
+                  weight="bold"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 rotate-45 text-foreground"
+                />
+              </div>
+            </div>
+
+            {/* Arrival */}
+            <div className="min-w-0 sm:text-right">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                02 / Arrival
+              </span>
+              <p className="mt-2 font-display text-3xl italic leading-[0.95] sm:text-[2.25rem]">
+                Edinburgh
+              </p>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                United Kingdom · GMT/BST
+              </p>
+              <p className="mt-1 font-mono text-[10px] tabular-nums text-muted-foreground">
+                55.95°N, 3.19°W
+              </p>
+              <p className="mt-3 flex items-start gap-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-foreground/75 sm:justify-end">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[var(--pastel-green-fg)]"
+                />
+                <span>MSc Applied Data Science · Heriot-Watt · 2026—27</span>
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:flex-col lg:items-end">
-          <a
-            href="/pragadeeswaran.vcf"
-            download="pragadeeswaran.vcf"
-            className="btn-primary"
-          >
-            <DownloadSimple weight="bold" className="h-3.5 w-3.5" />
-            Save Contact
-          </a>
-          <a href="#contact" className="btn-secondary">
-            Send a message
-            <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
-          </a>
+        {/* Perforation */}
+        <div aria-hidden="true" className="relative">
+          <div className="border-t border-dashed border-border" />
+          <span className="absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-border bg-background" />
+          <span className="absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full border border-border bg-background" />
+        </div>
+
+        {/* Connect / reply card */}
+        <div className="grid grid-cols-1 items-center gap-x-10 gap-y-8 px-5 py-7 sm:px-7 sm:py-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="section-label">Connect</span>
+            <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl">
+              Want to <em className="italic">build</em> something?
+            </p>
+            <p className="mt-3 max-w-md text-muted-foreground">
+              I&apos;m open to AI/ML projects, research collaborations and
+              full-stack engineering. Send a dispatch across the arc — or just
+              say hi.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <TrackedSocialLink
+                href={profile.github}
+                network="github"
+                location="about_connect"
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label={`Visit ${profile.name}'s GitHub profile`}
+                className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
+              >
+                <GithubLogo weight="bold" className="h-4 w-4" />
+                GitHub — open source
+              </TrackedSocialLink>
+              <TrackedSocialLink
+                href={profile.linkedin}
+                network="linkedin"
+                location="about_connect"
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label={`Visit ${profile.name}'s LinkedIn profile`}
+                className="link-underline inline-flex min-h-6 items-center gap-2 py-1 text-sm"
+              >
+                <LinkedinLogo weight="bold" className="h-4 w-4" />
+                LinkedIn — work history
+              </TrackedSocialLink>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-lg border border-dashed border-border-strong bg-background/70 p-4 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border pb-3">
+                <span className="section-label">Reply card</span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                  No postage needed
+                </span>
+              </div>
+              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.1em]">
+                <dt className="text-muted-foreground">To</dt>
+                <dd className="text-foreground/85">Pragadeeswaran K</dd>
+                <dt className="text-muted-foreground">Subject</dt>
+                <dd className="text-foreground/85">Let&apos;s build something</dd>
+              </dl>
+              <div className="mt-4 flex flex-col gap-2.5">
+                <a
+                  href="/pragadeeswaran.vcf"
+                  download="pragadeeswaran.vcf"
+                  className="btn-primary w-full"
+                >
+                  <DownloadSimple weight="bold" className="h-3.5 w-3.5" />
+                  Save Contact
+                </a>
+                <a href="#contact" className="btn-secondary w-full">
+                  Send a message
+                  <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
