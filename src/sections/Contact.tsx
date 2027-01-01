@@ -324,7 +324,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               <dd className="min-w-0 text-right">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="link-underline break-all text-sm text-foreground/90 transition-colors hover:text-foreground"
+                  className="tap-link link-underline break-all text-sm text-foreground/90 transition-colors hover:text-foreground"
                 >
                   {profile.email}
                 </a>
@@ -341,7 +341,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                 <dd className="min-w-0 text-right">
                   <a
                     href={phone.href}
-                    className="link-underline text-sm tabular-nums text-foreground/90 transition-colors hover:text-foreground"
+                    className="tap-link link-underline text-sm tabular-nums text-foreground/90 transition-colors hover:text-foreground"
                   >
                     {phone.number}
                   </a>
@@ -362,7 +362,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                   location: "contact_section",
                 })
               }
-              className="link-underline inline-flex items-center gap-2 text-sm"
+              className="link-underline inline-flex min-h-6 items-center gap-2 text-sm"
               aria-label={`Open ${profile.name}'s GitHub profile in a new tab`}
             >
               <GithubLogo className="h-4 w-4" />
@@ -379,7 +379,7 @@ export function Contact({ avatarUrl }: ContactProps) {
                   location: "contact_section",
                 })
               }
-              className="link-underline inline-flex items-center gap-2 text-sm"
+              className="link-underline inline-flex min-h-6 items-center gap-2 text-sm"
               aria-label={`Open ${profile.name}'s LinkedIn profile in a new tab`}
             >
               <LinkedinLogo className="h-4 w-4" />
@@ -410,6 +410,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
+              aria-label="Leave this field empty"
             />
 
             <p className="font-display text-2xl italic leading-tight sm:text-3xl">
@@ -555,7 +556,7 @@ export function Contact({ avatarUrl }: ContactProps) {
 
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               By sending a message you agree to the{" "}
-              <Link href="/privacy" className="link-underline text-foreground">
+              <Link href="/privacy" className="tap-link link-underline text-foreground">
                 privacy note
               </Link>
               . Please don&apos;t include sensitive information.
@@ -565,7 +566,7 @@ export function Contact({ avatarUrl }: ContactProps) {
               If the form fails, email{" "}
               <a
                 href={`mailto:${profile.email}`}
-                className="link-underline text-foreground"
+                className="tap-link link-underline text-foreground"
               >
                 {profile.email}
               </a>{" "}

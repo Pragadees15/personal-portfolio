@@ -149,13 +149,16 @@ export function Navbar() {
           <span className="relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-border">
             <Image
               src={avatarUrl}
-              alt=""
+              alt={`${profile.name} — ${profile.role}`}
               width={32}
               height={32}
               className="h-full w-full object-cover"
             />
           </span>
-          <span className="hidden sm:flex flex-col leading-tight">
+          <span
+            aria-hidden="true"
+            className="hidden sm:flex flex-col leading-tight"
+          >
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Pragadeeswaran K
             </span>

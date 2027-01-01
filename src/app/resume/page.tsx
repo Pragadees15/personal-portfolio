@@ -159,7 +159,7 @@ export default function ResumePage() {
               href={profile.github}
               network="github"
               location="resume_summary"
-              className="underline"
+              className="tap-link underline"
             >
               GitHub
             </TrackedSocialLink>{" "}
@@ -168,7 +168,7 @@ export default function ResumePage() {
               href={profile.linkedin}
               network="linkedin"
               location="resume_summary"
-              className="underline"
+              className="tap-link underline"
             >
               LinkedIn
             </TrackedSocialLink>{" "}
@@ -177,7 +177,7 @@ export default function ResumePage() {
               href="/resume.pdf"
               download="Pragadeeswaran_K_Resume.pdf"
               location="resume_summary"
-              className="underline"
+              className="tap-link underline"
             >
               Download PDF
             </TrackedResumeDownloadLink>

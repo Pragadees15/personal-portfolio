@@ -231,10 +231,10 @@ export function Faq() {
       >
         <p className="font-display text-xl italic">Still curious?</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <Link href="#terminal" className="link-underline text-foreground">
+          <Link href="#terminal" className="link-underline inline-flex min-h-6 items-center text-foreground">
             Ask the terminal
           </Link>
-          <Link href="#contact" className="link-underline text-foreground">
+          <Link href="#contact" className="link-underline inline-flex min-h-6 items-center text-foreground">
             Ask a question
           </Link>
         </div>

@@ -55,7 +55,7 @@ export function AnalyticsConsent({ gaId }: { gaId?: string }) {
         <aside
           role="region"
           aria-label="Analytics consent"
-          className="fixed bottom-4 left-4 right-4 z-[70] max-w-sm rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] sm:right-auto"
+          className="fixed bottom-20 left-4 right-4 z-[70] max-w-sm rounded-xl border border-border bg-card p-4 text-card-foreground shadow-[0_16px_48px_-12px_rgba(0,0,0,0.18)] sm:bottom-4 sm:right-auto"
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             Privacy
@@ -80,7 +80,7 @@ export function AnalyticsConsent({ gaId }: { gaId?: string }) {
             </button>
             <Link
               href="/privacy"
-              className="link-underline ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
+              className="link-underline ml-auto inline-flex min-h-6 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground"
             >
               Privacy
             </Link>

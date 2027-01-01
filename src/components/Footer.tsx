@@ -149,7 +149,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label={`${profile.name} on GitHub — open profile in new tab`}
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               GitHub — repositories
             </TrackedSocialLink>
@@ -160,21 +160,21 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label={`${profile.name} on LinkedIn — open profile in new tab`}
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               LinkedIn — career
             </TrackedSocialLink>
             <a
               href="/resume"
               aria-label="Read the full resume of Pragadeeswaran K"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               Read résumé page
             </a>
             <a
               href="#contact"
               aria-label="Jump to the contact form section"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               Write a message
             </a>
@@ -188,35 +188,35 @@ export function Footer() {
             <a
               href="#about"
               aria-label="Jump to About section"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               About me
             </a>
             <a
               href="#projects"
               aria-label="Jump to selected projects section"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               Selected work
             </a>
             <a
               href="#experience"
               aria-label="Jump to experience section"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               Experience timeline
             </a>
             <a
               href="#faq"
               aria-label="Jump to frequently asked questions"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               FAQ
             </a>
             <a
               href="#hero"
               aria-label="Scroll back to top of the page"
-              className="link-underline w-fit"
+              className="link-underline inline-flex min-h-6 w-fit items-center"
             >
               Back to top
             </a>
@@ -235,28 +235,28 @@ export function Footer() {
           <span className="section-label">Machine-readable</span>
           <a
             href="/llms-full.txt"
-            className="link-underline"
+            className="link-underline inline-flex min-h-6 items-center"
             aria-label="Full LLM-readable version of this site"
           >
             llms-full.txt
           </a>
           <a
             href="/index.md"
-            className="link-underline"
+            className="link-underline inline-flex min-h-6 items-center"
             aria-label="Markdown index of this site"
           >
             index.md
           </a>
           <a
             href="/resume.md"
-            className="link-underline"
+            className="link-underline inline-flex min-h-6 items-center"
             aria-label="Résumé in Markdown"
           >
             resume.md
           </a>
           <a
             href="/projects.md"
-            className="link-underline"
+            className="link-underline inline-flex min-h-6 items-center"
             aria-label="Projects in Markdown"
           >
             projects.md
@@ -286,14 +286,14 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <a
               href="/privacy"
-              className="link-underline"
+              className="link-underline inline-flex min-h-6 items-center"
               aria-label="Privacy note"
             >
               Privacy
             </a>
             <a
               href="/llms.txt"
-              className="link-underline"
+              className="link-underline inline-flex min-h-6 items-center"
               aria-label="LLM-readable summary of this site"
             >
               llms.txt

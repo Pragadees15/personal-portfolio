@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
 };
 
-const linkClass = "link-underline text-foreground";
+const linkClass = "tap-link link-underline text-foreground";
 const codeClass =
   "rounded border border-border bg-secondary/60 px-1.5 py-0.5 font-mono text-[11px] text-foreground";
 

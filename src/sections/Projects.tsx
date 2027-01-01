@@ -138,7 +138,7 @@ export default async function Projects() {
       <div data-reveal className="mt-10 flex justify-end">
         <Link
           href="/projects"
-          className="link-underline inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
+          className="link-underline inline-flex min-h-6 items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
         >
           View all projects
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

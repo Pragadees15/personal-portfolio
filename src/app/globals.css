@@ -376,6 +376,16 @@
     }
   }
 
+  /* Inline prose links — comfortable touch target, same line rhythm */
+  .tap-link {
+    display: inline-block;
+    padding-block: 0.3125rem;
+    margin-block: -0.3125rem;
+  }
+  .tap-link.link-underline::after {
+    bottom: 3px;
+  }
+
   /* Primary CTA — solid ink, 6px radius, no shadow */
   .btn-primary {
     display: inline-flex;
