@@ -4,10 +4,10 @@ import {
   ChartBar,
   ChatCircle,
   Eye,
-  ImageSquare,
   Lightning,
   Robot,
   Sparkle,
+  Target,
 } from "@phosphor-icons/react/ssr";
 
 import { researchInterests } from "@/data/resume";
@@ -18,7 +18,6 @@ type InterestDetails = {
   description: string;
   tags: string[];
   icon: Icon;
-  tone: "green" | "blue" | "yellow";
 };
 
 function getInterestDetails(interest: string): InterestDetails {
@@ -30,31 +29,27 @@ function getInterestDetails(interest: string): InterestDetails {
         "Building intelligent systems that perceive and interpret visual data — from object detection to 3D scene reconstruction.",
       tags: ["Detection", "Segmentation", "3D", "NeRFs"],
       icon: Eye,
-      tone: "green",
     };
   if (key.includes("reinforcement"))
     return {
       description:
         "Developing agents that learn optimal policies through trial, error, and reward maximization across simulated and real-world tasks.",
       tags: ["Q-Learning", "Policy Gradients", "Multi-Agent", "Sim-to-Real"],
-      icon: Robot,
-      tone: "blue",
+      icon: Target,
     };
   if (key.includes("agentic"))
     return {
       description:
         "Designing autonomous AI agents capable of multi-step reasoning, tool use, planning and self-correction over long horizons.",
       tags: ["CoT", "Tool Use", "Memory", "Autonomy"],
-      icon: Sparkle,
-      tone: "yellow",
+      icon: Robot,
     };
   if (key.includes("generative"))
     return {
       description:
         "Exploring the frontiers of synthesis — high-fidelity images, text and audio generated from rich latent representations.",
       tags: ["Diffusion", "GANs", "LLMs", "Prompting"],
-      icon: ImageSquare,
-      tone: "green",
+      icon: Sparkle,
     };
   if (key.includes("nlp"))
     return {
@@ -62,7 +57,6 @@ function getInterestDetails(interest: string): InterestDetails {
         "Bridging human-computer interaction through advanced understanding and generation of natural language at scale.",
       tags: ["BERT", "GPT", "Tokenization", "RAG"],
       icon: ChatCircle,
-      tone: "blue",
     };
   if (key.includes("efficient") || key.includes("accelerated"))
     return {
@@ -70,7 +64,6 @@ function getInterestDetails(interest: string): InterestDetails {
         "Optimizing model architecture and inference pipelines for edge devices, GPUs and low-latency, cost-aware applications.",
       tags: ["Quantization", "Pruning", "Distillation", "TensorRT"],
       icon: Lightning,
-      tone: "yellow",
     };
   if (key.includes("statistic"))
     return {
@@ -78,7 +71,6 @@ function getInterestDetails(interest: string): InterestDetails {
         "Applying statistical rigor to extract meaningful, defensible insights from noisy, messy real-world datasets.",
       tags: ["Hypothesis Testing", "Bayesian", "Regression", "EDA"],
       icon: ChartBar,
-      tone: "green",
     };
   if (key.includes("deep") || key.includes("learning"))
     return {
@@ -86,7 +78,6 @@ function getInterestDetails(interest: string): InterestDetails {
         "Architecting deep neural networks to solve complex, high-dimensional problems in perception, language and reasoning.",
       tags: ["Transformers", "CNNs", "Optimization", "Backprop"],
       icon: Brain,
-      tone: "blue",
     };
 
   return {
@@ -94,11 +85,13 @@ function getInterestDetails(interest: string): InterestDetails {
       "Exploring the intersection of mathematics, engineering and design to ship AI experiences that feel effortless.",
     tags: ["Research", "Prototyping", "Eval", "UX"],
     icon: Brain,
-    tone: "green",
   };
 }
 
-const TONE_CLASS: Record<InterestDetails["tone"], string> = {
+const TONES = ["green", "blue", "yellow"] as const;
+type Tone = (typeof TONES)[number];
+
+const TONE_CLASS: Record<Tone, string> = {
   green: "bg-[var(--pastel-green-bg)] text-[var(--pastel-green-fg)]",
   blue: "bg-[var(--pastel-blue-bg)] text-[var(--pastel-blue-fg)]",
   yellow: "bg-[var(--pastel-yellow-bg)] text-[var(--pastel-yellow-fg)]",
@@ -117,6 +110,7 @@ function InterestEntry({
 }) {
   const details = getInterestDetails(interest);
   const Icon = details.icon;
+  const tone = TONES[index % TONES.length];
 
   return (
     <article
@@ -131,12 +125,13 @@ function InterestEntry({
         </span>
         <span aria-hidden className="h-px flex-1 bg-border" />
         <span
+          aria-hidden="true"
           className={cn(
             "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-            TONE_CLASS[details.tone],
+            TONE_CLASS[tone],
           )}
         >
-          <Icon className="h-4 w-4" />
+          <Icon weight="bold" className="h-[18px] w-[18px]" />
         </span>
       </div>
 
@@ -192,6 +187,7 @@ export function Interests() {
                   {researchInterests.map((interest, i) => {
                     const details = getInterestDetails(interest);
                     const Icon = details.icon;
+                    const tone = TONES[i % TONES.length];
                     return (
                       <li key={interest}>
                         <a
@@ -211,10 +207,10 @@ export function Interests() {
                           <span
                             className={cn(
                               "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity duration-150 group-hover:opacity-100",
-                              TONE_CLASS[details.tone],
+                              TONE_CLASS[tone],
                             )}
                           >
-                            <Icon className="h-3 w-3" />
+                            <Icon weight="bold" className="h-3.5 w-3.5" />
                           </span>
                         </a>
                       </li>
