@@ -1,6 +1,5 @@
 import Image from "next/image";
 import {
-  AirplaneTilt,
   ArrowUpRight,
   DownloadSimple,
   GithubLogo,
@@ -22,6 +21,9 @@ type AboutProps = {
 };
 
 const FOCUS_TRAIL = researchInterests.slice(0, 6);
+
+const DISPATCH_PLANE_PATH =
+  "M215.52,197.26a8,8,0,0,1-1.86,8.39l-24,24A8,8,0,0,1,184,232a7.09,7.09,0,0,1-.79,0,8,8,0,0,1-5.87-3.52l-44.07-66.12L112,183.59V208a8,8,0,0,1-2.34,5.65s-14,14.06-15.88,15.88A7.91,7.91,0,0,1,91,231.41a8,8,0,0,1-10.41-4.35l-.06-.15-14.7-36.76L29,175.42a8,8,0,0,1-2.69-13.08l16-16A8,8,0,0,1,48,144H72.4l21.27-21.27L27.56,78.65a8,8,0,0,1-1.22-12.32l24-24a8,8,0,0,1,8.39-1.86l85.94,31.25L176.2,40.19a28,28,0,0,1,39.6,39.6l-31.53,31.53Z";
 
 export function About({ avatarUrl }: AboutProps) {
   const projectCount = FEATURED_PROJECT_COUNT;
@@ -174,7 +176,7 @@ export function About({ avatarUrl }: AboutProps) {
       {/* Between two cities + reply card */}
       <div
         data-reveal
-        className="relative mt-14 overflow-hidden rounded-xl border border-border bg-card"
+        className="dispatch-card relative mt-14 overflow-hidden rounded-xl border border-border bg-card"
       >
         {/* Dispatch header */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border px-5 py-3 sm:px-7">
@@ -255,6 +257,7 @@ export function About({ avatarUrl }: AboutProps) {
                 ))}
                 <path
                   d="M 14 78 Q 160 4 306 78"
+                  className="dispatch-route-line"
                   stroke="currentColor"
                   strokeWidth="1.25"
                   strokeDasharray="2 5"
@@ -269,6 +272,13 @@ export function About({ avatarUrl }: AboutProps) {
                   strokeWidth="1"
                 />
                 <circle
+                  cx="14"
+                  cy="78"
+                  r="7"
+                  className="dispatch-ping fill-none stroke-foreground/30"
+                  strokeWidth="1"
+                />
+                <circle
                   cx="306"
                   cy="78"
                   r="3"
@@ -279,6 +289,13 @@ export function About({ avatarUrl }: AboutProps) {
                   cy="78"
                   r="7"
                   className="fill-none stroke-[var(--pastel-green-fg)] opacity-50"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="306"
+                  cy="78"
+                  r="7"
+                  className="dispatch-ping dispatch-ping-arrival fill-none stroke-[var(--pastel-green-fg)]"
                   strokeWidth="1"
                 />
                 <circle cx="110" cy="45" r="1.75" className="fill-foreground/60" />
@@ -303,14 +320,24 @@ export function About({ avatarUrl }: AboutProps) {
                   strokeDasharray="1 4"
                   opacity="0.4"
                 />
+                <g transform="translate(160 41)">
+                  <g className="dispatch-plane">
+                    <circle
+                      r="14"
+                      className="fill-background"
+                      stroke="var(--border)"
+                      strokeWidth="1"
+                    />
+                    <g transform="translate(-8 -8) scale(0.0625)">
+                      <path
+                        d={DISPATCH_PLANE_PATH}
+                        transform="rotate(45 128 128)"
+                        className="fill-foreground"
+                      />
+                    </g>
+                  </g>
+                </g>
               </svg>
-              <div className="absolute left-1/2 top-[37%] flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background shadow-sm">
-                <AirplaneTilt
-                  weight="bold"
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 rotate-45 text-foreground"
-                />
-              </div>
             </div>
 
             {/* Arrival */}

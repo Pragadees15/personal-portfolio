@@ -746,6 +746,85 @@ html[data-reveal-ready="1"] [data-reveal="crt"][data-visible="true"]:not([data-r
   animation: image-shimmer 1.6s ease-in-out infinite;
 }
 
+/* Dispatch map — one quiet flight along the route, then a short rest */
+@keyframes dispatch-flight {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.35, 0.1, 0.65, 0.9);
+  }
+  6% {
+    opacity: 1;
+  }
+  68% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  76% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes dispatch-route-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes dispatch-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  72%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.dispatch-plane {
+  offset-path: path("M -146 37 Q 0 -37 146 37");
+  offset-rotate: auto;
+  offset-distance: 50%;
+  opacity: 1;
+}
+
+.dispatch-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@supports (offset-path: path("M 0 0")) {
+  .dispatch-card[data-visible="true"] .dispatch-plane {
+    animation: dispatch-flight 11s infinite;
+  }
+}
+
+.dispatch-card[data-visible="true"] .dispatch-route-line {
+  animation: dispatch-route-flow 6s linear infinite;
+}
+
+.dispatch-card[data-visible="true"] .dispatch-ping {
+  animation: dispatch-ping 5.2s ease-out infinite;
+}
+
+.dispatch-card[data-visible="true"] .dispatch-ping-arrival {
+  animation-delay: 2.6s;
+}
+
 /* Safe areas */
 .safe-top { padding-top: env(safe-area-inset-top); }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
@@ -787,6 +866,17 @@ html[data-reveal-ready="1"] [data-reveal="crt"][data-visible="true"]:not([data-r
 
   .animate-scroll-left,
   .animate-scroll-right {
+    animation: none !important;
+  }
+
+  .dispatch-plane {
+    animation: none !important;
+    offset-distance: 50% !important;
+    opacity: 1 !important;
+  }
+
+  .dispatch-route-line,
+  .dispatch-ping {
     animation: none !important;
   }
 
