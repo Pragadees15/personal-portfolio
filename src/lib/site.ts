@@ -1,6 +1,6 @@
 // Update this when portfolio content changes. Used for structured data and
 // sitemap freshness instead of render/build timestamps.
-export const SITE_LAST_MODIFIED = "2026-12-31T00:00:00.000Z";
+export const SITE_LAST_MODIFIED = "2027-01-01T00:00:00.000Z";
 export const PORTRAIT_PATH = "/portrait.jpg";
 
 export function getSiteUrl(): string {

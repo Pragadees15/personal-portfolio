@@ -83,7 +83,7 @@ export default function PrivacyPage() {
           >
             <span className="section-label">Privacy note</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-              Last updated · 31 December 2026
+              Last updated · 1 January 2027
             </span>
           </div>
           <h1

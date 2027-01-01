@@ -9,7 +9,7 @@ Contact: https://pragadeeswaran.com/#contact
 
 /* SITE */
 
-Last update: 2026
+Last update: 2027
 Standards: HTML5, CSS, ES2022, llms.txt
 LLM: /llms.txt (index) · /llms-full.txt (full text)
 Components: React 19, Next.js 16, Tailwind CSS 4, Phosphor Icons, react-pdf
